@@ -1,0 +1,120 @@
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import AppLayout from '@/components/layout/AppLayout.vue'
+import AppButton from '@/components/common/AppButton.vue'
+import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
+import QuizChoiceList from '@/components/quiz/QuizChoiceList.vue'
+import QuizQuestionCard from '@/components/quiz/QuizQuestionCard.vue'
+import { ROUTES } from '@/router'
+import { useQuizStore } from '@/stores/quizStore'
+
+const router = useRouter()
+const quizStore = useQuizStore()
+
+onMounted(() => {
+  if (!quizStore.currentQuestion) {
+    router.replace(ROUTES.QUIZ_START)
+  }
+})
+
+const submitAnswer = async (): Promise<void> => {
+  const answer = quizStore.answerCurrentQuestion()
+
+  if (!answer) {
+    return
+  }
+
+  await router.push(ROUTES.EXPLANATION)
+}
+
+/**
+ * クイズ開始画面へ戻します。
+ */
+const stopQuiz = async (): Promise<void> => {
+  const confirmed = window.confirm('クイズを途中でやめますか？\n現在の回答内容は保存されません。')
+
+  if (!confirmed) {
+    return
+  }
+
+  quizStore.resetQuiz()
+  await router.push(ROUTES.QUIZ_START)
+}
+
+/**
+ * クイズ画面へ戻します。
+ */
+const finishQuiz = async (): Promise<void> => {
+  const confirmed = window.confirm('クイズを終了しますか？\n現在の回答内容は保存されません。')
+
+  if (!confirmed) {
+    return
+  }
+
+  quizStore.resetQuiz()
+  await router.push(ROUTES.HOME)
+}
+</script>
+
+<template>
+  <AppLayout>
+    <template v-if="quizStore.currentQuestion">
+      <div class="mx-auto w-full max-w-295">
+        <!-- ページヘッダー -->
+        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h1 class="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">クイズ</h1>
+
+          <div class="flex flex-wrap gap-3">
+            <AppButton variant="secondary" @click="stopQuiz"> ↪ 途中でやめる </AppButton>
+
+            <button
+              type="button"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-rose-300 bg-white px-5 font-bold text-rose-600 transition hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2"
+              @click="finishQuiz"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="size-4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h12v18l-6-4-6 4z" />
+              </svg>
+
+              クイズを終了
+            </button>
+          </div>
+        </header>
+
+        <QuizQuestionCard
+          :question="quizStore.currentQuestion"
+          :current-number="quizStore.currentNumber"
+          :total="quizStore.totalQuestionCount"
+        >
+          <template #bookmark>
+            <BookmarkButton :question-id="quizStore.currentQuestion.id" size="sm" />
+          </template>
+
+          <div class="mt-6">
+            <QuizChoiceList
+              :choices="quizStore.currentQuestion.choices"
+              :selected-index="quizStore.selectedAnswerIndex"
+              @select="quizStore.selectAnswer"
+            />
+          </div>
+
+          <div class="mt-7 flex justify-end border-t border-slate-100 pt-5">
+            <AppButton :disabled="quizStore.selectedAnswerIndex === null" @click="submitAnswer">
+              解答する
+            </AppButton>
+          </div>
+        </QuizQuestionCard>
+      </div>
+    </template>
+  </AppLayout>
+</template>

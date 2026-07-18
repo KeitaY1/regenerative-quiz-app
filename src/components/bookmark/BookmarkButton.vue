@@ -1,0 +1,62 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useBookmarkStore } from '@/stores/bookmarkStore'
+
+const props = withDefaults(
+  defineProps<{
+    questionId: number
+    size?: 'sm' | 'md' | 'lg'
+  }>(),
+  {
+    size: 'md',
+  },
+)
+
+const bookmarkStore = useBookmarkStore()
+
+const isBookmarked = computed(() => {
+  return bookmarkStore.isBookmarked(props.questionId)
+})
+
+const sizeClass = computed(() => {
+  return {
+    sm: 'min-h-9 px-3 text-sm',
+    md: 'min-h-11 px-4 text-sm md:text-base',
+    lg: 'min-h-12 px-5 text-base',
+  }[props.size]
+})
+
+const toggleBookmark = (): void => {
+  bookmarkStore.toggle(props.questionId)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+    :class="[
+      sizeClass,
+      isBookmarked
+        ? 'border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+        : 'border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50',
+    ]"
+    :aria-pressed="isBookmarked"
+    @click="toggleBookmark"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-4"
+      :fill="isBookmarked ? 'currentColor' : 'none'"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+    </svg>
+
+    {{ isBookmarked ? 'ブックマーク済み' : 'ブックマークに追加' }}
+  </button>
+</template>
