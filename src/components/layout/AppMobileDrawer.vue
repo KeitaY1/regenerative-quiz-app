@@ -1,12 +1,22 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import {
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+} from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import AuthUserPanel from '@/components/auth/AuthUserPanel.vue'
 import { ROUTES } from '@/router'
 
 type NavigationItem = {
   label: string
   path: string
-  icon: 'home' | 'review' | 'history' | 'bookmark'
+  icon:
+    | 'quiz'
+    | 'review'
+    | 'history'
+    | 'bookmark'
 }
 
 const emit = defineEmits<{
@@ -14,12 +24,14 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
+const closeButtonRef =
+  ref<HTMLButtonElement | null>(null)
 
 const navigationItems: NavigationItem[] = [
   {
     label: 'クイズ',
-    path: ROUTES.HOME,
-    icon: 'home',
+    path: ROUTES.QUIZ_START,
+    icon: 'quiz',
   },
   {
     label: '復習機能',
@@ -28,7 +40,7 @@ const navigationItems: NavigationItem[] = [
   },
   {
     label: '学習履歴',
-    path: ROUTES.LEARNING_HISTORY,
+    path: ROUTES.HISTORY,
     icon: 'history',
   },
   {
@@ -38,26 +50,42 @@ const navigationItems: NavigationItem[] = [
   },
 ]
 
-const isActivePath = (path: string): boolean => {
-  if (path === ROUTES.HOME) {
-    return route.path === ROUTES.HOME
+const isActivePath = (
+  path: string,
+): boolean => {
+  if (path === ROUTES.QUIZ_START) {
+    return route.path === ROUTES.QUIZ_START
   }
 
-  return route.path === path || route.path.startsWith(`${path}/`)
+  return (
+    route.path === path
+    || route.path.startsWith(`${path}/`)
+  )
 }
 
-const handleKeydown = (event: KeyboardEvent): void => {
+const handleKeydown = (
+  event: KeyboardEvent,
+): void => {
   if (event.key === 'Escape') {
     emit('close')
   }
 }
 
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
+onMounted(async () => {
+  window.addEventListener(
+    'keydown',
+    handleKeydown,
+  )
+
+  await nextTick()
+  closeButtonRef.value?.focus()
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener(
+    'keydown',
+    handleKeydown,
+  )
 })
 </script>
 
@@ -69,7 +97,6 @@ onBeforeUnmount(() => {
       aria-modal="true"
       aria-label="メインメニュー"
     >
-      <!-- 背景オーバーレイ -->
       <button
         type="button"
         class="absolute inset-0 h-full w-full cursor-default bg-slate-950/45"
@@ -77,12 +104,14 @@ onBeforeUnmount(() => {
         @click="$emit('close')"
       />
 
-      <!-- 左ドロワー -->
-      <aside class="relative z-10 flex h-full w-[min(82vw,320px)] flex-col bg-white shadow-2xl">
-        <!-- ドロワーヘッダー -->
-        <div class="flex h-20 items-center justify-between border-b border-slate-200 px-5">
+      <aside
+        class="relative z-10 flex h-full w-[min(82vw,320px)] flex-col bg-white shadow-2xl"
+      >
+        <div
+          class="flex h-20 items-center justify-between border-b border-slate-200 px-5"
+        >
           <RouterLink
-            :to="ROUTES.HOME"
+            :to="ROUTES.QUIZ_START"
             class="flex min-w-0 items-center gap-3"
             @click="$emit('close')"
           >
@@ -104,14 +133,25 @@ onBeforeUnmount(() => {
                 />
                 <path d="M8.5 12.5c2.8 0 5-2.2 5-5" />
                 <path d="M10 16c0-3.2 2.4-5.8 5.5-6.3" />
-                <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
+                <circle
+                  cx="9"
+                  cy="9"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
               </svg>
             </div>
 
-            <span class="truncate text-lg font-black text-emerald-800"> 再生医療クイズ </span>
+            <span
+              class="truncate text-lg font-black text-emerald-800"
+            >
+              再生医療クイズ
+            </span>
           </RouterLink>
 
           <button
+            ref="closeButtonRef"
             type="button"
             class="flex size-10 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             aria-label="メニューを閉じる"
@@ -133,10 +173,12 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <!-- メニュー一覧 -->
         <nav class="flex-1 overflow-y-auto px-4 py-5">
           <ul class="space-y-2">
-            <li v-for="item in navigationItems" :key="item.path">
+            <li
+              v-for="item in navigationItems"
+              :key="item.path"
+            >
               <RouterLink
                 :to="item.path"
                 class="flex min-h-14 items-center gap-4 rounded-xl border-l-4 px-4 text-base font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
@@ -145,11 +187,15 @@ onBeforeUnmount(() => {
                     ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
                     : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-950'
                 "
-                :aria-current="isActivePath(item.path) ? 'page' : undefined"
+                :aria-current="
+                  isActivePath(item.path)
+                    ? 'page'
+                    : undefined
+                "
                 @click="$emit('close')"
               >
                 <svg
-                  v-if="item.icon === 'home'"
+                  v-if="item.icon === 'quiz'"
                   viewBox="0 0 24 24"
                   fill="none"
                   class="size-6 shrink-0"
@@ -210,7 +256,9 @@ onBeforeUnmount(() => {
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
+                  <path
+                    d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"
+                  />
                 </svg>
 
                 <span>{{ item.label }}</span>
@@ -219,10 +267,10 @@ onBeforeUnmount(() => {
           </ul>
         </nav>
 
-        <div class="border-t border-slate-200 px-5 py-5">
-          <p class="text-sm font-medium leading-6 text-slate-500">
-            メニューを選択すると、自動的に閉じます。
-          </p>
+        <div class="border-t border-slate-200 p-4">
+          <AuthUserPanel
+            @signed-out="$emit('close')"
+          />
         </div>
       </aside>
     </div>
