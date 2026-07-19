@@ -1,12 +1,33 @@
 <script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { useHistoryStore } from '@/stores/historyStore'
+
+/**
+ * 既存Viewがcountを渡しているため、
+ * 移行期間中の互換性目的でpropsを残しています。
+ *
+ * 表示値はSupabaseから取得したStore値を使用します。
+ */
 withDefaults(
   defineProps<{
-    count: number
+    count?: number
   }>(),
   {
     count: 0,
   },
 )
+
+const historyStore = useHistoryStore()
+
+const displayedCount = computed(() => {
+  return historyStore.weeklyAnswerCount
+})
+
+onMounted(() => {
+  void historyStore.ensureLoaded().catch(() => {
+    // StoreのerrorMessageへ保存されます。
+  })
+})
 </script>
 
 <template>
@@ -14,7 +35,6 @@ withDefaults(
     class="flex min-w-67.5 items-center gap-4 self-start rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-sm"
     aria-label="今週の回答数"
   >
-    <!-- アイコン -->
     <div
       class="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
       aria-hidden="true"
@@ -36,16 +56,19 @@ withDefaults(
       </svg>
     </div>
 
-    <!-- ラベルと回答数 -->
     <div class="min-w-0">
       <p class="text-sm font-bold text-slate-500">今週の回答数</p>
 
       <div class="mt-0.5 flex items-baseline gap-1.5">
-        <strong class="text-xl font-black leading-none tracking-tight text-emerald-600">
-          {{ count.toLocaleString('ja-JP') }}
+        <strong
+          class="text-xl font-black leading-none tracking-tight text-emerald-600"
+        >
+          {{ displayedCount.toLocaleString('ja-JP') }}
         </strong>
 
-        <span class="text-base font-bold leading-none text-slate-900"> 問 </span>
+        <span class="text-base font-bold leading-none text-slate-900">
+          問
+        </span>
       </div>
     </div>
   </section>

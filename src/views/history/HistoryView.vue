@@ -139,6 +139,7 @@ const resetFilters = (): void => {
 }
 
 const openDetail = async (historyId: string): Promise<void> => {
+  console.log("buildHistoryDetailPath(historyId", buildHistoryDetailPath(historyId))
   await router.push(buildHistoryDetailPath(historyId))
 }
 

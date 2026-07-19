@@ -1,8 +1,13 @@
 import type { DifficultyFilter, QuizAnswer, QuizMode } from '@/types/quiz'
-import type { QuizTheme } from '@/types/question'
+import type { Question, QuizTheme } from '@/types/question'
 
 export type HistoryAnswer = QuizAnswer & {
   order: number
+
+  /**
+   * 回答時点の問題スナップショットです。
+   */
+  question?: Question
 }
 
 export type History = {

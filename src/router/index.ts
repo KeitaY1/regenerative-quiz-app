@@ -1,9 +1,7 @@
-import {
-  createRouter,
-  createWebHistory,
-  type RouteRecordRaw,
-} from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
+import { useHistoryStore } from '@/stores/historyStore'
+
 import BookmarkView from '@/views/bookmark/BookmarkView.vue'
 import HistoryDetailView from '@/views/history/HistoryDetailView.vue'
 import HistoryView from '@/views/history/HistoryView.vue'
@@ -12,6 +10,7 @@ import HomeView from '@/views/quiz/HomeView.vue'
 import QuizView from '@/views/quiz/QuizView.vue'
 import ResultView from '@/views/quiz/ResultView.vue'
 import ReviewQueueView from '@/views/review/ReviewQueueView.vue'
+
 import ForgotPasswordView from '@/views/auth/ForgotPasswordView.vue'
 import LoginView from '@/views/auth/LoginView.vue'
 import ResetPasswordView from '@/views/auth/ResetPasswordView.vue'
@@ -32,8 +31,17 @@ export const ROUTES = {
   EXPLANATION: '/quiz/explanation',
   RESULT: '/quiz/result',
   REVIEW_QUEUE: '/review',
+
+  LEARNING_HISTORY: '/history',
+  LEARNING_HISTORY_DETAIL: '/history/:id',
+
+  /**
+   * 第1段階で生成したSidebarとの互換用です。
+   */
   HISTORY: '/history',
+
   BOOKMARK: '/bookmark',
+
   LOGIN: '/login',
   SIGN_UP: '/signup',
   VERIFY_EMAIL: '/verify-email',
@@ -41,10 +49,10 @@ export const ROUTES = {
   RESET_PASSWORD: '/reset-password',
 } as const
 
-export const buildHistoryDetailPath = (
-  historyId: string,
-): string => {
-  return `${ROUTES.HISTORY}/${historyId}`
+export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
+
+export const buildHistoryDetailPath = (historyId: string): string => {
+  return `${ROUTES.LEARNING_HISTORY}/` + encodeURIComponent(historyId)
 }
 
 const protectedMeta = {
@@ -53,8 +61,8 @@ const protectedMeta = {
 
 const routes: RouteRecordRaw[] = [
   {
-    path: ROUTES.QUIZ_START,
-    name: 'quiz-start',
+    path: ROUTES.HOME,
+    name: 'home',
     component: HomeView,
     meta: protectedMeta,
   },
@@ -66,13 +74,13 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: ROUTES.EXPLANATION,
-    name: 'explanation',
+    name: 'quiz-explanation',
     component: ExplanationView,
     meta: protectedMeta,
   },
   {
     path: ROUTES.RESULT,
-    name: 'result',
+    name: 'quiz-result',
     component: ResultView,
     meta: protectedMeta,
   },
@@ -83,16 +91,19 @@ const routes: RouteRecordRaw[] = [
     meta: protectedMeta,
   },
   {
-    path: ROUTES.HISTORY,
-    name: 'history',
+    path: ROUTES.LEARNING_HISTORY,
+    name: 'learning-history',
     component: HistoryView,
     meta: protectedMeta,
   },
   {
-    path: `${ROUTES.HISTORY}/:id`,
+    path: '/history/:historyId',
     name: 'history-detail',
     component: HistoryDetailView,
-    meta: protectedMeta,
+    props: true,
+    meta: {
+      requiresAuth: true,
+    },
   },
   {
     path: ROUTES.BOOKMARK,
@@ -139,17 +150,17 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: ROUTES.QUIZ_START,
+    redirect: ROUTES.HOME,
   },
 ]
 
-const router = createRouter({
-  history: createWebHistory(
-    import.meta.env.BASE_URL,
-  ),
+export const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior() {
-    return { top: 0 }
+    return {
+      top: 0,
+    }
   },
 })
 
@@ -160,10 +171,7 @@ router.beforeEach(async (to) => {
     await authStore.initialize()
   }
 
-  if (
-    to.meta.requiresAuth
-    && !authStore.isAuthenticated
-  ) {
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     return {
       path: ROUTES.LOGIN,
       query: {
@@ -172,17 +180,35 @@ router.beforeEach(async (to) => {
     }
   }
 
-  if (
-    to.meta.guestOnly
-    && authStore.isAuthenticated
-  ) {
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
     return {
       path: ROUTES.QUIZ_START,
+    }
+  }
+
+  if (to.name === 'learning-history-detail' && authStore.isAuthenticated) {
+    const routeValue = to.params.id
+
+    const historyId = Array.isArray(routeValue) ? routeValue[0] : routeValue
+
+    if (typeof historyId !== 'string' || !historyId) {
+      return {
+        path: ROUTES.LEARNING_HISTORY,
+      }
+    }
+
+    const historyStore = useHistoryStore()
+
+    const history = await historyStore.loadHistoryById(historyId)
+
+    if (!history) {
+      return {
+        path: ROUTES.LEARNING_HISTORY,
+      }
     }
   }
 
   return true
 })
 
-export { router }
 export default router

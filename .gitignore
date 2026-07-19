@@ -1,19 +1,26 @@
-node_modules
-dist
-dist-ssr
-*.local
+node_modules/
+dist/
+dist-ssr/
+coverage/
+generated/
 
 .env
 .env.local
 .env.*.local
 !.env.example
 
-generated/
-coverage/
-.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
+.DS_Store
+.idea/
 .vscode/*
 !.vscode/extensions.json
-.idea/
 
-prisma/migrations
+*:Zone.Identifier
+
+# Local Netlify folder
+.netlify
