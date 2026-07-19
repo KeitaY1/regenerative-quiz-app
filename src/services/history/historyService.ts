@@ -1,12 +1,14 @@
 import { THEME_LABELS, getDifficultyFilterLabel } from '@/constants/quiz'
-import { STORAGE_KEYS } from '@/constants/storageKeys'
 import type { History, RecentHistoryListItem, WeakTheme } from '@/types/history'
 import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
-import { createId } from '@/utils/id'
 import { calculateRate } from '@/utils/number'
-import { daysBetweenDateOnly, getWeekRange, isWithin, toDateOnly } from '@/utils/date'
-import { readJsonStorage, writeJsonStorage } from '@/utils/storage'
+import {
+  daysBetweenDateOnly,
+  getWeekRange,
+  isWithin,
+  toDateOnly,
+} from '@/utils/date'
 
 const RESULT_LABELS = {
   good: '良好',
@@ -26,17 +28,16 @@ export type HistoryFilterCondition = {
   difficulty: HistoryDifficultyFilter
 }
 
-export const loadHistories = (): History[] => {
-  return readJsonStorage<History[]>(STORAGE_KEYS.LEARNING_HISTORIES, [])
-}
+export const createHistoryFromSession = (
+  session: QuizSession,
+  summary: QuizSummary,
+): History => {
+  const questionMap = new Map(
+    session.questions.map((question) => [question.id, question]),
+  )
 
-export const saveHistories = (histories: History[]): void => {
-  writeJsonStorage(STORAGE_KEYS.LEARNING_HISTORIES, histories)
-}
-
-export const createHistoryFromSession = (session: QuizSession, summary: QuizSummary): History => {
   return {
-    id: createId('history'),
+    id: session.id,
     sessionId: session.id,
     mode: session.mode,
     completedAt: summary.completedAt,
@@ -48,45 +49,47 @@ export const createHistoryFromSession = (session: QuizSession, summary: QuizSumm
     answers: session.answers.map((answer, index) => ({
       ...answer,
       order: index + 1,
+      question: questionMap.get(answer.questionId),
     })),
   }
 }
 
-export const upsertHistory = (histories: History[], history: History): History[] => {
-  if (histories.some((item) => item.sessionId === history.sessionId)) {
-    return histories
-  }
+export const upsertHistory = (
+  histories: History[],
+  history: History,
+): History[] => {
+  const withoutSameSession = histories.filter(
+    (item) => item.sessionId !== history.sessionId,
+  )
 
-  return [history, ...histories]
+  return [history, ...withoutSameSession]
 }
 
-/**
- * 履歴を実施日時の新しい順に並べます。
- */
 export const sortHistoriesByNewest = (histories: History[]): History[] => {
-  return [...histories].sort((a, b) => {
-    return new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
+  return [...histories].sort((first, second) => {
+    return (
+      new Date(second.completedAt).getTime() -
+      new Date(first.completedAt).getTime()
+    )
   })
 }
 
-/**
- * 履歴に含まれる問題を取得します。
- */
 export const getQuestionsForHistory = (
   history: History,
   questionMap: Map<number, Question>,
 ): Question[] => {
   return history.answers.flatMap((answer) => {
-    const question = questionMap.get(answer.questionId)
+    const question = answer.question ?? questionMap.get(answer.questionId)
 
     return question ? [question] : []
   })
 }
 
-/**
- * 履歴が指定期間内にあるか判定します。
- */
-const matchesPeriod = (history: History, period: HistoryPeriodFilter, baseDate: Date): boolean => {
+const matchesPeriod = (
+  history: History,
+  period: HistoryPeriodFilter,
+  baseDate: Date,
+): boolean => {
   if (period === 'all') {
     return true
   }
@@ -98,6 +101,7 @@ const matchesPeriod = (history: History, period: HistoryPeriodFilter, baseDate: 
   }
 
   const start = new Date(baseDate)
+
   start.setHours(0, 0, 0, 0)
 
   const days = period === '7days' ? 7 : 30
@@ -105,17 +109,12 @@ const matchesPeriod = (history: History, period: HistoryPeriodFilter, baseDate: 
   start.setDate(start.getDate() - (days - 1))
 
   const end = new Date(baseDate)
+
   end.setHours(23, 59, 59, 999)
 
   return target >= start && target <= end
 }
 
-/**
- * 学習履歴を期間・テーマ・難易度で絞り込みます。
- *
- * テーマと難易度は、現在の問題JSONに含まれる情報を使って
- * 判定します。
- */
 export const filterHistories = (
   histories: History[],
   condition: HistoryFilterCondition,
@@ -136,29 +135,29 @@ export const filterHistories = (
 
       const matchesDifficulty =
         condition.difficulty === 'all' ||
-        questions.some((question) => question.difficulty === condition.difficulty)
+        questions.some(
+          (question) => question.difficulty === condition.difficulty,
+        )
 
       return matchesTheme && matchesDifficulty
     }),
   )
 }
 
-/**
- * 絞り込み後の合計回答数を計算します。
- */
 export const getTotalAnswerCount = (histories: History[]): number => {
   return histories.reduce((total, history) => total + history.questionCount, 0)
 }
 
-/**
- * 履歴内のテーマ表示を生成します。
- */
 export const getHistoryThemeLabel = (
   history: History,
   questionMap: Map<number, Question>,
 ): string => {
   const themes = [
-    ...new Set(getQuestionsForHistory(history, questionMap).map((question) => question.theme)),
+    ...new Set(
+      getQuestionsForHistory(history, questionMap).map(
+        (question) => question.theme,
+      ),
+    ),
   ]
 
   if (themes.length === 0) {
@@ -176,15 +175,16 @@ export const getHistoryThemeLabel = (
   return 'すべて'
 }
 
-/**
- * 履歴内の難易度表示を生成します。
- */
 export const getHistoryDifficultyLabel = (
   history: History,
   questionMap: Map<number, Question>,
 ): string => {
   const difficulties = [
-    ...new Set(getQuestionsForHistory(history, questionMap).map((question) => question.difficulty)),
+    ...new Set(
+      getQuestionsForHistory(history, questionMap).map(
+        (question) => question.difficulty,
+      ),
+    ),
   ]
 
   if (difficulties.length === 1) {
@@ -204,9 +204,6 @@ export const getHistoryDifficultyLabel = (
   return getDifficultyFilterLabel(history.difficulty)
 }
 
-/**
- * 学習種別の表示名を取得します。
- */
 export const getHistoryModeLabel = (history: History): string => {
   const labels: Record<History['mode'], string> = {
     normal: '通常クイズ',
@@ -217,7 +214,10 @@ export const getHistoryModeLabel = (history: History): string => {
   return labels[history.mode]
 }
 
-export const getWeeklyAnswerCount = (histories: History[], baseDate = new Date()): number => {
+export const getWeeklyAnswerCount = (
+  histories: History[],
+  baseDate = new Date(),
+): number => {
   const { start, end } = getWeekRange(baseDate)
 
   return histories
@@ -238,7 +238,10 @@ export const getPreviousWeeklyAnswerCount = (
   return getWeeklyAnswerCount(histories, previousBase)
 }
 
-export const getRecentHistoryItems = (histories: History[], limit = 5): RecentHistoryListItem[] => {
+export const getRecentHistoryItems = (
+  histories: History[],
+  limit = 5,
+): RecentHistoryListItem[] => {
   return sortHistoriesByNewest(histories)
     .slice(0, limit)
     .map((history) => {
@@ -252,7 +255,10 @@ export const getRecentHistoryItems = (histories: History[], limit = 5): RecentHi
       return {
         id: history.id,
         completedAt: history.completedAt,
-        themeLabel: history.themes.length === 1 ? THEME_LABELS[history.themes[0]] : 'すべて',
+        themeLabel:
+          history.themes.length === 1
+            ? THEME_LABELS[history.themes[0]]
+            : 'すべて',
         questionCount: history.questionCount,
         correctRate: history.correctRate,
         resultLabel,
@@ -260,7 +266,10 @@ export const getRecentHistoryItems = (histories: History[], limit = 5): RecentHi
     })
 }
 
-export const getWeakThemes = (histories: History[], minAnswers = 3): WeakTheme[] => {
+export const getWeakThemes = (
+  histories: History[],
+  minAnswers = 3,
+): WeakTheme[] => {
   const map = new Map<
     QuizTheme,
     {
@@ -271,11 +280,13 @@ export const getWeakThemes = (histories: History[], minAnswers = 3): WeakTheme[]
 
   histories.forEach((history) => {
     history.answers.forEach((answer) => {
-      if (history.themes.length !== 1) {
+      const theme =
+        answer.question?.theme ??
+        (history.themes.length === 1 ? history.themes[0] : null)
+
+      if (!theme) {
         return
       }
-
-      const theme = history.themes[0]
 
       const current = map.get(theme) ?? {
         answerCount: 0,
@@ -301,7 +312,7 @@ export const getWeakThemes = (histories: History[], minAnswers = 3): WeakTheme[]
       correctRate: calculateRate(value.correctCount, value.answerCount),
     }))
     .filter((item) => item.answerCount >= minAnswers)
-    .sort((a, b) => a.correctRate - b.correctRate)
+    .sort((first, second) => first.correctRate - second.correctRate)
     .slice(0, 3)
 }
 
@@ -310,7 +321,9 @@ export const getLearningStreakDays = (
   today = toDateOnly(new Date()),
 ): number => {
   const learnedDates = [
-    ...new Set(histories.map((history) => toDateOnly(new Date(history.completedAt)))),
+    ...new Set(
+      histories.map((history) => toDateOnly(new Date(history.completedAt))),
+    ),
   ]
     .sort()
     .reverse()
@@ -323,21 +336,19 @@ export const getLearningStreakDays = (
   let expected = today
 
   for (const date of learnedDates) {
-    const diff = daysBetweenDateOnly(date, expected)
+    const difference = daysBetweenDateOnly(date, expected)
 
-    if (diff === 0) {
-      streak += 1
-
-      const expectedDate = new Date(`${expected}T00:00:00`)
-
-      expectedDate.setDate(expectedDate.getDate() - 1)
-
-      expected = toDateOnly(expectedDate)
-
-      continue
+    if (difference !== 0) {
+      break
     }
 
-    break
+    streak += 1
+
+    const expectedDate = new Date(`${expected}T00:00:00`)
+
+    expectedDate.setDate(expectedDate.getDate() - 1)
+
+    expected = toDateOnly(expectedDate)
   }
 
   return streak
