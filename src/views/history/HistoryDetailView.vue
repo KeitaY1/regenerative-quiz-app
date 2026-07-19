@@ -132,7 +132,7 @@ const closeQuestionDetail = (): void => {
 }
 
 const returnToList = async (): Promise<void> => {
-  await router.push(ROUTES.LEARNING_HISTORY)
+  await router.push(ROUTES.HISTORY)
 }
 
 onMounted(async () => {
@@ -148,7 +148,7 @@ onMounted(async () => {
   }
 
   if (!history.value) {
-    await router.replace(ROUTES.LEARNING_HISTORY)
+    await router.replace(ROUTES.HISTORY)
   }
 })
 </script>

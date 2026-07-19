@@ -1,12 +1,23 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import App from './App.vue'
-import router from './router'
-import './style.css'
+import App from '@/App.vue'
+import router from '@/router'
+import { useAuthStore } from '@/stores/authStore'
+import '@/style.css'
 
-const app = createApp(App)
+const bootstrap = async (): Promise<void> => {
+  const app = createApp(App)
+  const pinia = createPinia()
 
-app.use(createPinia())
-app.use(router)
+  app.use(pinia)
 
-app.mount('#app')
+  const authStore = useAuthStore(pinia)
+  await authStore.initialize()
+
+  app.use(router)
+  await router.isReady()
+
+  app.mount('#app')
+}
+
+void bootstrap()
