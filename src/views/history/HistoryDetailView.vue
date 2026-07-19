@@ -60,7 +60,8 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
   return [...history.value.answers]
     .sort((a, b) => a.order - b.order)
     .flatMap((answer) => {
-      const question = questionMap.value.get(answer.questionId)
+      // 履歴保存時のスナップショットを優先し、問題改訂後も当時の設問と解説を表示します。
+      const question = answer.question ?? questionMap.value.get(answer.questionId)
 
       if (!question) {
         return []
@@ -136,11 +137,13 @@ const returnToList = async (): Promise<void> => {
 }
 
 onMounted(async () => {
-  historyStore.reload()
   errorMessage.value = ''
 
   try {
-    await quizStore.ensureQuestionsLoaded()
+    await Promise.all([
+      historyStore.loadHistoryById(historyId.value),
+      quizStore.ensureQuestionsLoaded(),
+    ])
   } catch (error) {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 

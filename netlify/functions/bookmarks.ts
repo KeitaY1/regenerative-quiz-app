@@ -4,12 +4,8 @@ import { handleFunctionError } from './_shared/errors'
 import { json, methodNotAllowed, parseJsonBody } from './_shared/http'
 import { prisma } from './_shared/prisma'
 
-type BookmarkRequest = {
-  questionId: number
-}
-
 const validateQuestionId = (questionId: unknown): number => {
-  if (typeof questionId !== 'number' || !Number.isInteger(questionId)) {
+  if (typeof questionId !== 'number' || !Number.isInteger(questionId) || questionId <= 0) {
     throw new Error('INVALID_REQUEST')
   }
 
@@ -44,9 +40,13 @@ const handler: Handler = async (event) => {
     }
 
     if (event.httpMethod === 'POST') {
-      const body = parseJsonBody<BookmarkRequest>(event)
+      const body = parseJsonBody(event)
 
-      const questionId = validateQuestionId(body.questionId)
+      if (typeof body !== 'object' || body === null) {
+        throw new Error('INVALID_REQUEST')
+      }
+
+      const questionId = validateQuestionId(Reflect.get(body, 'questionId'))
 
       const question = await prisma.question.findFirst({
         where: {
@@ -84,6 +84,11 @@ const handler: Handler = async (event) => {
 
     if (event.httpMethod === 'DELETE') {
       const rawQuestionId = event.queryStringParameters?.questionId
+
+      // Number(undefined) が NaN になることに依存せず、必須パラメータを明示的に検証します。
+      if (!rawQuestionId) {
+        throw new Error('INVALID_REQUEST')
+      }
 
       const questionId = validateQuestionId(Number(rawQuestionId))
 

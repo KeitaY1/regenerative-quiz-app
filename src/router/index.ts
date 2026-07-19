@@ -33,7 +33,7 @@ export const ROUTES = {
   REVIEW_QUEUE: '/review',
 
   LEARNING_HISTORY: '/history',
-  LEARNING_HISTORY_DETAIL: '/history/:id',
+  LEARNING_HISTORY_DETAIL: '/history/:historyId',
 
   /**
    * 第1段階で生成したSidebarとの互換用です。
@@ -97,7 +97,7 @@ const routes: RouteRecordRaw[] = [
     meta: protectedMeta,
   },
   {
-    path: '/history/:historyId',
+    path: ROUTES.LEARNING_HISTORY_DETAIL,
     name: 'history-detail',
     component: HistoryDetailView,
     props: true,
@@ -186,8 +186,8 @@ router.beforeEach(async (to) => {
     }
   }
 
-  if (to.name === 'learning-history-detail' && authStore.isAuthenticated) {
-    const routeValue = to.params.id
+  if (to.name === 'history-detail' && authStore.isAuthenticated) {
+    const routeValue = to.params.historyId
 
     const historyId = Array.isArray(routeValue) ? routeValue[0] : routeValue
 
