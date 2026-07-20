@@ -1,19 +1,25 @@
 import type { Handler } from '@netlify/functions'
 import { requireUserId } from './_shared/auth'
 import { handleFunctionError } from './_shared/errors'
+import { FunctionError } from './_shared/functionError'
 import { json, methodNotAllowed, parseJsonBody } from './_shared/http'
 import { prisma } from './_shared/prisma'
-
-type BookmarkRequest = {
-  questionId: number
-}
+import { isPositiveInt32, isRecord } from './_shared/validation'
 
 const validateQuestionId = (questionId: unknown): number => {
-  if (typeof questionId !== 'number' || !Number.isInteger(questionId)) {
-    throw new Error('INVALID_REQUEST')
+  if (!isPositiveInt32(questionId)) {
+    throw new FunctionError('INVALID_REQUEST')
   }
 
   return questionId
+}
+
+const parseQuestionIdQuery = (questionId: string | undefined): number => {
+  if (!questionId || !/^[1-9]\d*$/.test(questionId)) {
+    throw new FunctionError('INVALID_REQUEST')
+  }
+
+  return validateQuestionId(Number(questionId))
 }
 
 const handler: Handler = async (event) => {
@@ -36,7 +42,7 @@ const handler: Handler = async (event) => {
 
       return json(
         200,
-        bookmarks.map((bookmark: { questionId: number; createdAt: Date }) => ({
+        bookmarks.map((bookmark) => ({
           questionId: bookmark.questionId,
           createdAt: bookmark.createdAt.toISOString(),
         })),
@@ -44,7 +50,11 @@ const handler: Handler = async (event) => {
     }
 
     if (event.httpMethod === 'POST') {
-      const body = parseJsonBody<BookmarkRequest>(event)
+      const body = parseJsonBody(event)
+
+      if (!isRecord(body)) {
+        throw new FunctionError('INVALID_REQUEST')
+      }
 
       const questionId = validateQuestionId(body.questionId)
 
@@ -59,7 +69,7 @@ const handler: Handler = async (event) => {
       })
 
       if (!question) {
-        throw new Error(`QUESTION_NOT_FOUND:${questionId}`)
+        throw new FunctionError('QUESTION_NOT_FOUND')
       }
 
       const bookmark = await prisma.bookmark.upsert({
@@ -83,9 +93,7 @@ const handler: Handler = async (event) => {
     }
 
     if (event.httpMethod === 'DELETE') {
-      const rawQuestionId = event.queryStringParameters?.questionId
-
-      const questionId = validateQuestionId(Number(rawQuestionId))
+      const questionId = parseQuestionIdQuery(event.queryStringParameters?.questionId)
 
       await prisma.bookmark.deleteMany({
         where: {

@@ -1,4 +1,5 @@
 import type { Prisma } from '../../../generated/prisma/client'
+import { isNonEmptyString, isPositiveInt32, isRecord } from './validation'
 
 export type QuizSessionWithAnswers = Prisma.QuizSessionGetPayload<{
   include: {
@@ -22,21 +23,42 @@ type QuestionSnapshot = {
   wrongChoiceExplanation?: Record<string, string>
 }
 
+const QUESTION_THEMES: QuestionSnapshot['theme'][] = [
+  'basic',
+  'stem_cell',
+  'ips',
+  'immune',
+  'cell_culture',
+]
+const DIFFICULTIES: QuestionSnapshot['difficulty'][] = ['beginner', 'intermediate', 'advanced']
+
+const isStringRecord = (value: unknown): value is Record<string, string> => {
+  return isRecord(value) && Object.values(value).every((entry) => typeof entry === 'string')
+}
+
 const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
-  if (typeof value !== 'object' || value === null) {
+  if (!isRecord(value)) {
     return false
   }
 
-  const item = value as Record<string, unknown>
+  const choices = value.choices
+  const answerIndex = value.answerIndex
 
   return (
-    typeof item.id === 'number' &&
-    typeof item.theme === 'string' &&
-    typeof item.difficulty === 'string' &&
-    typeof item.question === 'string' &&
-    Array.isArray(item.choices) &&
-    typeof item.answerIndex === 'number' &&
-    typeof item.explanation === 'string'
+    isPositiveInt32(value.id) &&
+    (value.revisionId === undefined || isNonEmptyString(value.revisionId)) &&
+    QUESTION_THEMES.some((theme) => theme === value.theme) &&
+    DIFFICULTIES.some((difficulty) => difficulty === value.difficulty) &&
+    isNonEmptyString(value.question) &&
+    Array.isArray(choices) &&
+    choices.length > 0 &&
+    choices.every(isNonEmptyString) &&
+    typeof answerIndex === 'number' &&
+    Number.isInteger(answerIndex) &&
+    answerIndex >= 0 &&
+    answerIndex < choices.length &&
+    isNonEmptyString(value.explanation) &&
+    (value.wrongChoiceExplanation === undefined || isStringRecord(value.wrongChoiceExplanation))
   )
 }
 
@@ -58,11 +80,7 @@ export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
   })
 
   const themes = [
-    ...new Set(
-      answers.flatMap((answer) =>
-        answer.question ? [answer.question.theme] : [],
-      ),
-    ),
+    ...new Set(answers.flatMap((answer) => (answer.question ? [answer.question.theme] : []))),
   ]
 
   const correctRate =

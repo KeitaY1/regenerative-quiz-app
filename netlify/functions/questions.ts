@@ -4,20 +4,6 @@ import { handleFunctionError } from './_shared/errors'
 import { json, methodNotAllowed } from './_shared/http'
 import { prisma } from './_shared/prisma'
 
-type PublishedQuestionRow = {
-  id: number
-  currentRevision: {
-    id: string
-    themeCode: string
-    difficulty: 'beginner' | 'intermediate' | 'advanced'
-    questionText: string
-    choices: unknown
-    correctAnswerIndex: number
-    explanation: string
-    wrongChoiceExplanations: unknown
-  } | null
-}
-
 const handler: Handler = async (event) => {
   try {
     if (event.httpMethod !== 'GET') {
@@ -26,7 +12,7 @@ const handler: Handler = async (event) => {
 
     await requireUserId(event)
 
-    const questions: PublishedQuestionRow[] = (await prisma.question.findMany({
+    const questions = await prisma.question.findMany({
       where: {
         status: 'published',
         currentRevisionId: {
@@ -46,11 +32,11 @@ const handler: Handler = async (event) => {
       include: {
         currentRevision: true,
       },
-    })) as PublishedQuestionRow[]
+    })
 
     return json(
       200,
-      questions.flatMap((question: PublishedQuestionRow) => {
+      questions.flatMap((question) => {
         const revision = question.currentRevision
 
         if (!revision) {

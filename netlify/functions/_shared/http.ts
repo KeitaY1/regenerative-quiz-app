@@ -1,4 +1,5 @@
 import type { HandlerEvent, HandlerResponse } from '@netlify/functions'
+import { FunctionError } from './functionError'
 
 export const json = (statusCode: number, body: unknown): HandlerResponse => {
   return {
@@ -11,15 +12,17 @@ export const json = (statusCode: number, body: unknown): HandlerResponse => {
   }
 }
 
-export const parseJsonBody = <T>(event: HandlerEvent): T => {
+export const parseJsonBody = (event: HandlerEvent): unknown => {
   if (!event.body) {
-    throw new Error('INVALID_REQUEST')
+    throw new FunctionError('INVALID_REQUEST')
   }
 
   try {
-    return JSON.parse(event.body) as T
+    const parsedBody: unknown = JSON.parse(event.body)
+
+    return parsedBody
   } catch {
-    throw new Error('INVALID_REQUEST')
+    throw new FunctionError('INVALID_REQUEST')
   }
 }
 

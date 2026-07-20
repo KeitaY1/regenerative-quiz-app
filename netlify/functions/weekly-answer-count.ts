@@ -1,6 +1,7 @@
 import type { Handler } from '@netlify/functions'
 import { requireUserId } from './_shared/auth'
 import { handleFunctionError } from './_shared/errors'
+import { FunctionError } from './_shared/functionError'
 import { json, methodNotAllowed } from './_shared/http'
 import { prisma } from './_shared/prisma'
 
@@ -38,13 +39,14 @@ const handler: Handler = async (event) => {
 
     const offsetText = event.queryStringParameters?.timezoneOffsetMinutes
 
+    if (offsetText !== undefined && !/^-?\d+$/.test(offsetText)) {
+      throw new FunctionError('INVALID_REQUEST')
+    }
+
     const timezoneOffsetMinutes = Number(offsetText ?? 0)
 
-    if (
-      !Number.isFinite(timezoneOffsetMinutes) ||
-      Math.abs(timezoneOffsetMinutes) > 24 * 60
-    ) {
-      throw new Error('INVALID_REQUEST')
+    if (!Number.isSafeInteger(timezoneOffsetMinutes) || Math.abs(timezoneOffsetMinutes) > 24 * 60) {
+      throw new FunctionError('INVALID_REQUEST')
     }
 
     const count = await prisma.quizAnswer.count({
