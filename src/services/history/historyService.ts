@@ -1,5 +1,10 @@
 import { THEME_LABELS, getDifficultyFilterLabel } from '@/constants/quiz'
-import type { History, RecentHistoryListItem, WeakTheme } from '@/types/history'
+import type {
+  History,
+  HistoryAnswer,
+  RecentHistoryListItem,
+  WeakTheme,
+} from '@/types/history'
 import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { calculateRate } from '@/utils/number'
@@ -27,6 +32,16 @@ export type HistoryFilterCondition = {
   theme: HistoryThemeFilter
   difficulty: HistoryDifficultyFilter
 }
+
+export type HistoryQuestionResolution =
+  | {
+      source: 'snapshot' | 'current'
+      question: Question
+    }
+  | {
+      source: 'unavailable'
+      question: null
+    }
 
 export const createHistoryFromSession = (
   session: QuizSession,
@@ -74,12 +89,70 @@ export const sortHistoriesByNewest = (histories: History[]): History[] => {
   })
 }
 
+const isAnswerConsistentWithQuestion = (
+  answer: HistoryAnswer,
+  question: Question,
+): boolean => {
+  const selectedAnswerIndex = answer.selectedAnswerIndex
+  const correctAnswerIndex = question.answerIndex
+
+  return (
+    question.id === answer.questionId &&
+    Array.isArray(question.choices) &&
+    question.choices.every((choice) => typeof choice === 'string') &&
+    Number.isInteger(selectedAnswerIndex) &&
+    selectedAnswerIndex >= 0 &&
+    selectedAnswerIndex < question.choices.length &&
+    Number.isInteger(correctAnswerIndex) &&
+    correctAnswerIndex >= 0 &&
+    correctAnswerIndex < question.choices.length &&
+    answer.answerIndex === correctAnswerIndex &&
+    answer.isCorrect === (selectedAnswerIndex === correctAnswerIndex)
+  )
+}
+
+export const resolveHistoryQuestion = (
+  answer: HistoryAnswer,
+  currentQuestionById: ReadonlyMap<number, Question>,
+): HistoryQuestionResolution => {
+  if (answer.question) {
+    return isAnswerConsistentWithQuestion(answer, answer.question)
+      ? {
+          source: 'snapshot',
+          question: answer.question,
+        }
+      : {
+          source: 'unavailable',
+          question: null,
+        }
+  }
+
+  // スナップショットがない互換履歴だけ現在版で補完する。
+  // indexや正誤が一致しない場合は、別revisionの選択肢本文を回答へ結び付けない。
+  const currentQuestion = currentQuestionById.get(answer.questionId)
+
+  if (
+    !currentQuestion ||
+    !isAnswerConsistentWithQuestion(answer, currentQuestion)
+  ) {
+    return {
+      source: 'unavailable',
+      question: null,
+    }
+  }
+
+  return {
+    source: 'current',
+    question: currentQuestion,
+  }
+}
+
 export const getQuestionsForHistory = (
   history: History,
   questionMap: Map<number, Question>,
 ): Question[] => {
   return history.answers.flatMap((answer) => {
-    const question = answer.question ?? questionMap.get(answer.questionId)
+    const { question } = resolveHistoryQuestion(answer, questionMap)
 
     return question ? [question] : []
   })

@@ -10,6 +10,7 @@ import {
   getHistoryDifficultyLabel,
   getHistoryModeLabel,
   getHistoryThemeLabel,
+  resolveHistoryQuestion,
 } from '@/services/history/historyService'
 import type { HistoryAnswer } from '@/types/history'
 import { useHistoryStore } from '@/stores/historyStore'
@@ -20,10 +21,23 @@ import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
 type QuestionFilter = 'all' | 'incorrect'
 
-type HistoryQuestionItem = {
+type AvailableHistoryQuestionItem = {
   answer: HistoryAnswer
   question: Question
+  source: 'snapshot' | 'current'
+  isCorrect: boolean
 }
+
+type UnavailableHistoryQuestionItem = {
+  answer: HistoryAnswer
+  question: null
+  source: 'unavailable'
+  isCorrect: boolean
+}
+
+type HistoryQuestionItem =
+  | AvailableHistoryQuestionItem
+  | UnavailableHistoryQuestionItem
 
 const props = defineProps<{
   historyId: string
@@ -35,18 +49,24 @@ const quizStore = useQuizStore()
 
 const activeFilter = ref<QuestionFilter>('all')
 
-const selectedItem = ref<HistoryQuestionItem | null>(null)
+const selectedItem = ref<AvailableHistoryQuestionItem | null>(null)
 
-const errorMessage = ref('')
+const currentQuestionCatalogErrorMessage = ref('')
+
+const isLoadingCurrentQuestionCatalog = ref(false)
 
 const history = computed(() => {
   return historyStore.getHistoryById(props.historyId)
 })
 
-const questionMap = computed(() => {
+const currentQuestionById = computed(() => {
   return new Map<number, Question>(
     quizStore.allQuestions.map((question) => [question.id, question]),
   )
+})
+
+const needsCurrentQuestionCatalog = computed(() => {
+  return history.value?.answers.some((answer) => !answer.question) ?? false
 })
 
 const questionItems = computed<HistoryQuestionItem[]>(() => {
@@ -56,25 +76,35 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
 
   return [...history.value.answers]
     .sort((a, b) => a.order - b.order)
-    .flatMap((answer) => {
-      const question = questionMap.value.get(answer.questionId)
+    .map((answer): HistoryQuestionItem => {
+      const resolution = resolveHistoryQuestion(
+        answer,
+        currentQuestionById.value,
+      )
 
-      if (!question) {
-        return []
+      if (resolution.source === 'unavailable') {
+        return {
+          answer,
+          question: null,
+          source: resolution.source,
+          isCorrect: answer.isCorrect,
+        }
       }
 
-      return [
-        {
-          answer,
-          question,
-        },
-      ]
+      return {
+        answer,
+        question: resolution.question,
+        source: resolution.source,
+        // 解決済み問題の正解indexを基準にし、別revisionの正誤情報を混在させない。
+        isCorrect:
+          answer.selectedAnswerIndex === resolution.question.answerIndex,
+      }
     })
 })
 
 const displayedQuestionItems = computed(() => {
   if (activeFilter.value === 'incorrect') {
-    return questionItems.value.filter((item) => !item.answer.isCorrect)
+    return questionItems.value.filter((item) => !item.isCorrect)
   }
 
   return questionItems.value
@@ -85,7 +115,7 @@ const themeLabel = computed(() => {
     return ''
   }
 
-  return getHistoryThemeLabel(history.value, questionMap.value)
+  return getHistoryThemeLabel(history.value, currentQuestionById.value)
 })
 
 const difficultyLabel = computed(() => {
@@ -93,7 +123,7 @@ const difficultyLabel = computed(() => {
     return ''
   }
 
-  return getHistoryDifficultyLabel(history.value, questionMap.value)
+  return getHistoryDifficultyLabel(history.value, currentQuestionById.value)
 })
 
 const incorrectCount = computed(() => {
@@ -120,7 +150,7 @@ const getChoiceLabel = (index: number): string => {
   return CHOICE_LABELS[index] ?? '-'
 }
 
-const openQuestionDetail = (item: HistoryQuestionItem): void => {
+const openQuestionDetail = (item: AvailableHistoryQuestionItem): void => {
   selectedItem.value = item
 }
 
@@ -133,14 +163,23 @@ const returnToList = async (): Promise<void> => {
 }
 
 onMounted(async () => {
-  errorMessage.value = ''
+  currentQuestionCatalogErrorMessage.value = ''
+
+  if (!needsCurrentQuestionCatalog.value) {
+    return
+  }
+
+  isLoadingCurrentQuestionCatalog.value = true
 
   try {
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 
-    errorMessage.value = '問題データを読み込めませんでした。'
+    currentQuestionCatalogErrorMessage.value =
+      '問題データを読み込めませんでした。'
+  } finally {
+    isLoadingCurrentQuestionCatalog.value = false
   }
 })
 </script>
@@ -246,14 +285,14 @@ onMounted(async () => {
         </section>
 
         <p
-          v-if="errorMessage"
+          v-if="currentQuestionCatalogErrorMessage"
           class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
         >
-          {{ errorMessage }}
+          {{ currentQuestionCatalogErrorMessage }}
         </p>
 
         <div
-          v-if="quizStore.isLoading"
+          v-if="isLoadingCurrentQuestionCatalog"
           class="mt-5 rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm"
         >
           <div
@@ -277,7 +316,7 @@ onMounted(async () => {
         >
           <article
             v-for="item in displayedQuestionItems"
-            :key="item.question.id"
+            :key="`${item.answer.questionId}-${item.answer.order}`"
             class="grid gap-4 border-b border-slate-200 py-5 last:border-b-0 lg:grid-cols-[48px_minmax(0,1fr)_90px_190px] lg:items-center"
           >
             <p class="text-3xl font-black text-slate-950">
@@ -285,8 +324,15 @@ onMounted(async () => {
             </p>
 
             <div class="min-w-0">
-              <h2 class="font-black leading-7 text-slate-900">
+              <h2
+                v-if="item.question"
+                class="font-black leading-7 text-slate-900"
+              >
                 {{ item.question.question }}
+              </h2>
+
+              <h2 v-else class="font-black leading-7 text-slate-700">
+                問題内容を取得できませんでした
               </h2>
 
               <p class="mt-1.5 text-sm font-medium text-slate-600">
@@ -299,7 +345,11 @@ onMounted(async () => {
 
                 正解：
                 <strong class="text-slate-900">
-                  {{ getChoiceLabel(item.answer.answerIndex) }}
+                  {{
+                    getChoiceLabel(
+                      item.question?.answerIndex ?? item.answer.answerIndex,
+                    )
+                  }}
                 </strong>
               </p>
             </div>
@@ -307,21 +357,29 @@ onMounted(async () => {
             <span
               class="inline-flex w-fit items-center justify-center rounded-lg px-4 py-1.5 text-sm font-black"
               :class="
-                item.answer.isCorrect
+                item.isCorrect
                   ? 'bg-emerald-100 text-emerald-700'
                   : 'bg-rose-100 text-rose-600'
               "
             >
-              {{ item.answer.isCorrect ? '正解' : '不正解' }}
+              {{ item.isCorrect ? '正解' : '不正解' }}
             </span>
 
             <button
+              v-if="item.source !== 'unavailable'"
               type="button"
               class="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-600 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
               @click="openQuestionDetail(item)"
             >
               問題と解説を見る
             </button>
+
+            <span
+              v-else
+              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 px-5 text-center text-sm font-bold text-slate-600"
+            >
+              問題と解説を表示できません
+            </span>
           </article>
         </section>
 
@@ -392,7 +450,7 @@ onMounted(async () => {
               <div
                 class="mt-3 flex items-start gap-3 rounded-xl p-4 font-bold ring-1"
                 :class="
-                  selectedItem.answer.isCorrect
+                  selectedItem.isCorrect
                     ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
                     : 'bg-rose-50 text-rose-900 ring-rose-200'
                 "
@@ -409,7 +467,7 @@ onMounted(async () => {
               </div>
             </section>
 
-            <section v-if="!selectedItem.answer.isCorrect">
+            <section v-if="!selectedItem.isCorrect">
               <h3 class="font-black text-slate-900">正解の選択肢</h3>
 
               <div
