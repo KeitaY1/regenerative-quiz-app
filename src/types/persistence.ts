@@ -37,16 +37,42 @@ export type HistoryResponse = History
 
 export type BookmarkResponse = BookmarkItem
 
-export const createSaveHistoryRequest = (
-  session: QuizSession,
-): SaveHistoryRequest => {
+const QUIZ_THEMES: readonly QuizTheme[] = ['basic', 'stem_cell', 'ips', 'immune', 'cell_culture']
+
+const DIFFICULTIES: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced']
+
+/** 永続化境界から取得した値を、アプリケーション型へ安全に絞り込みます。 */
+export const isPersistedQuestion = (value: unknown): value is PersistedQuestion => {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const question = value as Record<string, unknown>
+
+  return (
+    typeof question.id === 'number' &&
+    Number.isInteger(question.id) &&
+    typeof question.revisionId === 'string' &&
+    QUIZ_THEMES.includes(question.theme as QuizTheme) &&
+    DIFFICULTIES.includes(question.difficulty as Difficulty) &&
+    typeof question.question === 'string' &&
+    Array.isArray(question.choices) &&
+    question.choices.length === 4 &&
+    question.choices.every((choice) => typeof choice === 'string') &&
+    typeof question.answerIndex === 'number' &&
+    Number.isInteger(question.answerIndex) &&
+    question.answerIndex >= 0 &&
+    question.answerIndex < question.choices.length &&
+    typeof question.explanation === 'string'
+  )
+}
+
+export const createSaveHistoryRequest = (session: QuizSession): SaveHistoryRequest => {
   if (!session.completedAt) {
     throw new Error('完了していないクイズは保存できません。')
   }
 
-  const questionMap = new Map(
-    session.questions.map((question) => [question.id, question]),
-  )
+  const questionMap = new Map(session.questions.map((question) => [question.id, question]))
 
   return {
     sessionId: session.id,

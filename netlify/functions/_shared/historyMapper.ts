@@ -22,6 +22,20 @@ type QuestionSnapshot = {
   wrongChoiceExplanation?: Record<string, string>
 }
 
+const THEMES: readonly QuestionSnapshot['theme'][] = [
+  'basic',
+  'stem_cell',
+  'ips',
+  'immune',
+  'cell_culture',
+]
+
+const DIFFICULTIES: readonly QuestionSnapshot['difficulty'][] = [
+  'beginner',
+  'intermediate',
+  'advanced',
+]
+
 const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -31,11 +45,16 @@ const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
 
   return (
     typeof item.id === 'number' &&
-    typeof item.theme === 'string' &&
-    typeof item.difficulty === 'string' &&
+    THEMES.includes(item.theme as QuestionSnapshot['theme']) &&
+    DIFFICULTIES.includes(item.difficulty as QuestionSnapshot['difficulty']) &&
     typeof item.question === 'string' &&
     Array.isArray(item.choices) &&
+    item.choices.length === 4 &&
+    item.choices.every((choice) => typeof choice === 'string') &&
     typeof item.answerIndex === 'number' &&
+    Number.isInteger(item.answerIndex) &&
+    item.answerIndex >= 0 &&
+    item.answerIndex < item.choices.length &&
     typeof item.explanation === 'string'
   )
 }
@@ -58,11 +77,7 @@ export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
   })
 
   const themes = [
-    ...new Set(
-      answers.flatMap((answer) =>
-        answer.question ? [answer.question.theme] : [],
-      ),
-    ),
+    ...new Set(answers.flatMap((answer) => (answer.question ? [answer.question.theme] : []))),
   ]
 
   const correctRate =

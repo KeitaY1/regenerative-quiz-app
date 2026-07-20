@@ -11,13 +11,13 @@ export const json = (statusCode: number, body: unknown): HandlerResponse => {
   }
 }
 
-export const parseJsonBody = <T>(event: HandlerEvent): T => {
+export const parseJsonBody = (event: HandlerEvent): unknown => {
   if (!event.body) {
     throw new Error('INVALID_REQUEST')
   }
 
   try {
-    return JSON.parse(event.body) as T
+    return JSON.parse(event.body) as unknown
   } catch {
     throw new Error('INVALID_REQUEST')
   }

@@ -42,6 +42,7 @@ const handler: Handler = async (event) => {
 
     if (
       !Number.isFinite(timezoneOffsetMinutes) ||
+      !Number.isInteger(timezoneOffsetMinutes) ||
       Math.abs(timezoneOffsetMinutes) > 24 * 60
     ) {
       throw new Error('INVALID_REQUEST')

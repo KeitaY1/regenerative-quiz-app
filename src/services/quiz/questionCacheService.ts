@@ -1,4 +1,5 @@
 import type { PersistedQuestion } from '@/types/persistence'
+import { isPersistedQuestion } from '@/types/persistence'
 
 const DATABASE_NAME = 'regenerative-quiz-question-cache'
 
@@ -59,9 +60,7 @@ const waitForTransaction = (transaction: IDBTransaction): Promise<void> => {
     }
 
     transaction.onabort = () => {
-      reject(
-        transaction.error ?? new Error('IndexedDBの更新が中断されました。'),
-      )
+      reject(transaction.error ?? new Error('IndexedDBの更新が中断されました。'))
     }
   })
 }
@@ -89,27 +88,20 @@ export const questionCacheService = {
     try {
       const transaction = database.transaction(QUESTION_STORE, 'readonly')
 
-      const questions = await requestToPromise(
-        transaction.objectStore(QUESTION_STORE).getAll(),
-      )
+      const questions = await requestToPromise(transaction.objectStore(QUESTION_STORE).getAll())
 
-      return questions as PersistedQuestion[]
+      // IndexedDBは旧バージョンの値も保持し得るため、境界で検証して不正なキャッシュを捨てます。
+      return Array.isArray(questions) ? questions.filter(isPersistedQuestion) : []
     } finally {
       database.close()
     }
   },
 
-  async replaceQuestions(
-    questions: PersistedQuestion[],
-    catalogVersion: string,
-  ): Promise<void> {
+  async replaceQuestions(questions: PersistedQuestion[], catalogVersion: string): Promise<void> {
     const database = await openDatabase()
 
     try {
-      const transaction = database.transaction(
-        [QUESTION_STORE, META_STORE],
-        'readwrite',
-      )
+      const transaction = database.transaction([QUESTION_STORE, META_STORE], 'readwrite')
 
       const questionStore = transaction.objectStore(QUESTION_STORE)
 
@@ -119,9 +111,7 @@ export const questionCacheService = {
         questionStore.put(question)
       })
 
-      transaction
-        .objectStore(META_STORE)
-        .put(catalogVersion, CATALOG_VERSION_KEY)
+      transaction.objectStore(META_STORE).put(catalogVersion, CATALOG_VERSION_KEY)
 
       await waitForTransaction(transaction)
     } finally {
@@ -133,10 +123,7 @@ export const questionCacheService = {
     const database = await openDatabase()
 
     try {
-      const transaction = database.transaction(
-        [QUESTION_STORE, META_STORE],
-        'readwrite',
-      )
+      const transaction = database.transaction([QUESTION_STORE, META_STORE], 'readwrite')
 
       transaction.objectStore(QUESTION_STORE).clear()
 
