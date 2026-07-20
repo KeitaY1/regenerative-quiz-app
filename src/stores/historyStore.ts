@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { ApiError, ApiNetworkError } from '@/services/api/apiClient'
 import { historyApi } from '@/services/api/historyApi'
 import {
   createHistoryFromSession,
@@ -17,6 +18,24 @@ import { useAuthStore } from '@/stores/authStore'
 
 let loadPromise: Promise<void> | null = null
 
+export type HistoryDetailLoadResult =
+  | {
+      status: 'loaded'
+      history: History
+    }
+  | {
+      status: 'unauthenticated' | 'not-found'
+    }
+  | {
+      status: 'failed'
+      reason:
+        | 'invalid-request'
+        | 'unauthorized'
+        | 'network'
+        | 'server'
+        | 'unknown'
+    }
+
 export const useHistoryStore = defineStore('history', () => {
   const histories = ref<History[]>([])
 
@@ -27,6 +46,8 @@ export const useHistoryStore = defineStore('history', () => {
   const isLoaded = ref(false)
 
   const errorMessage = ref('')
+
+  const detailErrorMessage = ref('')
 
   const loadedForUserId = ref<string | null>(null)
 
@@ -42,6 +63,7 @@ export const useHistoryStore = defineStore('history', () => {
     isLoaded.value = false
     loadedForUserId.value = null
     errorMessage.value = ''
+    detailErrorMessage.value = ''
   }
 
   const reload = async (force = false): Promise<void> => {
@@ -147,36 +169,110 @@ export const useHistoryStore = defineStore('history', () => {
 
   const loadHistoryById = async (
     historyId: string,
-  ): Promise<History | undefined> => {
+  ): Promise<HistoryDetailLoadResult> => {
     const userId = getCurrentUserId()
 
     if (!userId) {
       clear()
-      return undefined
+      return {
+        status: 'unauthenticated',
+      }
     }
 
-    if (loadedForUserId.value !== userId) {
-      await reload(true)
+    if (loadedForUserId.value && loadedForUserId.value !== userId) {
+      clear()
     }
 
-    const existing = getHistoryById(historyId)
+    detailErrorMessage.value = ''
 
-    if (existing) {
-      return existing
+    const cachedHistory =
+      loadedForUserId.value === userId
+        ? getHistoryById(historyId)
+        : undefined
+
+    if (cachedHistory) {
+      return {
+        status: 'loaded',
+        history: cachedHistory,
+      }
     }
 
     try {
       const history = await historyApi.getById(historyId)
 
+      // 取得中にユーザーが切り替わった場合、別ユーザーのStoreへ結果を混在させない。
+      if (getCurrentUserId() !== userId) {
+        return {
+          status: 'unauthenticated',
+        }
+      }
+
       histories.value = sortHistoriesByNewest(
         upsertHistory(histories.value, history),
       )
+      loadedForUserId.value = userId
 
-      return history
+      return {
+        status: 'loaded',
+        history,
+      }
     } catch (error) {
-      console.error('[historyStore] 学習履歴詳細の取得に失敗しました。', error)
+      if (error instanceof ApiError && error.status === 404) {
+        return {
+          status: 'not-found',
+        }
+      }
 
-      return undefined
+      if (error instanceof ApiError && error.status === 400) {
+        detailErrorMessage.value = '履歴IDが不正です。'
+
+        return {
+          status: 'failed',
+          reason: 'invalid-request',
+        }
+      }
+
+      if (error instanceof ApiError && error.status === 401) {
+        detailErrorMessage.value = '認証情報を確認できませんでした。再度ログインしてください。'
+
+        return {
+          status: 'failed',
+          reason: 'unauthorized',
+        }
+      }
+
+      if (error instanceof ApiNetworkError) {
+        detailErrorMessage.value = error.message
+
+        return {
+          status: 'failed',
+          reason: 'network',
+        }
+      }
+
+      if (error instanceof ApiError && error.status >= 500) {
+        detailErrorMessage.value =
+          'サーバー処理中にエラーが発生しました。時間をおいて再度お試しください。'
+
+        return {
+          status: 'failed',
+          reason: 'server',
+        }
+      }
+
+      console.error(
+        '[historyStore] 学習履歴詳細の取得中に予期しないエラーが発生しました。',
+        {
+          name: error instanceof Error ? error.name : typeof error,
+        },
+      )
+
+      detailErrorMessage.value = '学習履歴を取得できませんでした。'
+
+      return {
+        status: 'failed',
+        reason: 'unknown',
+      }
     }
   }
 
@@ -210,6 +306,7 @@ export const useHistoryStore = defineStore('history', () => {
     isLoading,
     isLoaded,
     errorMessage,
+    detailErrorMessage,
     recentHistories,
     previousWeeklyAnswerCount,
     weeklyAnswerDelta,

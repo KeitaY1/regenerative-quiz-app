@@ -33,7 +33,7 @@ export const ROUTES = {
   REVIEW_QUEUE: '/review',
 
   LEARNING_HISTORY: '/history',
-  LEARNING_HISTORY_DETAIL: '/history/:id',
+  LEARNING_HISTORY_DETAIL: '/history/:historyId',
 
   /**
    * 第1段階で生成したSidebarとの互換用です。
@@ -50,6 +50,10 @@ export const ROUTES = {
 } as const
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
+
+export const ROUTE_NAMES = {
+  HISTORY_DETAIL: 'history-detail',
+} as const
 
 export const buildHistoryDetailPath = (historyId: string): string => {
   return `${ROUTES.LEARNING_HISTORY}/` + encodeURIComponent(historyId)
@@ -97,8 +101,8 @@ const routes: RouteRecordRaw[] = [
     meta: protectedMeta,
   },
   {
-    path: '/history/:historyId',
-    name: 'history-detail',
+    path: ROUTES.LEARNING_HISTORY_DETAIL,
+    name: ROUTE_NAMES.HISTORY_DETAIL,
     component: HistoryDetailView,
     props: true,
     meta: {
@@ -186,12 +190,11 @@ router.beforeEach(async (to) => {
     }
   }
 
-  if (to.name === 'learning-history-detail' && authStore.isAuthenticated) {
-    const routeValue = to.params.id
+  if (to.name === ROUTE_NAMES.HISTORY_DETAIL && authStore.isAuthenticated) {
+    const routeValue = to.params.historyId
+    const historyId = typeof routeValue === 'string' ? routeValue : ''
 
-    const historyId = Array.isArray(routeValue) ? routeValue[0] : routeValue
-
-    if (typeof historyId !== 'string' || !historyId) {
+    if (!historyId.trim() || historyId.length > 100) {
       return {
         path: ROUTES.LEARNING_HISTORY,
       }
@@ -199,9 +202,18 @@ router.beforeEach(async (to) => {
 
     const historyStore = useHistoryStore()
 
-    const history = await historyStore.loadHistoryById(historyId)
+    const loadResult = await historyStore.loadHistoryById(historyId)
 
-    if (!history) {
+    if (loadResult.status === 'unauthenticated') {
+      return {
+        path: ROUTES.LOGIN,
+        query: {
+          redirect: to.fullPath,
+        },
+      }
+    }
+
+    if (loadResult.status === 'not-found') {
       return {
         path: ROUTES.LEARNING_HISTORY,
       }

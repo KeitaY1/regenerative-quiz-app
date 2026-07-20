@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -25,7 +25,10 @@ type HistoryQuestionItem = {
   question: Question
 }
 
-const route = useRoute()
+const props = defineProps<{
+  historyId: string
+}>()
+
 const router = useRouter()
 const historyStore = useHistoryStore()
 const quizStore = useQuizStore()
@@ -36,14 +39,8 @@ const selectedItem = ref<HistoryQuestionItem | null>(null)
 
 const errorMessage = ref('')
 
-const historyId = computed(() => {
-  const value = route.params.historyId
-
-  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '')
-})
-
 const history = computed(() => {
-  return historyStore.getHistoryById(historyId.value)
+  return historyStore.getHistoryById(props.historyId)
 })
 
 const questionMap = computed(() => {
@@ -136,7 +133,6 @@ const returnToList = async (): Promise<void> => {
 }
 
 onMounted(async () => {
-  historyStore.reload()
   errorMessage.value = ''
 
   try {
@@ -145,10 +141,6 @@ onMounted(async () => {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 
     errorMessage.value = '問題データを読み込めませんでした。'
-  }
-
-  if (!history.value) {
-    await router.replace(ROUTES.HISTORY)
   }
 })
 </script>
@@ -343,6 +335,14 @@ onMounted(async () => {
           </button>
         </div>
       </template>
+
+      <p
+        v-else-if="historyStore.detailErrorMessage"
+        role="alert"
+        class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
+      >
+        {{ historyStore.detailErrorMessage }}
+      </p>
     </div>
 
     <!-- 問題・解説モーダル -->
