@@ -1,3 +1,4 @@
+/* フロントエンドのセッションモデルと、Netlify Functionsの入出力モデルを接続する型・変換処理。 */
 import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import type { DifficultyFilter, QuizMode, QuizSession } from '@/types/quiz'
 import type { History } from '@/types/history'
@@ -37,6 +38,7 @@ export type HistoryResponse = History
 
 export type BookmarkResponse = BookmarkItem
 
+/** 完了セッションを履歴保存APIの入力へ変換し、各回答へ表示時のrevision IDを対応付ける。 */
 export const createSaveHistoryRequest = (
   session: QuizSession,
 ): SaveHistoryRequest => {
@@ -44,6 +46,8 @@ export const createSaveHistoryRequest = (
     throw new Error('完了していないクイズは保存できません。')
   }
 
+  // キーは問題ID、値は回答時にセッションへ固定されたQuestion。
+  // 現在カタログを引き直さず、このQuestionのrevisionIdをサーバーへ渡す。
   const questionMap = new Map(
     session.questions.map((question) => [question.id, question]),
   )

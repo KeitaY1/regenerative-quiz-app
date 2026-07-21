@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* ログイン入力をAuth Storeへ渡し、成功後はRouterガードが保持した元URLへ戻す画面。 */
 import { computed, onMounted, ref } from 'vue'
 import {
   RouterLink,
@@ -17,10 +18,12 @@ const authStore = useAuthStore()
 const email = ref('')
 const password = ref('')
 
+// メール確認リンクから戻った場合だけ、確認完了メッセージを表示する。
 const isEmailConfirmed = computed(
   () => route.query.confirmed === '1',
 )
 
+/** 外部URLへの遷移を防ぎつつ、認証前に開いていたアプリ内URLを復元する。 */
 const getSafeRedirectPath = (): string => {
   const redirect = route.query.redirect
 
@@ -43,10 +46,12 @@ const handleSubmit = async (): Promise<void> => {
 
   if (!signedIn) return
 
+  // 履歴詳細などの直リンクでは、ログイン画面を履歴へ残さず元URLへ戻る。
   await router.replace(getSafeRedirectPath())
 }
 
 onMounted(() => {
+  // 前の認証操作で残ったエラーを、ログイン画面の初期表示へ混在させない。
   authStore.clearError()
 })
 </script>

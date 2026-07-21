@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * Routerガードが取得した1件の履歴を、回答時点の問題内容とともに表示する画面。
+ * スナップショットを最優先し、持たない旧履歴だけ現在カタログで安全に補完する。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -39,6 +43,7 @@ type HistoryQuestionItem =
   | AvailableHistoryQuestionItem
   | UnavailableHistoryQuestionItem
 
+// Routerの/history/:historyIdからprops:trueで渡される、表示対象のセッションID。
 const props = defineProps<{
   historyId: string
 }>()
@@ -49,26 +54,34 @@ const quizStore = useQuizStore()
 
 const activeFilter = ref<QuestionFilter>('all')
 
+// 解決済みQuestionを保持し、一覧とモーダルが同じrevisionの内容を参照する。
 const selectedItem = ref<AvailableHistoryQuestionItem | null>(null)
 
 const currentQuestionCatalogErrorMessage = ref('')
 
 const isLoadingCurrentQuestionCatalog = ref(false)
 
+// Routerガードが詳細APIからStoreへ登録した履歴を、historyIdで参照する。
 const history = computed(() => {
   return historyStore.getHistoryById(props.historyId)
 })
 
+// キーは問題ID、値は現在公開中の問題。スナップショットなし履歴の補完に限定して使う。
 const currentQuestionById = computed(() => {
   return new Map<number, Question>(
     quizStore.allQuestions.map((question) => [question.id, question]),
   )
 })
 
+// 全回答にスナップショットがあれば、現在カタログのAPI・IndexedDB読込は不要となる。
 const needsCurrentQuestionCatalog = computed(() => {
   return history.value?.answers.some((answer) => !answer.question) ?? false
 })
 
+/**
+ * 回答順を維持したまま、各回答へ同じrevisionに基づくQuestionと正誤を結び付ける。
+ * 解決不能な回答も削除せず、question:nullの行として履歴件数に残す。
+ */
 const questionItems = computed<HistoryQuestionItem[]>(() => {
   if (!history.value) {
     return []
@@ -83,6 +96,7 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
       )
 
       if (resolution.source === 'unavailable') {
+        // 本文を安全に再現できなくても、回答済み・回答順・保存済み正誤は表示へ残す。
         return {
           answer,
           question: null,
@@ -102,6 +116,7 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
     })
 })
 
+// 「不正解のみ」も解決済みQuestionから算出したisCorrectを基準にする。
 const displayedQuestionItems = computed(() => {
   if (activeFilter.value === 'incorrect') {
     return questionItems.value.filter((item) => !item.isCorrect)
@@ -151,6 +166,7 @@ const getChoiceLabel = (index: number): string => {
 }
 
 const openQuestionDetail = (item: AvailableHistoryQuestionItem): void => {
+  // 一覧で解決したQuestionをそのまま保持し、モーダルで現在版を再検索しない。
   selectedItem.value = item
 }
 
@@ -166,18 +182,21 @@ onMounted(async () => {
   currentQuestionCatalogErrorMessage.value = ''
 
   if (!needsCurrentQuestionCatalog.value) {
+    // 回答時点のスナップショットだけで再現できる履歴は、現在カタログに依存させない。
     return
   }
 
   isLoadingCurrentQuestionCatalog.value = true
 
   try {
+    // 互換履歴に不足する回答がある場合だけ、APIまたはIndexedDBから現在問題を補う。
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 
     currentQuestionCatalogErrorMessage.value =
       '問題データを読み込めませんでした。'
+    // 取得失敗後もスナップショット付き回答と、表示不能の回答行はそのまま描画する。
   } finally {
     isLoadingCurrentQuestionCatalog.value = false
   }
@@ -309,7 +328,7 @@ onMounted(async () => {
           description="この学習履歴には、条件に一致する問題がありません。"
         />
 
-        <!-- 問題一覧 -->
+        <!-- 解決不能な回答も除外せず、回答順と履歴全体の件数を維持して表示する -->
         <section
           v-else
           class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 shadow-sm md:px-6"
@@ -403,7 +422,7 @@ onMounted(async () => {
       </p>
     </div>
 
-    <!-- 問題・解説モーダル -->
+    <!-- 一覧と同じ解決済みQuestionを使い、回答・正解・解説のrevisionを混在させない -->
     <Teleport to="body">
       <div
         v-if="selectedItem"

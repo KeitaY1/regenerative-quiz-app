@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 認証ユーザー情報とログアウト操作を、PCサイドバーとモバイルドロワーで共有する。 */
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/router'
@@ -31,6 +32,7 @@ const initial = computed(() => {
 })
 
 const handleSignOut = async (): Promise<void> => {
+  // Supabaseのローカルセッション終了後だけ、メニューを閉じてログイン画面へ置き換える。
   const signedOut = await authStore.signOut()
 
   if (!signedOut) return

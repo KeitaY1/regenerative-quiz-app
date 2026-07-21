@@ -1,15 +1,22 @@
+/*
+ * 現在公開中の問題一覧とカタログversionをIndexedDBへ保存するService。
+ * DB接続やtransactionをこの層へ閉じ込め、Repositoryはキャッシュ方針だけを判断する。
+ */
 import type { PersistedQuestion } from '@/types/persistence'
 
 const DATABASE_NAME = 'regenerative-quiz-question-cache'
 
+// IndexedDB自体のschema version。問題カタログのversionとは別の値として管理する。
 const DATABASE_VERSION = 1
 
 const QUESTION_STORE = 'questions'
 
 const META_STORE = 'meta'
 
+// meta store内で、問題一覧と対応するサーバーカタログversionを保存するキー。
 const CATALOG_VERSION_KEY = 'catalog-version'
 
+/** IndexedDBを開き、初回またはschema更新時に必要なobject storeを作成する。 */
 const openDatabase = (): Promise<IDBDatabase> => {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION)
@@ -38,6 +45,7 @@ const openDatabase = (): Promise<IDBDatabase> => {
   })
 }
 
+// IndexedDBのイベント形式をasync/awaitで扱えるPromiseへ変換する。
 const requestToPromise = <T>(request: IDBRequest<T>): Promise<T> => {
   return new Promise((resolve, reject) => {
     request.onsuccess = () => {
@@ -50,6 +58,7 @@ const requestToPromise = <T>(request: IDBRequest<T>): Promise<T> => {
   })
 }
 
+// put要求の発行だけで成功扱いにせず、transaction全体の確定または中断を待つ。
 const waitForTransaction = (transaction: IDBTransaction): Promise<void> => {
   return new Promise((resolve, reject) => {
     transaction.oncomplete = () => resolve()
@@ -67,6 +76,7 @@ const waitForTransaction = (transaction: IDBTransaction): Promise<void> => {
 }
 
 export const questionCacheService = {
+  // nullは未保存・型不一致を表し、Repositoryにサーバー取得を判断させる。
   async getCatalogVersion(): Promise<string | null> {
     const database = await openDatabase()
 
@@ -93,12 +103,14 @@ export const questionCacheService = {
         transaction.objectStore(QUESTION_STORE).getAll(),
       )
 
+      // IndexedDBは外部入力なので、取得後の問題構造はquestionServiceでも検証する。
       return questions as PersistedQuestion[]
     } finally {
       database.close()
     }
   },
 
+  /** 問題一覧と対応versionを、1つのtransactionで丸ごと置き換える。 */
   async replaceQuestions(
     questions: PersistedQuestion[],
     catalogVersion: string,
@@ -113,6 +125,7 @@ export const questionCacheService = {
 
       const questionStore = transaction.objectStore(QUESTION_STORE)
 
+      // 古い問題を残さず、versionが示すカタログ内容とStore全体を一致させる。
       questionStore.clear()
 
       questions.forEach((question) => {
@@ -123,12 +136,14 @@ export const questionCacheService = {
         .objectStore(META_STORE)
         .put(catalogVersion, CATALOG_VERSION_KEY)
 
+      // 問題とversionを同時に確定し、途中状態を次回起動時に再利用しない。
       await waitForTransaction(transaction)
     } finally {
       database.close()
     }
   },
 
+  // キャッシュ破損時などに、問題とversionを同時に破棄できる操作。
   async clear(): Promise<void> {
     const database = await openDatabase()
 

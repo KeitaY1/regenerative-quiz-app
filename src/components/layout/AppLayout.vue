@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* PCサイドバーとモバイルナビゲーションを切り替え、各保護画面の共通レイアウトを提供する。 */
 import {
   computed,
   onBeforeUnmount,
@@ -14,6 +15,7 @@ import { ROUTES } from '@/router'
 
 const route = useRoute()
 
+// Drawerの表示中だけbodyスクロールを止めるため、コンポーネント破棄時にも必ず解除する。
 const isMobileMenuOpen = ref(false)
 
 /**
@@ -111,6 +113,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  // 画面遷移後にwindow listenerやbodyの副作用を残さない。
   desktopMediaQuery.removeEventListener(
     'change',
     handleViewportChange,

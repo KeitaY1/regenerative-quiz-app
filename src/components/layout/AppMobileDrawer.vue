@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* モバイル用のモーダルナビゲーション。ルート移動・Escape・背景操作で親へcloseを通知する。 */
 import {
   nextTick,
   onBeforeUnmount,
@@ -53,6 +54,7 @@ const navigationItems: NavigationItem[] = [
 const isActivePath = (
   path: string,
 ): boolean => {
+  // ルート「/」は全URLのprefixになるため、完全一致だけで選択状態を判定する。
   if (path === ROUTES.QUIZ_START) {
     return route.path === ROUTES.QUIZ_START
   }
@@ -78,6 +80,7 @@ onMounted(async () => {
   )
 
   await nextTick()
+  // ダイアログ表示直後のキーボード操作を、閉じるボタンから開始できるようにする。
   closeButtonRef.value?.focus()
 })
 

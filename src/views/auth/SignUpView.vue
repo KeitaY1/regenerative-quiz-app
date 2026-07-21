@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 新規ユーザー入力を検証し、Supabaseの確認メール要否に応じて遷移先を分ける画面。 */
 import { onMounted, ref } from 'vue'
 import {
   RouterLink,
@@ -16,6 +17,7 @@ const displayName = ref('')
 const email = ref('')
 const password = ref('')
 const passwordConfirmation = ref('')
+// ブラウザ標準検証で表せない表示名・パスワード一致条件を画面内で保持する。
 const localErrorMessage = ref('')
 
 const handleSubmit = async (): Promise<void> => {
@@ -51,10 +53,12 @@ const handleSubmit = async (): Promise<void> => {
   if (!result) return
 
   if (result === 'signed-in') {
+    // メール確認不要の設定ではセッションが即時発行されるため、そのまま保護画面へ進む。
     await router.replace(ROUTES.QUIZ_START)
     return
   }
 
+  // 確認待ちの場合は、送信先メールを案内画面へ引き継ぐ。
   await router.push({
     path: ROUTES.VERIFY_EMAIL,
     query: {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* Quiz Storeの現在問題を表示し、選択した回答を確定して解説画面へ渡す画面。 */
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -13,12 +14,14 @@ const router = useRouter()
 const quizStore = useQuizStore()
 
 onMounted(() => {
+  // セッションなしの直リンクでは問題を表示できないため、開始画面へ戻す。
   if (!quizStore.currentQuestion) {
     router.replace(ROUTES.QUIZ_START)
   }
 })
 
 const submitAnswer = async (): Promise<void> => {
+  // Storeで正解indexと選択indexを同じQuestionから採点し、解説画面でも再利用する。
   const answer = quizStore.answerCurrentQuestion()
 
   if (!answer) {
@@ -32,6 +35,7 @@ const submitAnswer = async (): Promise<void> => {
  * クイズ開始画面へ戻します。
  */
 const stopQuiz = async (): Promise<void> => {
+  // 未保存セッションの破棄を伴うため、明示的な確認後にStoreを初期化する。
   const confirmed = window.confirm('クイズを途中でやめますか？\n現在の回答内容は保存されません。')
 
   if (!confirmed) {

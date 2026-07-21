@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* PC幅で常時表示する主要画面ナビゲーションと認証ユーザーパネル。 */
 import { RouterLink, useRoute } from 'vue-router'
 import AuthUserPanel from '@/components/auth/AuthUserPanel.vue'
 import { ROUTES } from '@/router'
@@ -41,6 +42,7 @@ const navigationItems: NavigationItem[] = [
 const isActivePath = (
   path: string,
 ): boolean => {
+  // 「/」だけはprefix一致にすると全画面でactiveになるため、完全一致として扱う。
   if (path === ROUTES.QUIZ_START) {
     return route.path === ROUTES.QUIZ_START
   }

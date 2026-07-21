@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* パスワード再設定メールを要求し、送信前後の表示状態を切り替える画面。 */
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
@@ -8,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore'
 const authStore = useAuthStore()
 
 const email = ref('')
+// API成功後はフォームを再送できない完了表示へ切り替える。
 const isSent = ref(false)
 
 const handleSubmit = async (): Promise<void> => {
@@ -22,6 +24,7 @@ const handleSubmit = async (): Promise<void> => {
 }
 
 onMounted(() => {
+  // 別の認証画面で発生したStoreエラーを、このフォームへ持ち越さない。
   authStore.clearError()
 })
 </script>

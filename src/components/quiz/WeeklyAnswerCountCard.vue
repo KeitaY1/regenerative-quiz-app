@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* History Storeがサーバーから取得した、認証ユーザーの今週の回答数を表示する共通カード。 */
 import { computed, onMounted } from 'vue'
 import { useHistoryStore } from '@/stores/historyStore'
 
@@ -24,6 +25,7 @@ const displayedCount = computed(() => {
 })
 
 onMounted(() => {
+  // 複数画面に配置されてもStore側の取得済み判定・共有PromiseでAPI重複を避ける。
   void historyStore.ensureLoaded().catch(() => {
     // StoreのerrorMessageへ保存されます。
   })

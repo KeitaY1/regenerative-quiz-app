@@ -1,5 +1,10 @@
+/*
+ * ブラウザ側のSupabase Authクライアントを生成する。
+ * DB操作には使わず、セッション管理とNetlify Functionsへ渡すアクセストークン取得だけを担う。
+ */
 import { createClient } from '@supabase/supabase-js'
 
+// 公開用キーはViteのクライアント環境変数から読み、未設定なら起動時に明示的に失敗させる。
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabasePublishableKey =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -21,6 +26,7 @@ export const supabase = createClient(
   supabasePublishableKey,
   {
     auth: {
+      // リロード後もログイン状態を復元し、期限前のトークン更新と認証リダイレクトを処理する。
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,

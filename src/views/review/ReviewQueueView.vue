@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 学習履歴から「今日の誤答」と「直近の苦手問題」を集計し、復習クイズを開始する画面。
+ * 回答統計はreviewService、問題本文とセッション生成はQuiz Storeの現在カタログを利用する。
+ */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -16,6 +20,7 @@ import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 type ThemeFilter = QuizTheme | 'all'
 type DifficultyFilter = Difficulty | 'all'
 
+// タブ・フィルター適用後の問題を4件ずつ表示する。
 const PAGE_SIZE = 4
 
 const router = useRouter()
@@ -61,7 +66,7 @@ const difficultyOptions: {
  * 問題IDをキーにしたMapです。
  *
  * 復習情報は学習履歴から取得し、
- * 問題文・テーマ・難易度は問題JSONから取得します。
+ * 問題文・テーマ・難易度は現在の問題カタログから取得します。
  */
 const questionMap = computed(() => {
   return new Map<number, Question>(
@@ -69,6 +74,7 @@ const questionMap = computed(() => {
   )
 })
 
+// 履歴回答だけから導出する統計。問題文の現在カタログ取得とは独立して再計算される。
 const todayStats = computed(() => {
   return getTodayMistakeStats(historyStore.histories)
 })
@@ -83,13 +89,14 @@ const weakStats = computed(() => {
 
 /**
  * 回答履歴から算出した復習情報へ、
- * 問題JSONの情報を結合します。
+ * 現在の問題カタログを結合します。
  */
 const attachQuestionData = (stats: ReviewQuestionStat[]): ReviewQueueDisplayItem[] => {
   return stats.flatMap((stat) => {
     const question = questionMap.value.get(stat.questionId)
 
     if (!question) {
+      // 現在カタログから削除・非公開化された問題は、再出題できないため一覧へ含めない。
       return []
     }
 
@@ -110,6 +117,7 @@ const weakItems = computed(() => {
   return attachQuestionData(weakStats.value)
 })
 
+// 選択中タブを起点に、絞り込み・ページング・一括復習の対象を統一する。
 const activeItems = computed(() => {
   return activeTab.value === 'today' ? todayItems.value : weakItems.value
 })
@@ -201,6 +209,7 @@ const changeTab = (tab: ReviewQueueTab): void => {
 }
 
 const startReviewQuiz = async (questionIds: number[]): Promise<void> => {
+  // ボタン連打中は同じ問題群で複数セッションを開始しない。
   if (questionIds.length === 0 || isStartingQuiz.value) {
     return
   }
@@ -272,6 +281,7 @@ onMounted(async () => {
   pageError.value = ''
 
   try {
+    // 履歴統計へ問題文・テーマ・難易度を付与するため、現在カタログを準備する。
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[ReviewQueueView] 問題の読み込みに失敗しました。', error)

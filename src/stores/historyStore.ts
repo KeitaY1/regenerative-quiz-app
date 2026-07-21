@@ -1,3 +1,7 @@
+/*
+ * 学習履歴一覧・詳細・週間回答数を共有し、保存と読込の画面状態を管理するStore。
+ * APIモデルの集計はhistoryServiceへ委譲し、Routerガードには詳細取得結果を分類して返す。
+ */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { ApiError, ApiNetworkError } from '@/services/api/apiClient'
@@ -16,8 +20,10 @@ import type { History } from '@/types/history'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { useAuthStore } from '@/stores/authStore'
 
+// 一覧と週間回答数を複数画面から要求されても、同じ読込Promiseへ合流させる。
 let loadPromise: Promise<void> | null = null
 
+// Routerが404・未認証・一時障害を同じ「履歴なし」と扱わないための結果型。
 export type HistoryDetailLoadResult =
   | {
       status: 'loaded'
@@ -47,8 +53,10 @@ export const useHistoryStore = defineStore('history', () => {
 
   const errorMessage = ref('')
 
+  // 詳細取得失敗は一覧全体のerrorMessageと分け、詳細画面だけに表示する。
   const detailErrorMessage = ref('')
 
+  // Store内の履歴がどの認証ユーザーから取得されたかを示す。
   const loadedForUserId = ref<string | null>(null)
 
   const getCurrentUserId = (): string | null => {
@@ -66,6 +74,7 @@ export const useHistoryStore = defineStore('history', () => {
     detailErrorMessage.value = ''
   }
 
+  /** 履歴一覧と週間回答数を並行取得し、同じユーザーのStoreへまとめて反映する。 */
   const reload = async (force = false): Promise<void> => {
     const userId = getCurrentUserId()
 
@@ -75,6 +84,7 @@ export const useHistoryStore = defineStore('history', () => {
     }
 
     if (!force && isLoaded.value && loadedForUserId.value === userId) {
+      // 同一ユーザーについて取得済みなら、各カード・画面からの再要求を省略する。
       return
     }
 
@@ -94,6 +104,7 @@ export const useHistoryStore = defineStore('history', () => {
         ])
 
         if (getCurrentUserId() !== userId) {
+          // 取得中に認証ユーザーが変わった結果は、現在のStoreへ混在させない。
           return
         }
 
@@ -127,12 +138,17 @@ export const useHistoryStore = defineStore('history', () => {
     await reload(false)
   }
 
+  /**
+   * 完了したクイズを即座に一覧へ反映し、Netlify Functionへ永続化する。
+   * 保存成功後はサーバーのスナップショット付き履歴と週間回答数で置き換える。
+   */
   const addSessionHistory = async (
     session: QuizSession,
     summary: QuizSummary,
   ): Promise<void> => {
     const previous = histories.value
 
+    // 結果画面を待たせず履歴へ反映するための、回答中Questionを含む仮履歴。
     const optimisticHistory = createHistoryFromSession(session, summary)
 
     histories.value = sortHistoriesByNewest(
@@ -155,6 +171,7 @@ export const useHistoryStore = defineStore('history', () => {
       isLoaded.value = true
       loadedForUserId.value = getCurrentUserId()
     } catch (error) {
+      // 保存に失敗した仮履歴を残さず、操作前の一覧へ戻す。
       histories.value = previous
 
       console.error('[historyStore] 学習結果の保存に失敗しました。', error)
@@ -167,6 +184,10 @@ export const useHistoryStore = defineStore('history', () => {
     return histories.value.find((history) => history.id === historyId)
   }
 
+  /**
+   * 履歴詳細をStoreまたは詳細APIから解決する。
+   * 404、認証、通信、サーバー障害を分類し、RouterとViewが別々に扱える形で返す。
+   */
   const loadHistoryById = async (
     historyId: string,
   ): Promise<HistoryDetailLoadResult> => {
@@ -185,6 +206,7 @@ export const useHistoryStore = defineStore('history', () => {
 
     detailErrorMessage.value = ''
 
+    // 一覧画面などで取得済みなら詳細APIを重ねて呼ばない。
     const cachedHistory =
       loadedForUserId.value === userId
         ? getHistoryById(historyId)
@@ -217,6 +239,7 @@ export const useHistoryStore = defineStore('history', () => {
         history,
       }
     } catch (error) {
+      // 存在しない履歴と所有者不一致は、サーバー仕様どおり同じnot-foundとして扱う。
       if (error instanceof ApiError && error.status === 404) {
         return {
           status: 'not-found',
@@ -242,6 +265,7 @@ export const useHistoryStore = defineStore('history', () => {
       }
 
       if (error instanceof ApiNetworkError) {
+        // HTTP応答のない通信障害は404へ変換せず、再試行可能な画面エラーにする。
         detailErrorMessage.value = error.message
 
         return {
@@ -276,6 +300,7 @@ export const useHistoryStore = defineStore('history', () => {
     }
   }
 
+  // ダッシュボード表示用の値は、履歴配列からcomputedで一貫して再集計する。
   const recentHistories = computed(() => {
     return getRecentHistoryItems(histories.value, 5)
   })

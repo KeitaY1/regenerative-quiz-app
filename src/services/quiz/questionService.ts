@@ -1,8 +1,13 @@
+/*
+ * Repositoryから得た問題の実行時検証と、クイズ開始時の絞り込み・抽選を担うService。
+ * API・IndexedDBの由来にかかわらず、同じ検証を通ったQuestionだけをStoreへ返す。
+ */
 import { QUESTION_THEMES } from '@/data/questionFiles'
 import { questionRepository } from '@/services/quiz/questionRepository'
 import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import type { DifficultyFilter } from '@/types/quiz'
 
+// 難易度UIの「中級・上級」を、Question側の2値へ展開して判定する。
 const isDifficultyIncluded = (
   questionDifficulty: Difficulty,
   filter: DifficultyFilter,
@@ -20,6 +25,7 @@ const isDifficultyIncluded = (
   )
 }
 
+/** APIやIndexedDBから復元した問題が、クイズで扱える基本構造か確認する。 */
 const validateQuestion = (question: Question): void => {
   if (!Number.isInteger(question.id)) {
     throw new Error('問題IDが不正です。')
@@ -45,6 +51,7 @@ const validateQuestion = (question: Question): void => {
   }
 }
 
+// 元配列とStoreの問題順を変更しないFisher–Yates shuffle。
 const shuffle = <T>(items: T[]): T[] => {
   const copied = [...items]
 
@@ -60,6 +67,7 @@ const shuffle = <T>(items: T[]): T[] => {
 export const loadAllQuestions = async (): Promise<Question[]> => {
   const questions = await questionRepository.loadAll()
 
+  // キャッシュ利用時もサーバー取得時も、Storeへ渡す前に全件を検証する。
   questions.forEach(validateQuestion)
 
   return questions
@@ -82,6 +90,7 @@ export const filterQuestions = (
   })
 }
 
+// 抽選は絞り込み後に行い、同じ条件の候補から指定件数だけを返す。
 export const pickQuestions = (
   questions: Question[],
   count: number,

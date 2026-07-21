@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 問題IDのブックマーク状態をStoreから購読し、楽観的な登録・解除を起動する共通ボタン。 */
 import { computed } from 'vue'
 import { useBookmarkStore } from '@/stores/bookmarkStore'
 
@@ -14,6 +15,7 @@ const props = withDefaults(
 
 const bookmarkStore = useBookmarkStore()
 
+// 同じ問題IDを表示する別画面のボタンも、Store更新に追従して状態が揃う。
 const isBookmarked = computed(() => {
   return bookmarkStore.isBookmarked(props.questionId)
 })

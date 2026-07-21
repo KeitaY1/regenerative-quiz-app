@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* クイズ条件を受け取り、Quiz Storeでセッションを作成して回答画面へ遷移する開始画面。 */
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
@@ -12,6 +13,7 @@ const router = useRouter()
 const quizStore = useQuizStore()
 
 const handleStart = async (config: QuizStartConfig): Promise<void> => {
+  // 問題カタログの取得・条件一致件数の検証はStoreへ委ねる。
   const started = await quizStore.startQuiz(config)
 
   if (started) {
