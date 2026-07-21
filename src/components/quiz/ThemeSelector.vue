@@ -13,14 +13,16 @@ const model = defineModel<QuizTheme | 'all'>({ required: true })
         v-for="option in THEME_OPTIONS"
         :key="option.value"
         type="button"
-        class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/40"
+        class="rounded-xl border bg-app-surface p-4 text-left transition hover:border-teal-200 hover:bg-primary-light/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         :class="
-          model === option.value ? 'border-emerald-600 ring-2 ring-emerald-100' : 'border-slate-200'
+          model === option.value
+            ? 'border-primary bg-primary-light/50 ring-2 ring-teal-100'
+            : 'border-app-border'
         "
         @click="model = option.value"
       >
-        <p class="font-black text-slate-900">{{ option.label }}</p>
-        <p class="mt-1 text-sm leading-6 text-slate-500">{{ option.description }}</p>
+        <p class="font-black text-app-text">{{ option.label }}</p>
+        <p class="mt-1 text-sm leading-6 text-app-muted">{{ option.description }}</p>
       </button>
     </div>
   </section>

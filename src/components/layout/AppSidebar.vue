@@ -7,11 +7,7 @@ import { ROUTES } from '@/router'
 type NavigationItem = {
   label: string
   path: string
-  icon:
-    | 'quiz'
-    | 'review'
-    | 'history'
-    | 'bookmark'
+  icon: 'quiz' | 'review' | 'history' | 'bookmark'
 }
 
 const route = useRoute()
@@ -39,34 +35,29 @@ const navigationItems: NavigationItem[] = [
   },
 ]
 
-const isActivePath = (
-  path: string,
-): boolean => {
+const isActivePath = (path: string): boolean => {
   // 「/」だけはprefix一致にすると全画面でactiveになるため、完全一致として扱う。
   if (path === ROUTES.QUIZ_START) {
     return route.path === ROUTES.QUIZ_START
   }
 
-  return (
-    route.path === path
-    || route.path.startsWith(`${path}/`)
-  )
+  return route.path === path || route.path.startsWith(`${path}/`)
 }
 </script>
 
 <template>
   <aside
-    class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex"
+    class="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-app-border bg-app-surface lg:flex"
     aria-label="メインメニュー"
   >
     <div class="flex h-24 items-center px-6">
       <RouterLink
         :to="ROUTES.QUIZ_START"
-        class="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         aria-label="再生医療クイズのクイズ画面へ移動"
       >
         <div
-          class="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white"
+          class="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-white"
           aria-hidden="true"
         >
           <svg
@@ -83,43 +74,26 @@ const isActivePath = (
             />
             <path d="M8.5 12.5c2.8 0 5-2.2 5-5" />
             <path d="M10 16c0-3.2 2.4-5.8 5.5-6.3" />
-            <circle
-              cx="9"
-              cy="9"
-              r="1"
-              fill="currentColor"
-              stroke="none"
-            />
+            <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
           </svg>
         </div>
 
-        <span
-          class="whitespace-nowrap text-xl font-black text-emerald-800"
-        >
-          再生医療クイズ
-        </span>
+        <span class="whitespace-nowrap text-xl font-black text-app-text"> 再生医療クイズ </span>
       </RouterLink>
     </div>
 
     <nav class="flex-1 overflow-y-auto px-4 py-3">
       <ul class="space-y-2">
-        <li
-          v-for="item in navigationItems"
-          :key="item.path"
-        >
+        <li v-for="item in navigationItems" :key="item.path">
           <RouterLink
             :to="item.path"
-            class="flex min-h-14 items-center gap-4 rounded-xl border-l-4 px-4 text-base font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            class="flex min-h-14 items-center gap-4 rounded-xl border-l-4 px-4 text-base font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             :class="
               isActivePath(item.path)
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-950'
+                ? 'border-primary bg-primary-light text-primary'
+                : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-app-text'
             "
-            :aria-current="
-              isActivePath(item.path)
-                ? 'page'
-                : undefined
-            "
+            :aria-current="isActivePath(item.path) ? 'page' : undefined"
           >
             <svg
               v-if="item.icon === 'quiz'"
@@ -183,9 +157,7 @@ const isActivePath = (
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path
-                d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"
-              />
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
             </svg>
 
             <span>{{ item.label }}</span>
@@ -194,7 +166,7 @@ const isActivePath = (
       </ul>
     </nav>
 
-    <div class="border-t border-slate-200 p-4">
+    <div class="border-t border-app-border p-4">
       <AuthUserPanel compact />
     </div>
   </aside>

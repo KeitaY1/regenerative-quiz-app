@@ -4,6 +4,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppButton from '@/components/common/AppButton.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 import AnswerStatusList from '@/components/quiz/AnswerStatusList.vue'
 import QuizResultSummary from '@/components/quiz/QuizResultSummary.vue'
 import { ROUTES } from '@/router'
@@ -45,9 +46,7 @@ onMounted(async () => {
     console.error('[ResultView] 学習結果を保存できませんでした。', error)
 
     saveErrorMessage.value =
-      error instanceof Error
-        ? error.message
-        : '学習結果を保存できませんでした。'
+      error instanceof Error ? error.message : '学習結果を保存できませんでした。'
   } finally {
     isSaving.value = false
   }
@@ -69,10 +68,7 @@ const goToQuizStart = async (): Promise<void> => {
 }
 
 const startMistakeReview = async (): Promise<void> => {
-  const started = await quizStore.startReviewQuiz(
-    missedQuestionIds.value,
-    'mistake_review',
-  )
+  const started = await quizStore.startReviewQuiz(missedQuestionIds.value, 'mistake_review')
 
   if (started) {
     await router.push(ROUTES.QUIZ)
@@ -83,40 +79,22 @@ const startMistakeReview = async (): Promise<void> => {
 <template>
   <AppLayout>
     <template v-if="quizStore.summary">
-      <h1 class="mb-6 text-4xl font-black tracking-tight text-slate-900">
-        結果
-      </h1>
+      <h1 class="mb-6 text-4xl font-black tracking-tight text-slate-900">結果</h1>
 
-      <p
-        v-if="isSaving"
-        class="mb-5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-bold text-sky-700"
-      >
-        学習結果を保存しています。
-      </p>
+      <AppAlert v-if="isSaving" tone="info" class="mb-5"> 学習結果を保存しています。 </AppAlert>
 
-      <p
-        v-if="saveErrorMessage"
-        class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
-      >
+      <AppAlert v-if="saveErrorMessage" class="mb-5">
         {{ saveErrorMessage }}
-      </p>
+      </AppAlert>
 
       <QuizResultSummary :summary="quizStore.summary" />
 
       <div class="mt-6">
-        <AnswerStatusList
-          :answers="quizStore.summary.answers"
-          :total="quizStore.summary.total"
-        />
+        <AnswerStatusList :answers="quizStore.summary.answers" :total="quizStore.summary.total" />
       </div>
 
       <div class="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:justify-end">
-        <AppButton
-          variant="secondary"
-          size="lg"
-          :disabled="isSaving"
-          @click="goToQuizStart"
-        >
+        <AppButton variant="secondary" size="lg" :disabled="isSaving" @click="goToQuizStart">
           クイズへ戻る
         </AppButton>
 

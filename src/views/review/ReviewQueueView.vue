@@ -6,7 +6,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router'
 import { getTodayMistakeStats, getWeakQuestionStats } from '@/services/review/reviewService'
@@ -174,9 +176,9 @@ const emptyDescription = computed(() => {
 
 const difficultyBadgeClass = (difficulty: Difficulty): string => {
   const classMap: Record<Difficulty, string> = {
-    beginner: 'border-blue-200 bg-blue-50 text-blue-700',
-    intermediate: 'border-amber-200 bg-amber-50 text-amber-700',
-    advanced: 'border-rose-200 bg-rose-50 text-rose-700',
+    beginner: 'border-app-border bg-slate-50 text-slate-700',
+    intermediate: 'border-app-border bg-slate-50 text-slate-700',
+    advanced: 'border-app-border bg-slate-50 text-slate-700',
   }
 
   return classMap[difficulty]
@@ -301,7 +303,7 @@ onMounted(async () => {
       </header>
 
       <!-- 復習機能本体 -->
-      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section class="app-card overflow-hidden">
         <!-- タブ -->
         <div
           class="grid max-w-152.5 grid-cols-2 border-b border-slate-200"
@@ -315,7 +317,7 @@ onMounted(async () => {
             class="relative flex min-h-14 items-center justify-center gap-3 px-6 text-base font-bold transition"
             :class="
               activeTab === 'today'
-                ? 'text-emerald-700'
+                ? 'text-primary'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             "
             @click="changeTab('today')"
@@ -326,7 +328,7 @@ onMounted(async () => {
               class="inline-flex min-w-7 items-center justify-center rounded-full px-2 py-0.5 text-sm font-black"
               :class="
                 activeTab === 'today'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-primary-light text-primary'
                   : 'bg-slate-100 text-slate-600'
               "
             >
@@ -335,7 +337,7 @@ onMounted(async () => {
 
             <span
               v-if="activeTab === 'today'"
-              class="absolute inset-x-6 bottom-0 h-0.5 bg-emerald-600"
+              class="absolute inset-x-6 bottom-0 h-0.5 bg-primary"
               aria-hidden="true"
             />
           </button>
@@ -347,7 +349,7 @@ onMounted(async () => {
             class="relative flex min-h-14 items-center justify-center gap-3 border-l border-slate-200 px-6 text-base font-bold transition"
             :class="
               activeTab === 'weak'
-                ? 'text-emerald-700'
+                ? 'text-primary'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             "
             @click="changeTab('weak')"
@@ -358,7 +360,7 @@ onMounted(async () => {
               class="inline-flex min-w-7 items-center justify-center rounded-full px-2 py-0.5 text-sm font-black"
               :class="
                 activeTab === 'weak'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-primary-light text-primary'
                   : 'bg-slate-100 text-slate-600'
               "
             >
@@ -367,7 +369,7 @@ onMounted(async () => {
 
             <span
               v-if="activeTab === 'weak'"
-              class="absolute inset-x-6 bottom-0 h-0.5 bg-emerald-600"
+              class="absolute inset-x-6 bottom-0 h-0.5 bg-primary"
               aria-hidden="true"
             />
           </button>
@@ -387,10 +389,7 @@ onMounted(async () => {
                 <span class="mb-2 block text-sm font-bold text-slate-700"> テーマ </span>
 
                 <div class="relative">
-                  <select
-                    v-model="selectedTheme"
-                    class="min-h-13 min-w-45 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-                  >
+                  <select v-model="selectedTheme" class="app-select min-h-13 min-w-45 font-medium">
                     <option
                       v-for="option in themeOptions"
                       :key="option.value"
@@ -420,7 +419,7 @@ onMounted(async () => {
                 <div class="relative">
                   <select
                     v-model="selectedDifficulty"
-                    class="min-h-13 min-w-45 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                    class="app-select min-h-13 min-w-45 font-medium"
                   >
                     <option
                       v-for="option in difficultyOptions"
@@ -449,7 +448,7 @@ onMounted(async () => {
             <button
               type="button"
               :disabled="filteredItems.length === 0 || isStartingQuiz"
-              class="inline-flex min-h-13 items-center justify-center rounded-xl border border-emerald-700 bg-emerald-700 px-6 text-base font-bold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+              class="inline-flex min-h-13 items-center justify-center rounded-xl border border-primary bg-primary px-6 text-base font-bold text-white shadow-sm transition hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:shadow-none"
               @click="startFilteredReview"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" class="mr-2 size-4" aria-hidden="true">
@@ -461,24 +460,16 @@ onMounted(async () => {
             </button>
           </div>
 
-          <p
-            v-if="pageError"
-            class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
-          >
+          <AppAlert v-if="pageError" class="mt-4">
             {{ pageError }}
-          </p>
+          </AppAlert>
 
           <!-- 読み込み中 -->
-          <div
+          <AppLoadingState
             v-if="quizStore.isLoading"
-            class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center"
-          >
-            <div
-              class="mx-auto size-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-            />
-
-            <p class="mt-4 font-bold text-slate-600">問題を読み込んでいます</p>
-          </div>
+            class="mt-5"
+            message="問題を読み込んでいます"
+          />
 
           <!-- 空状態 -->
           <EmptyState
@@ -491,7 +482,7 @@ onMounted(async () => {
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                class="size-6 text-emerald-700"
+                class="size-6 text-primary"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
@@ -513,7 +504,7 @@ onMounted(async () => {
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span
-                    class="inline-flex items-center rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700"
+                    class="inline-flex items-center rounded-lg border border-teal-200 bg-primary-light px-3 py-1 text-xs font-bold text-primary"
                   >
                     {{ THEME_LABELS[item.question.theme] }}
                   </span>
@@ -530,7 +521,7 @@ onMounted(async () => {
                   {{ item.question.question }}
                 </h2>
 
-                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-rose-600">
+                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-error">
                   <span aria-hidden="true">×</span>
                   {{ reasonText(item) }}
                 </p>
@@ -539,7 +530,7 @@ onMounted(async () => {
               <button
                 type="button"
                 :disabled="isStartingQuiz"
-                class="inline-flex min-h-12 min-w-46.25 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
+                class="inline-flex min-h-12 min-w-46.25 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
                 @click="startSingleQuestion(item.question.id)"
               >
                 この問題を解く
@@ -571,7 +562,7 @@ onMounted(async () => {
             <button
               type="button"
               :disabled="currentPage === totalPages"
-              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
               @click="goToNextPage"
             >
               次へ

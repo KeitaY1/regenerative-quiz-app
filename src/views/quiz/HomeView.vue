@@ -8,6 +8,7 @@ import { ROUTES } from '@/router'
 import { useQuizStore } from '@/stores/quizStore'
 import type { QuizStartConfig } from '@/types/quiz'
 import PageHeader from '@/components/common/PageHeader.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 
 const router = useRouter()
 const quizStore = useQuizStore()
@@ -33,12 +34,9 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
       <WeeklyAnswerCountCard :count="156" />
     </header>
 
-    <p
-      v-if="quizStore.errorMessage"
-      class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 font-bold text-rose-700"
-    >
+    <AppAlert v-if="quizStore.errorMessage" class="mb-4">
       {{ quizStore.errorMessage }}
-    </p>
+    </AppAlert>
 
     <QuizStartForm @start="handleStart" />
   </AppLayout>

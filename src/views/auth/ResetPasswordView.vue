@@ -4,6 +4,8 @@ import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
 import PasswordInput from '@/components/auth/PasswordInput.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import { ROUTES } from '@/router'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -21,30 +23,23 @@ const handleSubmit = async (): Promise<void> => {
 
   if (!authStore.isAuthenticated) {
     // 有効な回復セッションがない直接アクセスや期限切れリンクでは更新APIを呼ばない。
-    localErrorMessage.value =
-      '再設定リンクが無効または期限切れです。再度メールを送信してください。'
+    localErrorMessage.value = '再設定リンクが無効または期限切れです。再度メールを送信してください。'
     return
   }
 
   if (password.value.length < 8) {
-    localErrorMessage.value =
-      'パスワードは8文字以上で入力してください。'
+    localErrorMessage.value = 'パスワードは8文字以上で入力してください。'
     return
   }
 
-  if (
-    password.value
-    !== passwordConfirmation.value
-  ) {
-    localErrorMessage.value =
-      'パスワードが一致していません。'
+  if (password.value !== passwordConfirmation.value) {
+    localErrorMessage.value = 'パスワードが一致していません。'
     return
   }
 
-  const updated =
-    await authStore.updatePassword({
-      password: password.value,
-    })
+  const updated = await authStore.updatePassword({
+    password: password.value,
+  })
 
   if (updated) {
     // 更新完了後はパスワード入力を隠し、クイズへの遷移だけを提示する。
@@ -67,39 +62,17 @@ onMounted(() => {
     description="今後ログインに使用するパスワードを入力してください。"
   >
     <div v-if="isUpdated">
-      <div
-        class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm font-bold leading-6 text-emerald-800"
-      >
-        パスワードを更新しました。
-      </div>
+      <AppAlert tone="success"> パスワードを更新しました。 </AppAlert>
 
-      <button
-        type="button"
-        class="mt-6 min-h-12 w-full rounded-xl bg-emerald-700 px-5 font-bold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-        @click="goToQuiz"
-      >
+      <AppButton type="button" class="mt-6" full-width @click="goToQuiz">
         クイズへ移動する
-      </button>
+      </AppButton>
     </div>
 
-    <form
-      v-else
-      class="space-y-5"
-      @submit.prevent="handleSubmit"
-    >
-      <p
-        v-if="
-          localErrorMessage
-          || authStore.errorMessage
-        "
-        role="alert"
-        class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-700"
-      >
-        {{
-          localErrorMessage
-          || authStore.errorMessage
-        }}
-      </p>
+    <form v-else class="space-y-5" @submit.prevent="handleSubmit">
+      <AppAlert v-if="localErrorMessage || authStore.errorMessage">
+        {{ localErrorMessage || authStore.errorMessage }}
+      </AppAlert>
 
       <PasswordInput
         id="new-password"
@@ -115,17 +88,9 @@ onMounted(() => {
         autocomplete="new-password"
       />
 
-      <button
-        type="submit"
-        class="min-h-12 w-full rounded-xl bg-emerald-700 px-5 font-bold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-        :disabled="authStore.isLoading"
-      >
-        {{
-          authStore.isLoading
-            ? '更新中...'
-            : 'パスワードを更新する'
-        }}
-      </button>
+      <AppButton type="submit" :disabled="authStore.isLoading" full-width>
+        {{ authStore.isLoading ? '更新中...' : 'パスワードを更新する' }}
+      </AppButton>
     </form>
   </AuthCard>
 </template>

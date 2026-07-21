@@ -6,8 +6,11 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
+import AppModal from '@/components/common/AppModal.vue'
 import { CHOICE_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router'
 import {
@@ -39,9 +42,7 @@ type UnavailableHistoryQuestionItem = {
   isCorrect: boolean
 }
 
-type HistoryQuestionItem =
-  | AvailableHistoryQuestionItem
-  | UnavailableHistoryQuestionItem
+type HistoryQuestionItem = AvailableHistoryQuestionItem | UnavailableHistoryQuestionItem
 
 // Routerの/history/:historyIdからprops:trueで渡される、表示対象のセッションID。
 const props = defineProps<{
@@ -90,10 +91,7 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
   return [...history.value.answers]
     .sort((a, b) => a.order - b.order)
     .map((answer): HistoryQuestionItem => {
-      const resolution = resolveHistoryQuestion(
-        answer,
-        currentQuestionById.value,
-      )
+      const resolution = resolveHistoryQuestion(answer, currentQuestionById.value)
 
       if (resolution.source === 'unavailable') {
         // 本文を安全に再現できなくても、回答済み・回答順・保存済み正誤は表示へ残す。
@@ -110,8 +108,7 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
         question: resolution.question,
         source: resolution.source,
         // 解決済み問題の正解indexを基準にし、別revisionの正誤情報を混在させない。
-        isCorrect:
-          answer.selectedAnswerIndex === resolution.question.answerIndex,
+        isCorrect: answer.selectedAnswerIndex === resolution.question.answerIndex,
       }
     })
 })
@@ -194,8 +191,7 @@ onMounted(async () => {
   } catch (error) {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 
-    currentQuestionCatalogErrorMessage.value =
-      '問題データを読み込めませんでした。'
+    currentQuestionCatalogErrorMessage.value = '問題データを読み込めませんでした。'
     // 取得失敗後もスナップショット付き回答と、表示不能の回答行はそのまま描画する。
   } finally {
     isLoadingCurrentQuestionCatalog.value = false
@@ -214,9 +210,7 @@ onMounted(async () => {
         </header>
 
         <!-- 学習結果概要 -->
-        <section
-          class="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:grid-cols-2 lg:p-8"
-        >
+        <section class="app-card grid gap-6 p-6 lg:grid-cols-2 lg:p-8">
           <div class="lg:border-r lg:border-slate-200 lg:pr-8">
             <p class="text-xl font-black text-slate-900 md:text-2xl">
               {{ formatHistoryDateTime(history.completedAt) }}
@@ -257,14 +251,14 @@ onMounted(async () => {
 
             <p class="mt-5 text-lg font-bold text-slate-700">
               正答率
-              <strong class="ml-3 text-4xl font-black text-emerald-700">
+              <strong class="ml-3 text-4xl font-black text-primary">
                 {{ history.correctRate }}%
               </strong>
             </p>
 
             <p class="mt-4 font-bold text-slate-700">
               間違えた問題
-              <strong class="ml-2 text-2xl font-black text-rose-600">
+              <strong class="ml-2 text-2xl font-black text-error">
                 {{ incorrectCount }}
               </strong>
               問
@@ -273,15 +267,13 @@ onMounted(async () => {
         </section>
 
         <!-- 表示切り替え -->
-        <section
-          class="mt-5 flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-        >
+        <section class="app-card mt-5 flex flex-wrap gap-3 p-5">
           <button
             type="button"
             class="inline-flex min-h-11 items-center justify-center rounded-lg border px-5 font-bold transition"
             :class="
               activeFilter === 'all'
-                ? 'border-emerald-600 bg-white text-emerald-700'
+                ? 'border-primary bg-primary-light text-primary'
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             "
             @click="activeFilter = 'all'"
@@ -294,7 +286,7 @@ onMounted(async () => {
             class="inline-flex min-h-11 items-center justify-center rounded-lg border px-5 font-bold transition"
             :class="
               activeFilter === 'incorrect'
-                ? 'border-emerald-600 bg-white text-emerald-700'
+                ? 'border-primary bg-primary-light text-primary'
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             "
             @click="activeFilter = 'incorrect'"
@@ -303,23 +295,15 @@ onMounted(async () => {
           </button>
         </section>
 
-        <p
-          v-if="currentQuestionCatalogErrorMessage"
-          class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
-        >
+        <AppAlert v-if="currentQuestionCatalogErrorMessage" class="mt-5">
           {{ currentQuestionCatalogErrorMessage }}
-        </p>
+        </AppAlert>
 
-        <div
+        <AppLoadingState
           v-if="isLoadingCurrentQuestionCatalog"
-          class="mt-5 rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm"
-        >
-          <div
-            class="mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-          />
-
-          <p class="mt-4 font-bold text-slate-600">問題を読み込んでいます</p>
-        </div>
+          class="mt-5"
+          message="問題を読み込んでいます"
+        />
 
         <EmptyState
           v-else-if="displayedQuestionItems.length === 0"
@@ -329,10 +313,7 @@ onMounted(async () => {
         />
 
         <!-- 解決不能な回答も除外せず、回答順と履歴全体の件数を維持して表示する -->
-        <section
-          v-else
-          class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 shadow-sm md:px-6"
-        >
+        <section v-else class="app-card mt-5 overflow-hidden px-5 md:px-6">
           <article
             v-for="item in displayedQuestionItems"
             :key="`${item.answer.questionId}-${item.answer.order}`"
@@ -343,10 +324,7 @@ onMounted(async () => {
             </p>
 
             <div class="min-w-0">
-              <h2
-                v-if="item.question"
-                class="font-black leading-7 text-slate-900"
-              >
+              <h2 v-if="item.question" class="font-black leading-7 text-slate-900">
                 {{ item.question.question }}
               </h2>
 
@@ -364,11 +342,7 @@ onMounted(async () => {
 
                 正解：
                 <strong class="text-slate-900">
-                  {{
-                    getChoiceLabel(
-                      item.question?.answerIndex ?? item.answer.answerIndex,
-                    )
-                  }}
+                  {{ getChoiceLabel(item.question?.answerIndex ?? item.answer.answerIndex) }}
                 </strong>
               </p>
             </div>
@@ -376,9 +350,7 @@ onMounted(async () => {
             <span
               class="inline-flex w-fit items-center justify-center rounded-lg px-4 py-1.5 text-sm font-black"
               :class="
-                item.isCorrect
-                  ? 'bg-emerald-100 text-emerald-700'
-                  : 'bg-rose-100 text-rose-600'
+                item.isCorrect ? 'bg-success-light text-success' : 'bg-error-light text-error'
               "
             >
               {{ item.isCorrect ? '正解' : '不正解' }}
@@ -387,7 +359,7 @@ onMounted(async () => {
             <button
               v-if="item.source !== 'unavailable'"
               type="button"
-              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-600 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               @click="openQuestionDetail(item)"
             >
               問題と解説を見る
@@ -405,7 +377,7 @@ onMounted(async () => {
         <div class="mt-7 flex justify-end">
           <button
             type="button"
-            class="inline-flex min-h-13 min-w-55 items-center justify-center rounded-xl border border-emerald-600 bg-white px-7 text-lg font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+            class="inline-flex min-h-13 min-w-55 items-center justify-center rounded-xl border border-primary bg-app-surface px-7 text-lg font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             @click="returnToList"
           >
             一覧へ戻る
@@ -413,146 +385,122 @@ onMounted(async () => {
         </div>
       </template>
 
-      <p
-        v-else-if="historyStore.detailErrorMessage"
-        role="alert"
-        class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
-      >
+      <AppAlert v-else-if="historyStore.detailErrorMessage">
         {{ historyStore.detailErrorMessage }}
-      </p>
+      </AppAlert>
     </div>
 
     <!-- 一覧と同じ解決済みQuestionを使い、回答・正解・解説のrevisionを混在させない -->
-    <Teleport to="body">
-      <div
-        v-if="selectedItem"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="history-question-dialog-title"
-        @click.self="closeQuestionDetail"
-      >
-        <section
-          class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
-        >
-          <header
-            class="sticky top-0 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-5"
-          >
-            <div>
-              <p class="text-sm font-bold text-slate-500">
-                問題
-                {{ selectedItem.answer.order }}
-              </p>
+    <template v-if="selectedItem">
+      <AppModal :open="true" title-id="history-question-dialog-title" @close="closeQuestionDetail">
+        <template #header>
+          <div>
+            <p class="text-sm font-bold text-app-muted">
+              問題
+              {{ selectedItem.answer.order }}
+            </p>
 
-              <h2
-                id="history-question-dialog-title"
-                class="mt-1 text-xl font-black leading-8 text-slate-950"
-              >
-                {{ selectedItem.question.question }}
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              class="flex size-10 shrink-0 items-center justify-center rounded-full text-2xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
-              aria-label="閉じる"
-              @click="closeQuestionDetail"
+            <h2
+              id="history-question-dialog-title"
+              class="mt-1 text-xl font-black leading-8 text-app-text"
             >
-              ×
-            </button>
-          </header>
-
-          <div class="space-y-5 p-6">
-            <section>
-              <h3 class="font-black text-slate-900">あなたの回答</h3>
-
-              <div
-                class="mt-3 flex items-start gap-3 rounded-xl p-4 font-bold ring-1"
-                :class="
-                  selectedItem.isCorrect
-                    ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
-                    : 'bg-rose-50 text-rose-900 ring-rose-200'
-                "
-              >
-                <span
-                  class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1"
-                >
-                  {{ getChoiceLabel(selectedItem.answer.selectedAnswerIndex) }}
-                </span>
-
-                <span>
-                  {{ selectedItem.question.choices[selectedItem.answer.selectedAnswerIndex] }}
-                </span>
-              </div>
-            </section>
-
-            <section v-if="!selectedItem.isCorrect">
-              <h3 class="font-black text-slate-900">正解の選択肢</h3>
-
-              <div
-                class="mt-3 flex items-start gap-3 rounded-xl bg-emerald-50 p-4 font-bold text-emerald-900 ring-1 ring-emerald-200"
-              >
-                <span
-                  class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1"
-                >
-                  {{ getChoiceLabel(selectedItem.question.answerIndex) }}
-                </span>
-
-                <span>
-                  {{ selectedItem.question.choices[selectedItem.question.answerIndex] }}
-                </span>
-              </div>
-            </section>
-
-            <section class="rounded-xl border border-slate-200 p-5">
-              <h3 class="font-black text-slate-900">解説</h3>
-
-              <p class="mt-3 leading-8 text-slate-700">
-                {{ selectedItem.question.explanation }}
-              </p>
-            </section>
-
-            <section
-              v-if="selectedItem.question.wrongChoiceExplanation"
-              class="rounded-xl border border-slate-200 p-5"
-            >
-              <h3 class="font-black text-slate-900">他の選択肢について</h3>
-
-              <div class="mt-4 space-y-3">
-                <template v-for="(label, index) in CHOICE_LABELS" :key="label">
-                  <p
-                    v-if="
-                      index !== selectedItem.question.answerIndex &&
-                      selectedItem.question.wrongChoiceExplanation?.[label]
-                    "
-                    class="flex items-start gap-3 leading-7 text-slate-700"
-                  >
-                    <span
-                      class="inline-flex min-w-9 items-center justify-center rounded-lg bg-emerald-50 px-2 py-0.5 font-black text-emerald-700"
-                    >
-                      {{ label }}
-                    </span>
-
-                    <span>
-                      {{ selectedItem.question.wrongChoiceExplanation?.[label] }}
-                    </span>
-                  </p>
-                </template>
-              </div>
-            </section>
+              {{ selectedItem.question.question }}
+            </h2>
           </div>
+        </template>
 
-          <footer class="flex justify-end border-t border-slate-200 px-6 py-4">
+        <div class="space-y-5">
+          <section>
+            <h3 class="font-black text-slate-900">あなたの回答</h3>
+
+            <div
+              class="mt-3 flex items-start gap-3 rounded-xl p-4 font-bold ring-1"
+              :class="
+                selectedItem.isCorrect
+                  ? 'bg-success-light text-green-900 ring-green-200'
+                  : 'bg-error-light text-red-900 ring-red-200'
+              "
+            >
+              <span
+                class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1"
+              >
+                {{ getChoiceLabel(selectedItem.answer.selectedAnswerIndex) }}
+              </span>
+
+              <span>
+                {{ selectedItem.question.choices[selectedItem.answer.selectedAnswerIndex] }}
+              </span>
+            </div>
+          </section>
+
+          <section v-if="!selectedItem.isCorrect">
+            <h3 class="font-black text-slate-900">正解の選択肢</h3>
+
+            <div
+              class="mt-3 flex items-start gap-3 rounded-xl bg-success-light p-4 font-bold text-green-900 ring-1 ring-green-200"
+            >
+              <span
+                class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1"
+              >
+                {{ getChoiceLabel(selectedItem.question.answerIndex) }}
+              </span>
+
+              <span>
+                {{ selectedItem.question.choices[selectedItem.question.answerIndex] }}
+              </span>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-slate-200 p-5">
+            <h3 class="font-black text-slate-900">解説</h3>
+
+            <p class="mt-3 leading-8 text-slate-700">
+              {{ selectedItem.question.explanation }}
+            </p>
+          </section>
+
+          <section
+            v-if="selectedItem.question.wrongChoiceExplanation"
+            class="rounded-xl border border-slate-200 p-5"
+          >
+            <h3 class="font-black text-slate-900">他の選択肢について</h3>
+
+            <div class="mt-4 space-y-3">
+              <template v-for="(label, index) in CHOICE_LABELS" :key="label">
+                <p
+                  v-if="
+                    index !== selectedItem.question.answerIndex &&
+                    selectedItem.question.wrongChoiceExplanation?.[label]
+                  "
+                  class="flex items-start gap-3 leading-7 text-slate-700"
+                >
+                  <span
+                    class="inline-flex min-w-9 items-center justify-center rounded-lg bg-primary-light px-2 py-0.5 font-black text-primary"
+                  >
+                    {{ label }}
+                  </span>
+
+                  <span>
+                    {{ selectedItem.question.wrongChoiceExplanation?.[label] }}
+                  </span>
+                </p>
+              </template>
+            </div>
+          </section>
+        </div>
+
+        <template #footer>
+          <div class="flex justify-end">
             <button
               type="button"
-              class="inline-flex min-h-11 min-w-30 items-center justify-center rounded-lg bg-emerald-700 px-5 font-bold text-white transition hover:bg-emerald-800"
+              class="inline-flex min-h-11 min-w-30 items-center justify-center rounded-lg bg-primary px-5 font-bold text-white transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               @click="closeQuestionDetail"
             >
               閉じる
             </button>
-          </footer>
-        </section>
-      </div>
-    </Teleport>
+          </div>
+        </template>
+      </AppModal>
+    </template>
   </AppLayout>
 </template>

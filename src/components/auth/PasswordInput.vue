@@ -25,9 +25,7 @@ const isVisible = ref(false)
 
 <template>
   <label :for="id" class="block">
-    <span
-      class="mb-2 block text-sm font-bold text-slate-800"
-    >
+    <span class="mb-2 block text-sm font-bold text-slate-800">
       {{ label }}
     </span>
 
@@ -39,17 +37,13 @@ const isVisible = ref(false)
         :autocomplete="autocomplete"
         :placeholder="placeholder"
         :required="required"
-        class="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-emerald-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        class="app-input pr-12"
       />
 
       <button
         type="button"
-        class="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        :aria-label="
-          isVisible
-            ? 'パスワードを非表示にする'
-            : 'パスワードを表示する'
-        "
+        class="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-lg text-app-muted transition hover:bg-slate-50 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        :aria-label="isVisible ? 'パスワードを非表示にする' : 'パスワードを表示する'"
         @click="isVisible = !isVisible"
       >
         <svg
@@ -63,9 +57,7 @@ const isVisible = ref(false)
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path
-            d="M2.1 12S5.5 5 12 5s9.9 7 9.9 7-3.4 7-9.9 7-9.9-7-9.9-7Z"
-          />
+          <path d="M2.1 12S5.5 5 12 5s9.9 7 9.9 7-3.4 7-9.9 7-9.9-7-9.9-7Z" />
           <circle cx="12" cy="12" r="3" />
         </svg>
 

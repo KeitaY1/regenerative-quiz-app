@@ -29,11 +29,11 @@ const selectChoice = (index: number): void => {
       :key="`${index}-${choice}`"
       type="button"
       :disabled="props.readonly"
-      class="group flex min-h-14 w-full items-center gap-4 rounded-xl border px-4 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      class="group flex min-h-14 w-full items-center gap-4 rounded-xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       :class="
         props.selectedIndex === index
-          ? 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm'
-          : 'border-slate-200 bg-white text-slate-900 hover:border-emerald-300 hover:bg-emerald-50/40'
+          ? 'border-primary bg-primary-light text-app-text shadow-sm'
+          : 'border-app-border bg-app-surface text-app-text hover:border-teal-200 hover:bg-primary-light/40'
       "
       @click="selectChoice(index)"
     >
@@ -41,8 +41,8 @@ const selectChoice = (index: number): void => {
         class="flex size-9 shrink-0 items-center justify-center rounded-lg border text-base font-black transition"
         :class="
           props.selectedIndex === index
-            ? 'border-emerald-700 bg-emerald-700 text-white'
-            : 'border-slate-200 bg-slate-50 text-emerald-700 group-hover:border-emerald-200'
+            ? 'border-primary bg-primary text-white'
+            : 'border-app-border bg-slate-50 text-primary group-hover:border-teal-200'
         "
       >
         {{ CHOICE_LABELS[index] }}
@@ -56,7 +56,7 @@ const selectChoice = (index: number): void => {
         class="flex size-5 shrink-0 items-center justify-center rounded-full border transition"
         :class="
           props.selectedIndex === index
-            ? 'border-emerald-700 bg-emerald-700 ring-4 ring-emerald-100'
+            ? 'border-primary bg-primary ring-4 ring-primary-light'
             : 'border-slate-300 bg-white'
         "
         aria-hidden="true"

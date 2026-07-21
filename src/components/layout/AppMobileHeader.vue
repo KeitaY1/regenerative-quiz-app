@@ -13,12 +13,12 @@ defineEmits<{
     lg以上では非表示になります。
   -->
   <header
-    class="fixed inset-x-0 top-0 z-40 flex h-16 items-center border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur lg:hidden"
+    class="fixed inset-x-0 top-0 z-40 flex h-16 items-center border-b border-app-border bg-app-surface/95 px-4 shadow-sm backdrop-blur lg:hidden"
   >
     <!-- ハンバーガーボタン -->
     <button
       type="button"
-      class="flex size-11 shrink-0 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      class="flex size-11 shrink-0 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       aria-label="メニューを開く"
       aria-haspopup="dialog"
       @click="$emit('openMenu')"
@@ -42,11 +42,11 @@ defineEmits<{
     <!-- アプリロゴ・名称 -->
     <RouterLink
       :to="ROUTES.QUIZ_START"
-      class="ml-2 flex min-w-0 items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      class="ml-2 flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       aria-label="再生医療クイズのクイズ開始画面へ移動"
     >
       <div
-        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white"
+        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-white"
         aria-hidden="true"
       >
         <svg
@@ -63,21 +63,11 @@ defineEmits<{
           />
           <path d="M8.5 12.5c2.8 0 5-2.2 5-5" />
           <path d="M10 16c0-3.2 2.4-5.8 5.5-6.3" />
-          <circle
-            cx="9"
-            cy="9"
-            r="1"
-            fill="currentColor"
-            stroke="none"
-          />
+          <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
         </svg>
       </div>
 
-      <span
-        class="truncate text-base font-black text-emerald-800 sm:text-lg"
-      >
-        再生医療クイズ
-      </span>
+      <span class="truncate text-base font-black text-app-text sm:text-lg"> 再生医療クイズ </span>
     </RouterLink>
   </header>
 </template>

@@ -6,7 +6,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
 import { buildHistoryDetailPath } from '@/router'
 import {
@@ -147,7 +149,7 @@ const resetFilters = (): void => {
 
 const openDetail = async (historyId: string): Promise<void> => {
   // Router定数と同じhistoryId param名で詳細URLを組み立てる。
-  console.log("buildHistoryDetailPath(historyId", buildHistoryDetailPath(historyId))
+  console.log('buildHistoryDetailPath(historyId', buildHistoryDetailPath(historyId))
   await router.push(buildHistoryDetailPath(historyId))
 }
 
@@ -203,7 +205,7 @@ onMounted(async () => {
         <WeeklyAnswerCountCard :count="156" />
       </header>
 
-      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section class="app-card overflow-hidden">
         <!-- フィルター -->
         <div
           class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end md:p-6"
@@ -212,10 +214,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> 期間 </span>
 
             <div class="relative">
-              <select
-                v-model="selectedPeriod"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedPeriod" class="app-select font-medium">
                 <option v-for="option in periodOptions" :key="option.value" :value="option.value">
                   {{ option.label }}
                 </option>
@@ -238,10 +237,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> テーマ </span>
 
             <div class="relative">
-              <select
-                v-model="selectedTheme"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedTheme" class="app-select font-medium">
                 <option v-for="option in themeOptions" :key="option.value" :value="option.value">
                   {{ option.label }}
                 </option>
@@ -264,10 +260,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> 難易度 </span>
 
             <div class="relative">
-              <select
-                v-model="selectedDifficulty"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedDifficulty" class="app-select font-medium">
                 <option
                   v-for="option in difficultyOptions"
                   :key="option.value"
@@ -292,7 +285,7 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-400 bg-white px-5 font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-app-border bg-app-surface px-5 font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             @click="resetFilters"
           >
             <svg
@@ -315,9 +308,7 @@ onMounted(async () => {
 
         <!-- 絞り込み結果サマリー -->
         <div class="px-5 md:px-6">
-          <div
-            class="flex flex-col items-center gap-4 rounded-xl px-5 py-4 sm:flex-row sm:gap-12"
-          >
+          <div class="flex flex-col items-center gap-4 rounded-xl px-5 py-4 sm:flex-row sm:gap-12">
             <div class="flex items-center gap-3">
               <span class="font-bold text-slate-700"> 履歴件数 </span>
 
@@ -340,20 +331,15 @@ onMounted(async () => {
           </div>
         </div>
 
-        <p
-          v-if="errorMessage"
-          class="mx-5 mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 md:mx-6"
-        >
+        <AppAlert v-if="errorMessage" class="mx-5 mt-5 md:mx-6">
           {{ errorMessage }}
-        </p>
+        </AppAlert>
 
-        <div v-if="quizStore.isLoading" class="p-12 text-center">
-          <div
-            class="mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-          />
-
-          <p class="mt-4 font-bold text-slate-600">学習履歴を読み込んでいます</p>
-        </div>
+        <AppLoadingState
+          v-if="quizStore.isLoading"
+          class="m-5 md:m-6"
+          message="学習履歴を読み込んでいます"
+        />
 
         <EmptyState
           v-else-if="filteredHistories.length === 0"
@@ -404,7 +390,7 @@ onMounted(async () => {
                 <td class="px-3 py-4 text-center">
                   <button
                     type="button"
-                    class="inline-flex min-h-9 items-center justify-center rounded-lg border border-emerald-600 bg-white px-5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+                    class="inline-flex min-h-9 items-center justify-center rounded-lg border border-primary bg-app-surface px-5 text-sm font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     @click="openDetail(history.id)"
                   >
                     詳細
@@ -447,7 +433,7 @@ onMounted(async () => {
 
             <button
               type="button"
-              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-emerald-600 font-bold text-emerald-700"
+              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-primary font-bold text-primary hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               @click="openDetail(history.id)"
             >
               詳細
@@ -479,7 +465,7 @@ onMounted(async () => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
             @click="goToNextPage"
           >
             次へ

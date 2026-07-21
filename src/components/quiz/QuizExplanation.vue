@@ -40,13 +40,15 @@ const wrongChoiceItems = computed(() => {
     <section
       class="flex flex-col gap-4 rounded-2xl border px-5 py-4 shadow-sm md:flex-row md:items-center md:justify-between"
       :class="
-        props.answer.isCorrect ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
+        props.answer.isCorrect
+          ? 'border-green-200 bg-success-light'
+          : 'border-red-200 bg-error-light'
       "
     >
       <div class="flex flex-wrap items-center gap-4">
         <p
           class="text-2xl font-black"
-          :class="props.answer.isCorrect ? 'text-emerald-800' : 'text-rose-700'"
+          :class="props.answer.isCorrect ? 'text-green-800' : 'text-error'"
         >
           問題 {{ props.currentNumber }} / {{ props.total }}
         </p>
@@ -61,14 +63,14 @@ const wrongChoiceItems = computed(() => {
       <div class="flex items-center gap-3">
         <span
           class="flex size-11 items-center justify-center rounded-full text-2xl font-black text-white"
-          :class="props.answer.isCorrect ? 'bg-emerald-700' : 'bg-rose-600'"
+          :class="props.answer.isCorrect ? 'bg-success' : 'bg-error'"
         >
           {{ props.answer.isCorrect ? '✓' : '×' }}
         </span>
 
         <h2
           class="text-3xl font-black md:text-4xl"
-          :class="props.answer.isCorrect ? 'text-emerald-700' : 'text-rose-600'"
+          :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
         >
           {{ props.answer.isCorrect ? '正解！' : '不正解' }}
         </h2>
@@ -76,7 +78,7 @@ const wrongChoiceItems = computed(() => {
     </section>
 
     <!-- 問題文 -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card p-5">
       <h3 class="text-lg font-black text-slate-900">問題文</h3>
 
       <p class="mt-3 leading-8 tracking-normal text-slate-800">
@@ -85,19 +87,19 @@ const wrongChoiceItems = computed(() => {
     </section>
 
     <!-- ユーザーの回答 -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card p-5">
       <h3 class="text-lg font-black text-slate-900">あなたの回答</h3>
 
       <p
         class="mt-3 flex items-start gap-3 rounded-xl p-3 font-bold leading-7 ring-1"
         :class="
           props.answer.isCorrect
-            ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
-            : 'bg-rose-50 text-rose-900 ring-rose-200'
+            ? 'bg-success-light text-green-900 ring-green-200'
+            : 'bg-error-light text-red-900 ring-red-200'
         "
       >
         <span
-          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1 text-emerald-700"
+          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-primary"
         >
           {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
         </span>
@@ -109,17 +111,14 @@ const wrongChoiceItems = computed(() => {
     </section>
 
     <!-- 不正解時の正解 -->
-    <section
-      v-if="!props.answer.isCorrect"
-      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-    >
+    <section v-if="!props.answer.isCorrect" class="app-card p-5">
       <h3 class="text-lg font-black text-slate-900">正解の選択肢</h3>
 
       <p
-        class="mt-3 flex items-start gap-3 rounded-xl bg-emerald-50 p-3 font-bold leading-7 text-emerald-900 ring-1 ring-emerald-200"
+        class="mt-3 flex items-start gap-3 rounded-xl bg-success-light p-3 font-bold leading-7 text-green-900 ring-1 ring-green-200"
       >
         <span
-          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-white px-2 py-1 text-emerald-700"
+          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-primary"
         >
           {{ CHOICE_LABELS[props.question.answerIndex] }}
         </span>
@@ -131,7 +130,7 @@ const wrongChoiceItems = computed(() => {
     </section>
 
     <!-- 解説 -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card p-5">
       <h3 class="text-lg font-black text-slate-900">解説</h3>
 
       <p class="mt-3 leading-8 tracking-normal text-slate-800">
@@ -140,10 +139,7 @@ const wrongChoiceItems = computed(() => {
     </section>
 
     <!-- 他選択肢 -->
-    <section
-      v-if="wrongChoiceItems.length > 0"
-      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-    >
+    <section v-if="wrongChoiceItems.length > 0" class="app-card p-5">
       <h3 class="text-lg font-black text-slate-900">他の選択肢について</h3>
 
       <div class="mt-4 space-y-3">
@@ -153,7 +149,7 @@ const wrongChoiceItems = computed(() => {
           class="flex items-start gap-3 leading-8 text-slate-700"
         >
           <span
-            class="inline-flex min-w-9 items-center justify-center rounded-lg bg-emerald-50 px-2 py-0.5 font-black text-emerald-700"
+            class="inline-flex min-w-9 items-center justify-center rounded-lg bg-primary-light px-2 py-0.5 font-black text-primary"
           >
             {{ item.label }}
           </span>
@@ -171,7 +167,7 @@ const wrongChoiceItems = computed(() => {
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        class="size-5 shrink-0 text-amber-600"
+        class="size-5 shrink-0 text-warning"
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"

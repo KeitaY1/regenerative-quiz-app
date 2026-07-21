@@ -1,11 +1,6 @@
 <script setup lang="ts">
 /* モバイル用のモーダルナビゲーション。ルート移動・Escape・背景操作で親へcloseを通知する。 */
-import {
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-} from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import AuthUserPanel from '@/components/auth/AuthUserPanel.vue'
 import { ROUTES } from '@/router'
@@ -13,11 +8,7 @@ import { ROUTES } from '@/router'
 type NavigationItem = {
   label: string
   path: string
-  icon:
-    | 'quiz'
-    | 'review'
-    | 'history'
-    | 'bookmark'
+  icon: 'quiz' | 'review' | 'history' | 'bookmark'
 }
 
 const emit = defineEmits<{
@@ -25,8 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
-const closeButtonRef =
-  ref<HTMLButtonElement | null>(null)
+const closeButtonRef = ref<HTMLButtonElement | null>(null)
 
 const navigationItems: NavigationItem[] = [
   {
@@ -51,33 +41,23 @@ const navigationItems: NavigationItem[] = [
   },
 ]
 
-const isActivePath = (
-  path: string,
-): boolean => {
+const isActivePath = (path: string): boolean => {
   // ルート「/」は全URLのprefixになるため、完全一致だけで選択状態を判定する。
   if (path === ROUTES.QUIZ_START) {
     return route.path === ROUTES.QUIZ_START
   }
 
-  return (
-    route.path === path
-    || route.path.startsWith(`${path}/`)
-  )
+  return route.path === path || route.path.startsWith(`${path}/`)
 }
 
-const handleKeydown = (
-  event: KeyboardEvent,
-): void => {
+const handleKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') {
     emit('close')
   }
 }
 
 onMounted(async () => {
-  window.addEventListener(
-    'keydown',
-    handleKeydown,
-  )
+  window.addEventListener('keydown', handleKeydown)
 
   await nextTick()
   // ダイアログ表示直後のキーボード操作を、閉じるボタンから開始できるようにする。
@@ -85,10 +65,7 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener(
-    'keydown',
-    handleKeydown,
-  )
+  window.removeEventListener('keydown', handleKeydown)
 })
 </script>
 
@@ -108,18 +85,16 @@ onBeforeUnmount(() => {
       />
 
       <aside
-        class="relative z-10 flex h-full w-[min(82vw,320px)] flex-col bg-white shadow-2xl"
+        class="relative z-10 flex h-full w-[min(82vw,320px)] flex-col bg-app-surface shadow-xl"
       >
-        <div
-          class="flex h-20 items-center justify-between border-b border-slate-200 px-5"
-        >
+        <div class="flex h-20 items-center justify-between border-b border-app-border px-5">
           <RouterLink
             :to="ROUTES.QUIZ_START"
             class="flex min-w-0 items-center gap-3"
             @click="$emit('close')"
           >
             <div
-              class="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white"
+              class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-white"
               aria-hidden="true"
             >
               <svg
@@ -136,27 +111,17 @@ onBeforeUnmount(() => {
                 />
                 <path d="M8.5 12.5c2.8 0 5-2.2 5-5" />
                 <path d="M10 16c0-3.2 2.4-5.8 5.5-6.3" />
-                <circle
-                  cx="9"
-                  cy="9"
-                  r="1"
-                  fill="currentColor"
-                  stroke="none"
-                />
+                <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
               </svg>
             </div>
 
-            <span
-              class="truncate text-lg font-black text-emerald-800"
-            >
-              再生医療クイズ
-            </span>
+            <span class="truncate text-lg font-black text-app-text"> 再生医療クイズ </span>
           </RouterLink>
 
           <button
             ref="closeButtonRef"
             type="button"
-            class="flex size-10 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            class="flex size-10 shrink-0 items-center justify-center rounded-xl text-app-muted transition hover:bg-slate-100 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="メニューを閉じる"
             @click="$emit('close')"
           >
@@ -178,23 +143,16 @@ onBeforeUnmount(() => {
 
         <nav class="flex-1 overflow-y-auto px-4 py-5">
           <ul class="space-y-2">
-            <li
-              v-for="item in navigationItems"
-              :key="item.path"
-            >
+            <li v-for="item in navigationItems" :key="item.path">
               <RouterLink
                 :to="item.path"
-                class="flex min-h-14 items-center gap-4 rounded-xl border-l-4 px-4 text-base font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                class="flex min-h-14 items-center gap-4 rounded-xl border-l-4 px-4 text-base font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 :class="
                   isActivePath(item.path)
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                    : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-950'
+                    ? 'border-primary bg-primary-light text-primary'
+                    : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-app-text'
                 "
-                :aria-current="
-                  isActivePath(item.path)
-                    ? 'page'
-                    : undefined
-                "
+                :aria-current="isActivePath(item.path) ? 'page' : undefined"
                 @click="$emit('close')"
               >
                 <svg
@@ -259,9 +217,7 @@ onBeforeUnmount(() => {
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"
-                  />
+                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
                 </svg>
 
                 <span>{{ item.label }}</span>
@@ -270,10 +226,8 @@ onBeforeUnmount(() => {
           </ul>
         </nav>
 
-        <div class="border-t border-slate-200 p-4">
-          <AuthUserPanel
-            @signed-out="$emit('close')"
-          />
+        <div class="border-t border-app-border p-4">
+          <AuthUserPanel @signed-out="$emit('close')" />
         </div>
       </aside>
     </div>

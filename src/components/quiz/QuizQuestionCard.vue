@@ -21,7 +21,7 @@ const progressPercent = computed(() => {
 </script>
 
 <template>
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <section class="app-card overflow-hidden">
     <!-- 進捗情報 -->
     <div class="border-b border-slate-100 px-6 py-5">
       <div class="grid items-center gap-4 md:grid-cols-[100px_1fr_70px]">

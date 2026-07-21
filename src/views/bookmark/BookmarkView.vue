@@ -6,7 +6,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router'
 import type { BookmarkItem } from '@/types/bookmark'
@@ -137,16 +139,6 @@ const formatBookmarkDate = (dateText: string): string => {
   )
 }
 
-// const difficultyBadgeClass = (difficulty: Difficulty): string => {
-//   const classMap: Record<Difficulty, string> = {
-//     beginner: 'border-emerald-100 bg-emerald-50 text-emerald-700',
-//     intermediate: 'border-sky-100 bg-sky-50 text-sky-700',
-//     advanced: 'border-violet-100 bg-violet-50 text-violet-700',
-//   }
-
-//   return classMap[difficulty]
-// }
-
 /**
  * 指定された問題IDでクイズを開始します。
  */
@@ -269,7 +261,7 @@ const selectedDifficultyLabel = computed(() => {
       </header>
 
       <!-- ブックマーク一覧全体 -->
-      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section class="app-card overflow-hidden">
         <!-- フィルター -->
         <div
           class="flex flex-col gap-5 border-b border-slate-200 p-5 md:p-6 xl:flex-row xl:items-end xl:justify-between"
@@ -282,7 +274,7 @@ const selectedDifficultyLabel = computed(() => {
               <div class="relative">
                 <select
                   v-model="selectedTheme"
-                  class="min-h-13 w-full min-w-62.5 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition hover:border-emerald-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                  class="app-select min-h-13 font-medium sm:min-w-62.5"
                 >
                   <option v-for="option in themeOptions" :key="option.value" :value="option.value">
                     {{ option.label }}
@@ -311,7 +303,7 @@ const selectedDifficultyLabel = computed(() => {
               <div class="relative">
                 <select
                   v-model="selectedDifficulty"
-                  class="min-h-13 w-full min-w-62.5 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition hover:border-orange-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                  class="app-select min-h-13 font-medium sm:min-w-62.5"
                 >
                   <option
                     v-for="option in difficultyOptions"
@@ -342,7 +334,7 @@ const selectedDifficultyLabel = computed(() => {
           <button
             type="button"
             :disabled="filteredItems.length === 0 || isStartingQuiz"
-            class="inline-flex min-h-14 items-center justify-center rounded-xl border border-emerald-700 bg-emerald-700 px-7 text-base font-bold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+            class="inline-flex min-h-14 items-center justify-center rounded-xl border border-primary bg-primary px-7 text-base font-bold text-white shadow-sm transition hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:shadow-none"
             @click="startFilteredQuiz"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" class="mr-2 size-4" aria-hidden="true">
@@ -354,26 +346,21 @@ const selectedDifficultyLabel = computed(() => {
           </button>
         </div>
 
-        <p
-          v-if="errorMessage"
-          class="mx-5 mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 md:mx-6"
-        >
+        <AppAlert v-if="errorMessage" class="mx-5 mt-5 md:mx-6">
           {{ errorMessage }}
-        </p>
+        </AppAlert>
 
         <!-- 問題読み込み中 -->
-        <div v-if="quizStore.isLoading" class="p-12 text-center">
-          <div
-            class="mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-          />
-
-          <p class="mt-4 font-bold text-slate-600">問題を読み込んでいます</p>
-        </div>
+        <AppLoadingState
+          v-if="quizStore.isLoading"
+          class="m-5 md:m-6"
+          message="問題を読み込んでいます"
+        />
 
         <!-- ブックマークが0件 -->
         <div v-else-if="bookmarkItems.length === 0" class="px-6 py-16 text-center">
           <div
-            class="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
+            class="mx-auto flex size-16 items-center justify-center rounded-full bg-primary-light text-primary"
           >
             <svg
               viewBox="0 0 24 24"
@@ -397,7 +384,7 @@ const selectedDifficultyLabel = computed(() => {
 
           <button
             type="button"
-            class="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 px-6 font-bold text-white transition hover:bg-emerald-800"
+            class="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-6 font-bold text-white transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             @click="router.push(ROUTES.QUIZ_START)"
           >
             クイズを始める
@@ -420,9 +407,7 @@ const selectedDifficultyLabel = computed(() => {
           >
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-3">
-                <AppBadge tone="green">
-                  テーマ：{{ THEME_LABELS[item.question.theme] }}
-                </AppBadge>
+                <AppBadge tone="green"> テーマ：{{ THEME_LABELS[item.question.theme] }} </AppBadge>
                 <AppBadge tone="orange">
                   難易度：{{ DIFFICULTY_LABELS[item.question.difficulty] }}
                 </AppBadge>
@@ -441,7 +426,7 @@ const selectedDifficultyLabel = computed(() => {
               <button
                 type="button"
                 :disabled="isStartingQuiz"
-                class="inline-flex min-h-12 min-w-42.5 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
+                class="inline-flex min-h-12 min-w-42.5 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
                 @click="startSingleQuestion(item.question.id)"
               >
                 この問題を解く
@@ -449,7 +434,7 @@ const selectedDifficultyLabel = computed(() => {
 
               <button
                 type="button"
-                class="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-300 focus:ring-offset-2"
+                class="inline-flex min-h-12 items-center justify-center rounded-xl border border-app-border bg-app-surface px-5 font-bold text-slate-700 transition hover:border-red-200 hover:bg-error-light hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2"
                 :aria-label="`${item.question.question}のブックマークを解除`"
                 @click="removeBookmark(item.question.id)"
               >
@@ -483,7 +468,7 @@ const selectedDifficultyLabel = computed(() => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
             @click="goToNextPage"
           >
             次へ

@@ -1,12 +1,11 @@
 <script setup lang="ts">
 /* 新規ユーザー入力を検証し、Supabaseの確認メール要否に応じて遷移先を分ける画面。 */
 import { onMounted, ref } from 'vue'
-import {
-  RouterLink,
-  useRouter,
-} from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
 import PasswordInput from '@/components/auth/PasswordInput.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import { ROUTES } from '@/router'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -24,23 +23,17 @@ const handleSubmit = async (): Promise<void> => {
   localErrorMessage.value = ''
 
   if (!displayName.value.trim()) {
-    localErrorMessage.value =
-      '表示名を入力してください。'
+    localErrorMessage.value = '表示名を入力してください。'
     return
   }
 
   if (password.value.length < 8) {
-    localErrorMessage.value =
-      'パスワードは8文字以上で入力してください。'
+    localErrorMessage.value = 'パスワードは8文字以上で入力してください。'
     return
   }
 
-  if (
-    password.value
-    !== passwordConfirmation.value
-  ) {
-    localErrorMessage.value =
-      'パスワードが一致していません。'
+  if (password.value !== passwordConfirmation.value) {
+    localErrorMessage.value = 'パスワードが一致していません。'
     return
   }
 
@@ -77,30 +70,13 @@ onMounted(() => {
     title="新規登録"
     description="アカウントを作成すると、学習履歴を複数端末で引き継げます。"
   >
-    <p
-      v-if="
-        localErrorMessage
-        || authStore.errorMessage
-      "
-      role="alert"
-      class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-700"
-    >
-      {{
-        localErrorMessage
-        || authStore.errorMessage
-      }}
-    </p>
+    <AppAlert v-if="localErrorMessage || authStore.errorMessage" class="mb-5">
+      {{ localErrorMessage || authStore.errorMessage }}
+    </AppAlert>
 
-    <form
-      class="space-y-5"
-      @submit.prevent="handleSubmit"
-    >
+    <form class="space-y-5" @submit.prevent="handleSubmit">
       <label for="signup-display-name" class="block">
-        <span
-          class="mb-2 block text-sm font-bold text-slate-800"
-        >
-          表示名
-        </span>
+        <span class="mb-2 block text-sm font-bold text-slate-800"> 表示名 </span>
 
         <input
           id="signup-display-name"
@@ -109,17 +85,13 @@ onMounted(() => {
           autocomplete="name"
           required
           maxlength="50"
-          class="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-emerald-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+          class="app-input"
           placeholder="山田 太郎"
         />
       </label>
 
       <label for="signup-email" class="block">
-        <span
-          class="mb-2 block text-sm font-bold text-slate-800"
-        >
-          メールアドレス
-        </span>
+        <span class="mb-2 block text-sm font-bold text-slate-800"> メールアドレス </span>
 
         <input
           id="signup-email"
@@ -127,7 +99,7 @@ onMounted(() => {
           type="email"
           autocomplete="email"
           required
-          class="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-emerald-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+          class="app-input"
           placeholder="you@example.com"
         />
       </label>
@@ -139,9 +111,7 @@ onMounted(() => {
         autocomplete="new-password"
       />
 
-      <p class="-mt-3 text-xs font-medium text-slate-500">
-        8文字以上で入力してください。
-      </p>
+      <p class="-mt-3 text-xs font-medium text-slate-500">8文字以上で入力してください。</p>
 
       <PasswordInput
         id="signup-password-confirmation"
@@ -150,17 +120,9 @@ onMounted(() => {
         autocomplete="new-password"
       />
 
-      <button
-        type="submit"
-        class="min-h-12 w-full rounded-xl bg-emerald-700 px-5 font-bold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-        :disabled="authStore.isLoading"
-      >
-        {{
-          authStore.isLoading
-            ? '登録中...'
-            : 'アカウントを作成する'
-        }}
-      </button>
+      <AppButton type="submit" :disabled="authStore.isLoading" full-width>
+        {{ authStore.isLoading ? '登録中...' : 'アカウントを作成する' }}
+      </AppButton>
     </form>
 
     <template #footer>
@@ -168,7 +130,7 @@ onMounted(() => {
         すでにアカウントをお持ちの方は
         <RouterLink
           :to="ROUTES.LOGIN"
-          class="ml-1 font-bold text-emerald-700 hover:text-emerald-900 hover:underline"
+          class="ml-1 font-bold text-primary hover:text-primary-hover hover:underline"
         >
           ログイン
         </RouterLink>

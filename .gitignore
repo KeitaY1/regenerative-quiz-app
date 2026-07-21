@@ -3,6 +3,7 @@ dist/
 dist-ssr/
 coverage/
 generated/
+docs/
 
 .env
 .env.local

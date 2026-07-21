@@ -74,7 +74,7 @@ const finishQuiz = async (): Promise<void> => {
 
             <button
               type="button"
-              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-rose-300 bg-white px-5 font-bold text-rose-600 transition hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-200 bg-app-surface px-5 font-bold text-error transition hover:bg-error-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2"
               @click="finishQuiz"
             >
               <svg

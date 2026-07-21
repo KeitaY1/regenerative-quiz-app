@@ -15,20 +15,22 @@ const props = withDefaults(
 )
 
 const width = computed(() => `${clamp((props.value / props.max) * 100, 0, 100)}%`)
+
+const toneClass = computed(() => {
+  if (props.tone === 'orange') {
+    return 'bg-warning'
+  }
+
+  if (props.tone === 'red') {
+    return 'bg-error'
+  }
+
+  return 'bg-primary'
+})
 </script>
 
 <template>
   <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-    <div
-      class="h-full rounded-full transition-all"
-      :class="{
-        'bg-emerald-600': tone === 'green',
-        'bg-blue-500': tone === 'blue',
-        'bg-orange-500': tone === 'orange',
-        'bg-rose-500': tone === 'red',
-        'bg-violet-500': tone === 'purple',
-      }"
-      :style="{ width }"
-    />
+    <div class="h-full rounded-full transition-all" :class="toneClass" :style="{ width }" />
   </div>
 </template>
