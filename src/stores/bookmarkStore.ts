@@ -1,3 +1,7 @@
+/*
+ * 認証ユーザーのブックマーク一覧を画面間で共有するStore。
+ * API通信と楽観的更新を管理し、配列操作はbookmarkServiceへ委譲する。
+ */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { bookmarkApi } from '@/services/api/bookmarkApi'
@@ -9,6 +13,7 @@ import {
 import type { BookmarkItem } from '@/types/bookmark'
 import { useAuthStore } from '@/stores/authStore'
 
+// 複数コンポーネントから同時にreloadされても、一覧APIは1回だけ実行する。
 let loadPromise: Promise<void> | null = null
 
 export const useBookmarkStore = defineStore('bookmark', () => {
@@ -20,6 +25,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
 
   const errorMessage = ref('')
 
+  // キャッシュがどの認証ユーザーに属するかを記録し、ユーザー切替時の混在を防ぐ。
   const loadedForUserId = ref<string | null>(null)
 
   const count = computed(() => items.value.length)
@@ -45,6 +51,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     errorMessage.value = ''
   }
 
+  /** 現在のユーザーについて、必要な場合だけサーバーの一覧でStoreを更新する。 */
   const reload = async (force = false): Promise<void> => {
     const userId = getCurrentUserId()
 
@@ -54,6 +61,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     }
 
     if (!force && isLoaded.value && loadedForUserId.value === userId) {
+      // 同じユーザーの取得済みデータは再利用し、画面ごとの重複通信を避ける。
       return
     }
 
@@ -70,6 +78,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
         const remoteItems = await bookmarkApi.list()
 
         if (getCurrentUserId() !== userId) {
+          // 通信中にログアウト・ユーザー切替が起きた場合、古い結果を反映しない。
           return
         }
 
@@ -100,6 +109,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     await loadPromise
   }
 
+  // クリック直後に表示へ反映し、API失敗時だけ直前の配列へ戻す楽観的更新。
   const add = (questionId: number): void => {
     if (isBookmarked(questionId)) {
       return
@@ -112,6 +122,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     void bookmarkApi
       .add(questionId)
       .then((savedItem) => {
+        // 仮の追加日時をサーバーが確定したBookmarkItemで置き換える。
         setItems([
           savedItem,
           ...items.value.filter((item) => item.questionId !== questionId),
@@ -137,6 +148,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     setItems(removeBookmarkItem(items.value, questionId))
 
     void bookmarkApi.remove(questionId).catch((error) => {
+      // 削除に失敗した場合は、操作前の一覧を復元する。
       setItems(previous)
 
       errorMessage.value =
@@ -155,6 +167,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     add(questionId)
   }
 
+  // Store生成時にも一覧を準備するが、失敗内容はStore状態へ残して未処理例外にはしない。
   void reload().catch(() => {
     // StoreのerrorMessageへ保存します。
   })

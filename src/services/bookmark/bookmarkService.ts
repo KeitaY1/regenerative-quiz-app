@@ -1,3 +1,4 @@
+/* ブックマークStoreの楽観的更新で使う、一覧の追加・削除・並べ替えを純粋関数として提供する。 */
 import type { BookmarkItem } from '@/types/bookmark'
 
 /**

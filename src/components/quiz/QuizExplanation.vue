@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 採点済み回答と同じQuestionから、選択肢本文・正解・解説をまとめて表示する。 */
 import { computed } from 'vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
@@ -19,6 +20,7 @@ const emit = defineEmits<{
   next: []
 }>()
 
+// 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
 const wrongChoiceItems = computed(() => {
   return CHOICE_LABELS.map((label, index) => {
     return {

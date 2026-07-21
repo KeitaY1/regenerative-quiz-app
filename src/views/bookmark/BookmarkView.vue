@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * サーバー上のブックマークと現在の問題カタログを結合し、絞り込み・ページング・再出題を行う画面。
+ * 永続化はBookmark Store、問題準備と復習セッション生成はQuiz Storeへ委譲する。
+ */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -19,6 +23,7 @@ type BookmarkDisplayItem = BookmarkItem & {
   question: Question
 }
 
+// 1ページの表示件数。絞り込み結果全体からこの単位で切り出す。
 const PAGE_SIZE = 4
 
 const router = useRouter()
@@ -60,7 +65,8 @@ const difficultyOptions: Array<{
 ]
 
 /**
- * 問題IDから問題データを取得するためのMapです。
+ * キーは問題ID、値は現在公開中の問題です。
+ * ブックマーク自体はIDだけを持つため、一覧表示と再出題に必要な本文をここで補います。
  */
 const questionMap = computed(() => {
   return new Map<number, Question>(
@@ -69,10 +75,9 @@ const questionMap = computed(() => {
 })
 
 /**
- * ブックマーク情報と問題JSONを結合します。
+ * ブックマーク情報と現在の問題カタログを結合します。
  *
- * 問題JSONから削除されたIDがlocalStorageに残っていても、
- * 画面が落ちないように除外しています。
+ * 非公開化などで現在カタログに存在しない問題は、表示用データから除外します。
  */
 const bookmarkItems = computed<BookmarkDisplayItem[]>(() => {
   return bookmarkStore.items.flatMap((bookmark) => {
@@ -91,6 +96,7 @@ const bookmarkItems = computed<BookmarkDisplayItem[]>(() => {
   })
 })
 
+// フィルター後の配列を唯一の基準にし、件数・ページング・一括出題を一致させる。
 const filteredItems = computed(() => {
   return bookmarkItems.value.filter((item) => {
     const matchesTheme =
@@ -145,6 +151,7 @@ const formatBookmarkDate = (dateText: string): string => {
  * 指定された問題IDでクイズを開始します。
  */
 const startQuiz = async (questionIds: number[]): Promise<void> => {
+  // ボタン連打による複数セッション生成と重複遷移を防ぐ。
   if (questionIds.length === 0 || isStartingQuiz.value) {
     return
   }
@@ -228,9 +235,11 @@ watch(totalPages, (newTotalPages) => {
 })
 
 onMounted(async () => {
+  // ブックマーク一覧と問題カタログは独立したStoreから取得し、揃った時点でcomputedが結合する。
   bookmarkStore.reload()
 
   try {
+    // 問題本文がなければ一覧と再出題を組み立てられないため、現在カタログを準備する。
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[BookmarkView] 問題データの読み込みに失敗しました。', error)

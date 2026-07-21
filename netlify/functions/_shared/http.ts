@@ -1,5 +1,8 @@
+/* Netlify FunctionsのJSONレスポンス、JSONボディ解析、405応答を共通化する。 */
 import type { HandlerEvent, HandlerResponse } from '@netlify/functions'
+import { FunctionError } from './functionError'
 
+// 認証ユーザーごとのデータを扱うため、共通レスポンスはブラウザやCDNへ保存させない。
 export const json = (statusCode: number, body: unknown): HandlerResponse => {
   return {
     statusCode,
@@ -11,18 +14,22 @@ export const json = (statusCode: number, body: unknown): HandlerResponse => {
   }
 }
 
-export const parseJsonBody = <T>(event: HandlerEvent): T => {
+/** リクエストボディをunknownとして解析し、構造検証は各APIのparserへ委ねる。 */
+export const parseJsonBody = (event: HandlerEvent): unknown => {
   if (!event.body) {
-    throw new Error('INVALID_REQUEST')
+    throw new FunctionError('INVALID_REQUEST')
   }
 
   try {
-    return JSON.parse(event.body) as T
+    const parsedBody: unknown = JSON.parse(event.body)
+
+    return parsedBody
   } catch {
-    throw new Error('INVALID_REQUEST')
+    throw new FunctionError('INVALID_REQUEST')
   }
 }
 
+// Allowヘッダーを付け、クライアントが利用可能なメソッドを判別できるようにする。
 export const methodNotAllowed = (allowedMethods: string[]): HandlerResponse => {
   return {
     ...json(405, {

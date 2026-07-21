@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 登録後の確認メール送信先を表示し、ログイン画面への導線を提供する画面。 */
 import { computed } from 'vue'
 import {
   RouterLink,
@@ -9,6 +10,7 @@ import { ROUTES } from '@/router'
 
 const route = useRoute()
 
+// queryは配列も取り得るため、文字列の場合だけ表示へ利用する。
 const email = computed(() => {
   return typeof route.query.email === 'string'
     ? route.query.email

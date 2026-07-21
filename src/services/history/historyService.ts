@@ -1,5 +1,14 @@
+/*
+ * 学習セッション・API履歴を、一覧・詳細・集計画面で使う表示データへ変換するService。
+ * 回答時点のスナップショット解決やフィルターをViewから分離し、副作用を持たずに処理する。
+ */
 import { THEME_LABELS, getDifficultyFilterLabel } from '@/constants/quiz'
-import type { History, RecentHistoryListItem, WeakTheme } from '@/types/history'
+import type {
+  History,
+  HistoryAnswer,
+  RecentHistoryListItem,
+  WeakTheme,
+} from '@/types/history'
 import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { calculateRate } from '@/utils/number'
@@ -28,10 +37,23 @@ export type HistoryFilterCondition = {
   difficulty: HistoryDifficultyFilter
 }
 
+// 履歴詳細が「回答当時」「互換用の現在版」「表示不能」を明示的に分岐するための結果型。
+export type HistoryQuestionResolution =
+  | {
+      source: 'snapshot' | 'current'
+      question: Question
+    }
+  | {
+      source: 'unavailable'
+      question: null
+    }
+
+/** 完了直後のセッションから、サーバー保存前に表示する履歴と問題スナップショットを作る。 */
 export const createHistoryFromSession = (
   session: QuizSession,
   summary: QuizSummary,
 ): History => {
+  // キーは問題ID、値は今回のセッションで回答時に表示したQuestion。
   const questionMap = new Map(
     session.questions.map((question) => [question.id, question]),
   )
@@ -54,6 +76,7 @@ export const createHistoryFromSession = (
   }
 }
 
+// 同一sessionIdの仮履歴と保存済み履歴を二重表示せず、最新値へ置き換える。
 export const upsertHistory = (
   histories: History[],
   history: History,
@@ -74,12 +97,76 @@ export const sortHistoriesByNewest = (histories: History[]): History[] => {
   })
 }
 
+const isAnswerConsistentWithQuestion = (
+  answer: HistoryAnswer,
+  question: Question,
+): boolean => {
+  const selectedAnswerIndex = answer.selectedAnswerIndex
+  const correctAnswerIndex = question.answerIndex
+
+  return (
+    question.id === answer.questionId &&
+    Array.isArray(question.choices) &&
+    question.choices.every((choice) => typeof choice === 'string') &&
+    Number.isInteger(selectedAnswerIndex) &&
+    selectedAnswerIndex >= 0 &&
+    selectedAnswerIndex < question.choices.length &&
+    Number.isInteger(correctAnswerIndex) &&
+    correctAnswerIndex >= 0 &&
+    correctAnswerIndex < question.choices.length &&
+    answer.answerIndex === correctAnswerIndex &&
+    answer.isCorrect === (selectedAnswerIndex === correctAnswerIndex)
+  )
+}
+
+/**
+ * 1回答に表示するQuestionを解決する。
+ * 保存済みスナップショットを最優先し、存在しない旧履歴だけ現在カタログを検討する。
+ */
+export const resolveHistoryQuestion = (
+  answer: HistoryAnswer,
+  currentQuestionById: ReadonlyMap<number, Question>,
+): HistoryQuestionResolution => {
+  if (answer.question) {
+    // スナップショットがあっても回答indexと矛盾する場合は、誤った本文を表示しない。
+    return isAnswerConsistentWithQuestion(answer, answer.question)
+      ? {
+          source: 'snapshot',
+          question: answer.question,
+        }
+      : {
+          source: 'unavailable',
+          question: null,
+        }
+  }
+
+  // スナップショットがない互換履歴だけ現在版で補完する。
+  // indexや正誤が一致しない場合は、別revisionの選択肢本文を回答へ結び付けない。
+  const currentQuestion = currentQuestionById.get(answer.questionId)
+
+  if (
+    !currentQuestion ||
+    !isAnswerConsistentWithQuestion(answer, currentQuestion)
+  ) {
+    return {
+      source: 'unavailable',
+      question: null,
+    }
+  }
+
+  return {
+    source: 'current',
+    question: currentQuestion,
+  }
+}
+
+// 表示可能なQuestionだけを抽出し、履歴一覧のテーマ・難易度フィルターに利用する。
 export const getQuestionsForHistory = (
   history: History,
   questionMap: Map<number, Question>,
 ): Question[] => {
   return history.answers.flatMap((answer) => {
-    const question = answer.question ?? questionMap.get(answer.questionId)
+    const { question } = resolveHistoryQuestion(answer, questionMap)
 
     return question ? [question] : []
   })
@@ -115,12 +202,14 @@ const matchesPeriod = (
   return target >= start && target <= end
 }
 
+/** 期間・テーマ・難易度を順に適用し、表示順を完了日時の降順へ統一する。 */
 export const filterHistories = (
   histories: History[],
   condition: HistoryFilterCondition,
   questionMap: Map<number, Question>,
   baseDate = new Date(),
 ): History[] => {
+  // 期間はローカル日付の開始・終了を含む範囲として判定する。
   return sortHistoriesByNewest(
     histories.filter((history) => {
       if (!matchesPeriod(history, condition.period, baseDate)) {
@@ -148,6 +237,7 @@ export const getTotalAnswerCount = (histories: History[]): number => {
   return histories.reduce((total, history) => total + history.questionCount, 0)
 }
 
+// 解決済みQuestionがない互換履歴では、保存済みセッション条件を表示用ラベルに使う。
 export const getHistoryThemeLabel = (
   history: History,
   questionMap: Map<number, Question>,
@@ -270,6 +360,7 @@ export const getWeakThemes = (
   histories: History[],
   minAnswers = 3,
 ): WeakTheme[] => {
+  // キーはテーマ、値はそのテーマでの回答数と正解数。
   const map = new Map<
     QuizTheme,
     {
@@ -320,6 +411,7 @@ export const getLearningStreakDays = (
   histories: History[],
   today = toDateOnly(new Date()),
 ): number => {
+  // 日付を重複排除して降順に並べ、今日から途切れない日数だけを数える。
   const learnedDates = [
     ...new Set(
       histories.map((history) => toDateOnly(new Date(history.completedAt))),

@@ -1,3 +1,7 @@
+/*
+ * localStorage型の復習スケジュール更新と、学習履歴から復習候補を集計するService。
+ * 画面は問題ID単位の統計を受け取り、現在カタログとの結合だけを行う。
+ */
 import { STORAGE_KEYS } from '@/constants/storageKeys'
 import type { History, HistoryAnswer } from '@/types/history'
 import {
@@ -27,6 +31,7 @@ export const updateReviewItemByAnswer = (
   const now = input.answeredAt
   const today = getTodayDateOnly()
 
+  // 同じ問題の過去状態がなければ、初回不正解だけを復習対象として作成する。
   const existing = items.find((item) => item.questionId === input.questionId)
 
   if (!existing) {
@@ -51,6 +56,7 @@ export const updateReviewItemByAnswer = (
     return [newItem, ...items]
   }
 
+  // 習熟度、累積回数、連続正解数を同じ回答結果から一度に更新する。
   const nextMastery = getNextMasteryLevel(existing.masteryLevel, input.isCorrect)
 
   const updated: ReviewItem = {
@@ -130,6 +136,7 @@ export const getTodayMistakeStats = (
     }),
   )
 
+  // キーは問題ID、値は今日の最新不正解から作った表示用統計。
   const resultMap = new Map<number, ReviewQuestionStat>()
 
   incorrectAnswers.forEach((answer) => {
@@ -172,6 +179,7 @@ export const getWeakQuestionStats = (
 
   const minimumWrongCount = options?.minimumWrongCount ?? 2
 
+  // キーは問題ID、値はその問題に対する全履歴の回答。
   const groupedAnswers = new Map<number, HistoryAnswer[]>()
 
   flattenHistoryAnswers(histories).forEach((answer) => {
@@ -183,6 +191,7 @@ export const getWeakQuestionStats = (
   const results: ReviewQuestionStat[] = []
 
   groupedAnswers.forEach((answers, questionId) => {
+    // 判定対象を直近件数に限定し、古い回答が現在の苦手判定を支配しないようにする。
     const recentAnswers = sortAnswersByNewest(answers).slice(0, recentLimit)
 
     if (recentAnswers.length < minimumAnswerCount) {

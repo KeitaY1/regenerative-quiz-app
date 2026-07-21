@@ -1,3 +1,7 @@
+/*
+ * Supabase Authのセッションと、認証画面で共有するloading・error状態を管理するStore。
+ * SDK呼び出しはauthServiceへ委譲し、Routerと各Viewへ安定した認証状態を公開する。
+ */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type {
@@ -16,9 +20,11 @@ import type {
   UpdatePasswordInput,
 } from '@/types/auth'
 
+// Storeが複数コンポーネントから初期化されても、購読と初期セッション取得を一度だけ行う。
 let authSubscription: AuthSubscription | null = null
 let initializePromise: Promise<void> | null = null
 
+// Supabaseの代表的な英語エラーを、認証画面で表示する日本語へ集約する。
 const getErrorMessage = (error: unknown): string => {
   const message =
     error instanceof Error
@@ -56,6 +62,7 @@ export const useAuthStore = defineStore(
   () => {
     const session = ref<Session | null>(null)
     const user = ref<User | null>(null)
+    // Routerガードがセッション復元完了を待つためのフラグ。
     const isInitialized = ref(false)
     const isLoading = ref(false)
     const errorMessage = ref('')
@@ -64,6 +71,7 @@ export const useAuthStore = defineStore(
       () => session.value !== null,
     )
 
+    // 表示名が未登録の既存ユーザーは、メールアドレスのローカル部で補完する。
     const displayName = computed(() => {
       const metadataName =
         user.value?.user_metadata?.display_name
@@ -82,6 +90,7 @@ export const useAuthStore = defineStore(
         : 'ユーザー'
     })
 
+    // SessionとUserを常に同じタイミングで更新し、片方だけ古い状態を残さない。
     const setSession = (
       nextSession: Session | null,
     ): void => {
@@ -93,10 +102,12 @@ export const useAuthStore = defineStore(
       errorMessage.value = ''
     }
 
+    /** 永続セッションを復元し、以後のトークン更新・ログイン状態変更を購読する。 */
     const initialize = async (): Promise<void> => {
       if (isInitialized.value) return
 
       if (initializePromise) {
+        // Routerと起動処理から同時に呼ばれた場合は、同じ初期化完了を待つ。
         await initializePromise
         return
       }
@@ -109,6 +120,7 @@ export const useAuthStore = defineStore(
           setSession(currentSession)
 
           if (!authSubscription) {
+            // Supabase側でセッションが更新された場合も、Storeの参照を同期する。
             authSubscription =
               authService.subscribeAuthStateChange(
                 (_event, nextSession) => {
@@ -128,6 +140,7 @@ export const useAuthStore = defineStore(
       await initializePromise
     }
 
+    // 認証操作はbooleanまたは結果unionを返し、View側では画面遷移だけを判断する。
     const signIn = async (
       input: SignInInput,
     ): Promise<boolean> => {

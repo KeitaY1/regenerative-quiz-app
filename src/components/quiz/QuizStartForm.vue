@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* テーマ・出題数・難易度を1つのQuizStartConfigへまとめ、開始画面へ通知するフォーム。 */
 import { reactive } from 'vue'
 import AppButton from '@/components/common/AppButton.vue'
 import ThemeSelector from './ThemeSelector.vue'
@@ -10,6 +11,7 @@ const emit = defineEmits<{
   start: [config: QuizStartConfig]
 }>()
 
+// 子Selectorのv-modelを同じreactiveオブジェクトへ集約する。
 const form = reactive<QuizStartConfig>({
   theme: 'all',
   questionCount: 10,

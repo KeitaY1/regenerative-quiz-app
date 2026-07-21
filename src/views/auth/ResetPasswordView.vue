@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* メールリンクで確立された回復セッションを使い、新しいパスワードを設定する画面。 */
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
@@ -11,6 +12,7 @@ const authStore = useAuthStore()
 
 const password = ref('')
 const passwordConfirmation = ref('')
+// 入力検証エラーはSupabase由来のStoreエラーと分け、同じ表示領域で優先表示する。
 const localErrorMessage = ref('')
 const isUpdated = ref(false)
 
@@ -18,6 +20,7 @@ const handleSubmit = async (): Promise<void> => {
   localErrorMessage.value = ''
 
   if (!authStore.isAuthenticated) {
+    // 有効な回復セッションがない直接アクセスや期限切れリンクでは更新APIを呼ばない。
     localErrorMessage.value =
       '再設定リンクが無効または期限切れです。再度メールを送信してください。'
     return
@@ -44,6 +47,7 @@ const handleSubmit = async (): Promise<void> => {
     })
 
   if (updated) {
+    // 更新完了後はパスワード入力を隠し、クイズへの遷移だけを提示する。
     isUpdated.value = true
   }
 }

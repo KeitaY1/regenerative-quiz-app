@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* 完了セッションの集計を表示し、履歴APIへの保存と間違い問題の再出題を行う結果画面。 */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -13,6 +14,7 @@ const router = useRouter()
 const quizStore = useQuizStore()
 const historyStore = useHistoryStore()
 
+// 同じコンポーネント内でonMounted相当の保存処理が重なっても、同一セッションを再送しない。
 const savedSessionId = ref<string | null>(null)
 
 const isSaving = ref(false)
@@ -20,6 +22,7 @@ const isSaving = ref(false)
 const saveErrorMessage = ref('')
 
 onMounted(async () => {
+  // 未完了セッションの直リンクでは、履歴へ不完全な回答を保存しない。
   if (!quizStore.session || !quizStore.summary) {
     await router.replace(ROUTES.QUIZ_START)
 
@@ -34,6 +37,7 @@ onMounted(async () => {
   saveErrorMessage.value = ''
 
   try {
+    // Storeへ楽観反映した後、Netlify Functionで回答スナップショットを永続化する。
     await historyStore.addSessionHistory(quizStore.session, quizStore.summary)
 
     savedSessionId.value = quizStore.session.id
@@ -49,6 +53,7 @@ onMounted(async () => {
   }
 })
 
+// 現在のセッションで不正解だった問題IDだけを、復習クイズの入力にする。
 const missedQuestionIds = computed<number[]>(() => {
   return (
     quizStore.session?.answers

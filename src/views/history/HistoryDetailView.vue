@@ -1,6 +1,10 @@
 <script setup lang="ts">
+/*
+ * Routerガードが取得した1件の履歴を、回答時点の問題内容とともに表示する画面。
+ * スナップショットを最優先し、持たない旧履歴だけ現在カタログで安全に補完する。
+ */
 import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -10,6 +14,7 @@ import {
   getHistoryDifficultyLabel,
   getHistoryModeLabel,
   getHistoryThemeLabel,
+  resolveHistoryQuestion,
 } from '@/services/history/historyService'
 import type { HistoryAnswer } from '@/types/history'
 import { useHistoryStore } from '@/stores/historyStore'
@@ -20,38 +25,63 @@ import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
 type QuestionFilter = 'all' | 'incorrect'
 
-type HistoryQuestionItem = {
+type AvailableHistoryQuestionItem = {
   answer: HistoryAnswer
   question: Question
+  source: 'snapshot' | 'current'
+  isCorrect: boolean
 }
 
-const route = useRoute()
+type UnavailableHistoryQuestionItem = {
+  answer: HistoryAnswer
+  question: null
+  source: 'unavailable'
+  isCorrect: boolean
+}
+
+type HistoryQuestionItem =
+  | AvailableHistoryQuestionItem
+  | UnavailableHistoryQuestionItem
+
+// Routerの/history/:historyIdからprops:trueで渡される、表示対象のセッションID。
+const props = defineProps<{
+  historyId: string
+}>()
+
 const router = useRouter()
 const historyStore = useHistoryStore()
 const quizStore = useQuizStore()
 
 const activeFilter = ref<QuestionFilter>('all')
 
-const selectedItem = ref<HistoryQuestionItem | null>(null)
+// 解決済みQuestionを保持し、一覧とモーダルが同じrevisionの内容を参照する。
+const selectedItem = ref<AvailableHistoryQuestionItem | null>(null)
 
-const errorMessage = ref('')
+const currentQuestionCatalogErrorMessage = ref('')
 
-const historyId = computed(() => {
-  const value = route.params.historyId
+const isLoadingCurrentQuestionCatalog = ref(false)
 
-  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '')
-})
-
+// Routerガードが詳細APIからStoreへ登録した履歴を、historyIdで参照する。
 const history = computed(() => {
-  return historyStore.getHistoryById(historyId.value)
+  return historyStore.getHistoryById(props.historyId)
 })
 
-const questionMap = computed(() => {
+// キーは問題ID、値は現在公開中の問題。スナップショットなし履歴の補完に限定して使う。
+const currentQuestionById = computed(() => {
   return new Map<number, Question>(
     quizStore.allQuestions.map((question) => [question.id, question]),
   )
 })
 
+// 全回答にスナップショットがあれば、現在カタログのAPI・IndexedDB読込は不要となる。
+const needsCurrentQuestionCatalog = computed(() => {
+  return history.value?.answers.some((answer) => !answer.question) ?? false
+})
+
+/**
+ * 回答順を維持したまま、各回答へ同じrevisionに基づくQuestionと正誤を結び付ける。
+ * 解決不能な回答も削除せず、question:nullの行として履歴件数に残す。
+ */
 const questionItems = computed<HistoryQuestionItem[]>(() => {
   if (!history.value) {
     return []
@@ -59,25 +89,37 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
 
   return [...history.value.answers]
     .sort((a, b) => a.order - b.order)
-    .flatMap((answer) => {
-      const question = questionMap.value.get(answer.questionId)
+    .map((answer): HistoryQuestionItem => {
+      const resolution = resolveHistoryQuestion(
+        answer,
+        currentQuestionById.value,
+      )
 
-      if (!question) {
-        return []
+      if (resolution.source === 'unavailable') {
+        // 本文を安全に再現できなくても、回答済み・回答順・保存済み正誤は表示へ残す。
+        return {
+          answer,
+          question: null,
+          source: resolution.source,
+          isCorrect: answer.isCorrect,
+        }
       }
 
-      return [
-        {
-          answer,
-          question,
-        },
-      ]
+      return {
+        answer,
+        question: resolution.question,
+        source: resolution.source,
+        // 解決済み問題の正解indexを基準にし、別revisionの正誤情報を混在させない。
+        isCorrect:
+          answer.selectedAnswerIndex === resolution.question.answerIndex,
+      }
     })
 })
 
+// 「不正解のみ」も解決済みQuestionから算出したisCorrectを基準にする。
 const displayedQuestionItems = computed(() => {
   if (activeFilter.value === 'incorrect') {
-    return questionItems.value.filter((item) => !item.answer.isCorrect)
+    return questionItems.value.filter((item) => !item.isCorrect)
   }
 
   return questionItems.value
@@ -88,7 +130,7 @@ const themeLabel = computed(() => {
     return ''
   }
 
-  return getHistoryThemeLabel(history.value, questionMap.value)
+  return getHistoryThemeLabel(history.value, currentQuestionById.value)
 })
 
 const difficultyLabel = computed(() => {
@@ -96,7 +138,7 @@ const difficultyLabel = computed(() => {
     return ''
   }
 
-  return getHistoryDifficultyLabel(history.value, questionMap.value)
+  return getHistoryDifficultyLabel(history.value, currentQuestionById.value)
 })
 
 const incorrectCount = computed(() => {
@@ -123,7 +165,8 @@ const getChoiceLabel = (index: number): string => {
   return CHOICE_LABELS[index] ?? '-'
 }
 
-const openQuestionDetail = (item: HistoryQuestionItem): void => {
+const openQuestionDetail = (item: AvailableHistoryQuestionItem): void => {
+  // 一覧で解決したQuestionをそのまま保持し、モーダルで現在版を再検索しない。
   selectedItem.value = item
 }
 
@@ -136,19 +179,26 @@ const returnToList = async (): Promise<void> => {
 }
 
 onMounted(async () => {
-  historyStore.reload()
-  errorMessage.value = ''
+  currentQuestionCatalogErrorMessage.value = ''
+
+  if (!needsCurrentQuestionCatalog.value) {
+    // 回答時点のスナップショットだけで再現できる履歴は、現在カタログに依存させない。
+    return
+  }
+
+  isLoadingCurrentQuestionCatalog.value = true
 
   try {
+    // 互換履歴に不足する回答がある場合だけ、APIまたはIndexedDBから現在問題を補う。
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
 
-    errorMessage.value = '問題データを読み込めませんでした。'
-  }
-
-  if (!history.value) {
-    await router.replace(ROUTES.HISTORY)
+    currentQuestionCatalogErrorMessage.value =
+      '問題データを読み込めませんでした。'
+    // 取得失敗後もスナップショット付き回答と、表示不能の回答行はそのまま描画する。
+  } finally {
+    isLoadingCurrentQuestionCatalog.value = false
   }
 })
 </script>
@@ -254,14 +304,14 @@ onMounted(async () => {
         </section>
 
         <p
-          v-if="errorMessage"
+          v-if="currentQuestionCatalogErrorMessage"
           class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
         >
-          {{ errorMessage }}
+          {{ currentQuestionCatalogErrorMessage }}
         </p>
 
         <div
-          v-if="quizStore.isLoading"
+          v-if="isLoadingCurrentQuestionCatalog"
           class="mt-5 rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm"
         >
           <div
@@ -278,14 +328,14 @@ onMounted(async () => {
           description="この学習履歴には、条件に一致する問題がありません。"
         />
 
-        <!-- 問題一覧 -->
+        <!-- 解決不能な回答も除外せず、回答順と履歴全体の件数を維持して表示する -->
         <section
           v-else
           class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 shadow-sm md:px-6"
         >
           <article
             v-for="item in displayedQuestionItems"
-            :key="item.question.id"
+            :key="`${item.answer.questionId}-${item.answer.order}`"
             class="grid gap-4 border-b border-slate-200 py-5 last:border-b-0 lg:grid-cols-[48px_minmax(0,1fr)_90px_190px] lg:items-center"
           >
             <p class="text-3xl font-black text-slate-950">
@@ -293,8 +343,15 @@ onMounted(async () => {
             </p>
 
             <div class="min-w-0">
-              <h2 class="font-black leading-7 text-slate-900">
+              <h2
+                v-if="item.question"
+                class="font-black leading-7 text-slate-900"
+              >
                 {{ item.question.question }}
+              </h2>
+
+              <h2 v-else class="font-black leading-7 text-slate-700">
+                問題内容を取得できませんでした
               </h2>
 
               <p class="mt-1.5 text-sm font-medium text-slate-600">
@@ -307,7 +364,11 @@ onMounted(async () => {
 
                 正解：
                 <strong class="text-slate-900">
-                  {{ getChoiceLabel(item.answer.answerIndex) }}
+                  {{
+                    getChoiceLabel(
+                      item.question?.answerIndex ?? item.answer.answerIndex,
+                    )
+                  }}
                 </strong>
               </p>
             </div>
@@ -315,21 +376,29 @@ onMounted(async () => {
             <span
               class="inline-flex w-fit items-center justify-center rounded-lg px-4 py-1.5 text-sm font-black"
               :class="
-                item.answer.isCorrect
+                item.isCorrect
                   ? 'bg-emerald-100 text-emerald-700'
                   : 'bg-rose-100 text-rose-600'
               "
             >
-              {{ item.answer.isCorrect ? '正解' : '不正解' }}
+              {{ item.isCorrect ? '正解' : '不正解' }}
             </span>
 
             <button
+              v-if="item.source !== 'unavailable'"
               type="button"
               class="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-600 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
               @click="openQuestionDetail(item)"
             >
               問題と解説を見る
             </button>
+
+            <span
+              v-else
+              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 px-5 text-center text-sm font-bold text-slate-600"
+            >
+              問題と解説を表示できません
+            </span>
           </article>
         </section>
 
@@ -343,9 +412,17 @@ onMounted(async () => {
           </button>
         </div>
       </template>
+
+      <p
+        v-else-if="historyStore.detailErrorMessage"
+        role="alert"
+        class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
+      >
+        {{ historyStore.detailErrorMessage }}
+      </p>
     </div>
 
-    <!-- 問題・解説モーダル -->
+    <!-- 一覧と同じ解決済みQuestionを使い、回答・正解・解説のrevisionを混在させない -->
     <Teleport to="body">
       <div
         v-if="selectedItem"
@@ -392,7 +469,7 @@ onMounted(async () => {
               <div
                 class="mt-3 flex items-start gap-3 rounded-xl p-4 font-bold ring-1"
                 :class="
-                  selectedItem.answer.isCorrect
+                  selectedItem.isCorrect
                     ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
                     : 'bg-rose-50 text-rose-900 ring-rose-200'
                 "
@@ -409,7 +486,7 @@ onMounted(async () => {
               </div>
             </section>
 
-            <section v-if="!selectedItem.answer.isCorrect">
+            <section v-if="!selectedItem.isCorrect">
               <h3 class="font-black text-slate-900">正解の選択肢</h3>
 
               <div

@@ -1,3 +1,7 @@
+/*
+ * 問題カタログと進行中のクイズセッションを管理するStore。
+ * 問題取得・絞り込みはServiceへ委譲し、View間で現在問題・回答・進捗を共有する。
+ */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import {
@@ -23,14 +27,17 @@ const DEFAULT_CONFIG: QuizStartConfig = {
 }
 
 export const useQuizStore = defineStore('quiz', () => {
+  // APIまたはIndexedDBから取得した現在公開中の問題カタログ。
   const allQuestions = ref<Question[]>([])
 
+  // 開始条件、出題問題、回答、現在位置をまとめた画面横断の進行状態。
   const session = ref<QuizSession | null>(null)
 
   const isLoading = ref(false)
 
   const errorMessage = ref('')
 
+  /** 問題が未読込の場合だけRepository経由でカタログを準備する。 */
   const ensureQuestionsLoaded = async (): Promise<void> => {
     if (allQuestions.value.length > 0) {
       return
@@ -55,6 +62,7 @@ export const useQuizStore = defineStore('quiz', () => {
     }
   }
 
+  /** 選択条件で候補を絞り、指定件数をランダムに選んで通常クイズを開始する。 */
   const startQuiz = async (config: QuizStartConfig): Promise<boolean> => {
     errorMessage.value = ''
 
@@ -70,6 +78,7 @@ export const useQuizStore = defineStore('quiz', () => {
       config.difficulty,
     )
 
+    // 指定件数を満たせない条件では、不完全なセッションを作らない。
     if (candidates.length < config.questionCount) {
       errorMessage.value = `条件に一致する問題が ${candidates.length} 問しかありません。条件を変更してください。`
 
@@ -91,6 +100,7 @@ export const useQuizStore = defineStore('quiz', () => {
     return true
   }
 
+  /** 履歴・ブックマーク等が指定した問題IDだけで復習セッションを開始する。 */
   const startReviewQuiz = async (
     questionIds: number[],
     mode: QuizMode = 'review',
@@ -131,6 +141,7 @@ export const useQuizStore = defineStore('quiz', () => {
     return true
   }
 
+  // currentIndexを唯一の基準として、クイズ画面と解説画面へ同じ問題を公開する。
   const currentQuestion = computed(
     () => session.value?.questions[session.value.currentIndex] ?? null,
   )
@@ -178,6 +189,7 @@ export const useQuizStore = defineStore('quiz', () => {
     () => session.value?.selectedAnswerIndex ?? null,
   )
 
+  // 完了済みセッションだけを結果画面用Summaryへ変換する。
   const summary = computed<QuizSummary | null>(() => {
     if (!session.value || !session.value.isCompleted) {
       return null
@@ -194,6 +206,7 @@ export const useQuizStore = defineStore('quiz', () => {
     session.value.selectedAnswerIndex = index
   }
 
+  /** 選択中の問題を採点し、問題ID単位で回答を置き換える。 */
   const answerCurrentQuestion = (): QuizAnswer | null => {
     if (
       !session.value ||
@@ -213,6 +226,7 @@ export const useQuizStore = defineStore('quiz', () => {
       answeredAt: new Date().toISOString(),
     }
 
+    // 同じ問題へ戻って再回答した場合も、回答は1件だけ保持する。
     session.value.answers = [
       ...session.value.answers.filter(
         (item) => item.questionId !== question.id,
@@ -232,6 +246,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     const nextQuestion = session.value.questions[session.value.currentIndex]
 
+    // 次の問題に既存回答がある場合は、選択状態もその回答へ戻す。
     const previousAnswer = session.value.answers.find(
       (answer) => answer.questionId === nextQuestion.id,
     )

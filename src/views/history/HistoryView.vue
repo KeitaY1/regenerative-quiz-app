@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 学習履歴を期間・テーマ・難易度で絞り込み、一覧と集計値を表示する画面。
+ * 履歴はHistory Store、スナップショットの解決と集計はhistoryServiceへ委譲する。
+ */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
@@ -19,6 +23,7 @@ import type { Difficulty, Question, QuizTheme } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
+// 1ページあたりの履歴件数。PCテーブルとモバイルカードで同じ配列を共有する。
 const PAGE_SIZE = 10
 
 const router = useRouter()
@@ -80,12 +85,14 @@ const difficultyOptions: Array<{
   })),
 ]
 
+// キーは問題ID、値は現在公開中の問題。スナップショットのない互換履歴の補完にだけ使う。
 const questionMap = computed(() => {
   return new Map<number, Question>(
     quizStore.allQuestions.map((question) => [question.id, question]),
   )
 })
 
+// 保存済みスナップショットを優先して解決した問題情報で、表示条件をまとめて適用する。
 const filteredHistories = computed(() => {
   return filterHistories(
     historyStore.histories,
@@ -139,6 +146,7 @@ const resetFilters = (): void => {
 }
 
 const openDetail = async (historyId: string): Promise<void> => {
+  // Router定数と同じhistoryId param名で詳細URLを組み立てる。
   console.log("buildHistoryDetailPath(historyId", buildHistoryDetailPath(historyId))
   await router.push(buildHistoryDetailPath(historyId))
 }
@@ -159,6 +167,7 @@ const goToNextPage = (): void => {
   currentPage.value += 1
 }
 
+// フィルター変更後に範囲外のページを表示しないよう、常に先頭へ戻す。
 watch([selectedPeriod, selectedTheme, selectedDifficulty], () => {
   currentPage.value = 1
 })
@@ -170,10 +179,12 @@ watch(totalPages, (newTotalPages) => {
 })
 
 onMounted(async () => {
+  // 履歴一覧はStoreへ取得を依頼し、現在問題は互換履歴のラベル・絞り込み用に準備する。
   historyStore.reload()
   errorMessage.value = ''
 
   try {
+    // 現在カタログが取得できなくても、スナップショット付き履歴はStore内に保持される。
     await quizStore.ensureQuestionsLoaded()
   } catch (error) {
     console.error('[HistoryView] 問題データの読み込みに失敗しました。', error)

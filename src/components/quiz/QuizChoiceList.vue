@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* Questionの選択肢indexを表示・選択し、親へ同じindexを返す共通リスト。 */
 import { CHOICE_LABELS } from '@/constants/quiz'
 
 const props = defineProps<{
@@ -12,6 +13,7 @@ const emit = defineEmits<{
 }>()
 
 const selectChoice = (index: number): void => {
+  // 解説などの閲覧専用表示では選択状態を変更しない。
   if (props.readonly) {
     return
   }

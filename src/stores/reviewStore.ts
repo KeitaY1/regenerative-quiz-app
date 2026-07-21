@@ -1,3 +1,7 @@
+/*
+ * localStorageに保存する従来の復習習熟度状態を管理するStore。
+ * 履歴ベースの復習一覧とは別系統で、回答結果を問題ごとのReviewItemへ反映する。
+ */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import {
@@ -12,12 +16,15 @@ import type { QuizAnswer } from '@/types/quiz'
 import type { Question } from '@/types/question'
 
 export const useReviewStore = defineStore('review', () => {
+  // 起動時に端末内の復習状態を復元し、更新のたびに同じキーへ保存する。
   const items = ref<ReviewItem[]>(loadReviewItems())
 
   const persist = (): void => saveReviewItems(items.value)
 
+  /** 複数回答を順番に適用し、最後に一度だけlocalStorageへ永続化する。 */
   const applyAnswers = (answers: QuizAnswer[], questions: Question[]): void => {
     let next = [...items.value]
+    // キーは問題ID。回答へテーマを補うため、同じセッションの問題一覧から対応を探す。
     answers.forEach((answer) => {
       const question = questions.find((item) => item.id === answer.questionId)
       if (!question) return
@@ -32,6 +39,7 @@ export const useReviewStore = defineStore('review', () => {
     persist()
   }
 
+  // 手動追加は不正解として扱い、既存の習熟度更新規則へ合流させる。
   const addManually = (question: Question): void => {
     items.value = updateReviewItemByAnswer(items.value, {
       questionId: question.id,

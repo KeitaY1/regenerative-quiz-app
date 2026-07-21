@@ -1,3 +1,7 @@
+/*
+ * 画面URL、ルート名、認証メタ情報とグローバルガードを定義する。
+ * 保護画面の認証確認に加え、履歴詳細の直リンクに必要なデータ取得も遷移確定前に行う。
+ */
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import { useHistoryStore } from '@/stores/historyStore'
@@ -24,6 +28,7 @@ declare module 'vue-router' {
   }
 }
 
+// URL組み立てとルート定義で同じparam名を使い、履歴詳細の直リンクを一貫させる。
 export const ROUTES = {
   HOME: '/',
   QUIZ_START: '/',
@@ -33,7 +38,7 @@ export const ROUTES = {
   REVIEW_QUEUE: '/review',
 
   LEARNING_HISTORY: '/history',
-  LEARNING_HISTORY_DETAIL: '/history/:id',
+  LEARNING_HISTORY_DETAIL: '/history/:historyId',
 
   /**
    * 第1段階で生成したSidebarとの互換用です。
@@ -51,10 +56,16 @@ export const ROUTES = {
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
 
+export const ROUTE_NAMES = {
+  HISTORY_DETAIL: 'history-detail',
+} as const
+
 export const buildHistoryDetailPath = (historyId: string): string => {
+  // セッションIDをpath segmentとして安全に埋め込む。
   return `${ROUTES.LEARNING_HISTORY}/` + encodeURIComponent(historyId)
 }
 
+// 認証必須画面で共有し、各ルートのrequiresAuth指定漏れを避ける。
 const protectedMeta = {
   requiresAuth: true,
 } as const
@@ -97,9 +108,10 @@ const routes: RouteRecordRaw[] = [
     meta: protectedMeta,
   },
   {
-    path: '/history/:historyId',
-    name: 'history-detail',
+    path: ROUTES.LEARNING_HISTORY_DETAIL,
+    name: ROUTE_NAMES.HISTORY_DETAIL,
     component: HistoryDetailView,
+    // Router paramはhistoryId propとしてViewへ渡し、View内でroute.paramsを再解釈しない。
     props: true,
     meta: {
       requiresAuth: true,
@@ -167,11 +179,13 @@ export const router = createRouter({
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
 
+  // リロード直後は永続セッションの復元を待ってから、認証要否を判定する。
   if (!authStore.isInitialized) {
     await authStore.initialize()
   }
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    // ログイン後に元の詳細URLへ戻せるよう、クエリへ遷移先全体を保持する。
     return {
       path: ROUTES.LOGIN,
       query: {
@@ -181,17 +195,18 @@ router.beforeEach(async (to) => {
   }
 
   if (to.meta.guestOnly && authStore.isAuthenticated) {
+    // 認証済みユーザーがログイン・登録画面へ戻るのを防ぐ。
     return {
       path: ROUTES.QUIZ_START,
     }
   }
 
-  if (to.name === 'learning-history-detail' && authStore.isAuthenticated) {
-    const routeValue = to.params.id
+  if (to.name === ROUTE_NAMES.HISTORY_DETAIL && authStore.isAuthenticated) {
+    // path paramは外部入力として扱い、空文字とサーバー側DB列長をここでも確認する。
+    const routeValue = to.params.historyId
+    const historyId = typeof routeValue === 'string' ? routeValue : ''
 
-    const historyId = Array.isArray(routeValue) ? routeValue[0] : routeValue
-
-    if (typeof historyId !== 'string' || !historyId) {
+    if (!historyId.trim() || historyId.length > 100) {
       return {
         path: ROUTES.LEARNING_HISTORY,
       }
@@ -199,9 +214,20 @@ router.beforeEach(async (to) => {
 
     const historyStore = useHistoryStore()
 
-    const history = await historyStore.loadHistoryById(historyId)
+    // 一覧未読込の直リンクでは詳細APIを待ち、存在確認前に一覧画面へ戻さない。
+    const loadResult = await historyStore.loadHistoryById(historyId)
 
-    if (!history) {
+    if (loadResult.status === 'unauthenticated') {
+      return {
+        path: ROUTES.LOGIN,
+        query: {
+          redirect: to.fullPath,
+        },
+      }
+    }
+
+    if (loadResult.status === 'not-found') {
+      // 所有者不一致もAPIでは404となるため、内容を表示せず一覧へ戻す。
       return {
         path: ROUTES.LEARNING_HISTORY,
       }
