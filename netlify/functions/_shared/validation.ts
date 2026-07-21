@@ -1,3 +1,4 @@
+// HTTP入力やDBのJSON値をunknownから絞り込むための、副作用を持たない共通型ガード。
 export const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

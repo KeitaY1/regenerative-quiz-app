@@ -1,3 +1,7 @@
+/*
+ * 指定ディレクトリ配下の問題JSONを検証し、テーマ・問題・revisionをPrisma経由で取り込むCLI。
+ * 内容が変わった問題だけ新しいrevisionへ進め、短いバッチ単位でカタログversionも更新する。
+ */
 import { config } from 'dotenv'
 import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
@@ -9,6 +13,7 @@ import {
   PrismaClient,
 } from '../generated/prisma/client'
 
+// 手元から実行する管理用スクリプトなので、アプリと同じローカル環境変数を先に読み込む。
 config({
   path: '.env.local',
 })
@@ -37,6 +42,7 @@ type SourceQuestion = {
   >
 }
 
+// JSONで許可するテーマと、DBへ登録する表示情報を同じ対応表で管理する。
 const THEME_DEFINITIONS: Record<
   QuizTheme,
   {
@@ -95,6 +101,7 @@ const DIFFICULTY_MAP: Record<
  */
 const IMPORT_BATCH_SIZE = 10
 
+// CLIは処理終了時に明示的に切断するため、Function共有クライアントとは分けて生成する。
 const connectionString =
   process.env.DIRECT_DATABASE_URL
 
@@ -120,6 +127,10 @@ const isRecord = (
   )
 }
 
+/**
+ * JSONの1要素をDBへ保存可能な問題か検証する。
+ * エラーには読込元パスと、取得できた場合は問題IDを含めて修正箇所を特定しやすくする。
+ */
 const validateQuestion = (
   value: unknown,
   sourcePath: string,
@@ -133,6 +144,7 @@ const validateQuestion = (
   const question =
     value as Partial<SourceQuestion>
 
+  // ID・テーマ・難易度は、DBのキーとenumへ変換できる範囲に限定する。
   if (
     !Number.isInteger(question.id)
     || Number(question.id) <= 0
@@ -166,6 +178,7 @@ const validateQuestion = (
     )
   }
 
+  // 問題文と4つの選択肢は、空文字を含まない表示可能な文字列として検証する。
   if (
     typeof question.question
       !== 'string'
@@ -204,6 +217,7 @@ const validateQuestion = (
     )
   }
 
+  // 解説類も外部JSON由来なので、任意項目を含め値がすべて文字列か確認する。
   if (
     typeof question.explanation
       !== 'string'
@@ -247,9 +261,11 @@ const validateQuestion = (
   return question as SourceQuestion
 }
 
+/** ディレクトリを再帰的に走査し、すべてのJSON配列を検証済み問題へまとめる。 */
 const readQuestionFiles = async (
   directory: string,
 ): Promise<SourceQuestion[]> => {
+  // ファイルシステムの列挙順に依存せず、同じ入力を毎回同じ順序で検証する。
   const entries = (
     await readdir(directory, {
       withFileTypes: true,
@@ -272,6 +288,7 @@ const readQuestionFiles = async (
       )
 
     if (entry.isDirectory()) {
+      // テーマ別などのサブディレクトリも、呼び出し元と同じ検証経路へ通す。
       const nestedQuestions =
         await readQuestionFiles(
           fullPath,
@@ -303,6 +320,7 @@ const readQuestionFiles = async (
         fileContent,
       ) as unknown
 
+    // JSON.parse後はunknownのまま扱い、配列と各要素の構造を順に確認する。
     if (!Array.isArray(parsed)) {
       throw new Error(
         `${fullPath}: JSONの最上位は配列である必要があります。`,
@@ -331,9 +349,11 @@ const normalizeWrongExplanations = (
       'wrongChoiceExplanation'
     ],
 ): Record<string, string> => {
+  // 省略と空オブジェクトを同じ内容として比較し、不要なrevision追加を避ける。
   return value ?? {}
 }
 
+/** 入力JSONのうち問題内容を構成する項目だけを、比較用SHA-256へ変換する。 */
 const createContentHash = (
   question: SourceQuestion,
 ): string => {
@@ -375,6 +395,7 @@ const createRevisionHash = (
       Prisma.JsonValue
   },
 ): string => {
+  // DB列を入力JSONと同じキー順・形へ揃え、現在revisionとの内容比較を可能にする。
   const canonical =
     JSON.stringify({
       theme:
@@ -404,6 +425,7 @@ const splitIntoBatches = <T>(
   items: T[],
   batchSize: number,
 ): T[][] => {
+  // トランザクション設定ミスを早い段階で検出し、無限ループを防ぐ。
   if (batchSize <= 0) {
     throw new Error(
       'バッチサイズは1以上である必要があります。',
@@ -430,6 +452,7 @@ const splitIntoBatches = <T>(
 
 const importThemes =
   async (): Promise<void> => {
+    // 問題revisionが参照するテーマを先にupsertし、再実行時は表示情報も同期する。
     await prisma.$transaction(
       async (tx) => {
         const themeEntries =
@@ -493,8 +516,10 @@ const importQuestionBatch =
     questions:
       SourceQuestion[],
   ): Promise<number> => {
+    // バッチ内の問題更新とカタログversion更新を、同じトランザクションで確定する。
     return prisma.$transaction(
       async (tx) => {
+        // 新規revision作成またはpublishedへの復帰が発生した問題数。
         let batchChangedCount = 0
 
         for (
@@ -513,6 +538,7 @@ const importQuestionBatch =
                 },
               })
 
+          // 入力と現在revisionを同じ正規形のハッシュにし、変更有無だけを比較する。
           const sourceHash =
             createContentHash(
               source,
@@ -695,6 +721,7 @@ const importQuestionBatch =
 
 const main =
   async (): Promise<void> => {
+    // 第1引数はJSONを再帰検索する起点ディレクトリ。
     const sourceDirectory =
       process.argv[2]
 
@@ -717,6 +744,7 @@ const main =
       )
     }
 
+    // DB更新前に全ファイルを横断してID重複を検出し、入力の一部だけが保存されるのを防ぐ。
     const duplicatedIds =
       questions
         .map(
@@ -769,6 +797,7 @@ const main =
 
     await importThemes()
 
+    // 問題数が増えても1トランザクションを長時間占有しないよう、固定件数へ分割する。
     const batches =
       splitIntoBatches(
         sortedQuestions,
@@ -777,6 +806,7 @@ const main =
 
     let changedCount = 0
 
+    // バッチごとに確定するため、失敗時は完了済み範囲とログ上の位置を対応付けられる。
     for (
       const [
         index,
@@ -828,6 +858,6 @@ main()
     process.exitCode = 1
   })
   .finally(async () => {
+    // 成否にかかわらずCLI用のDB接続を閉じ、Node.jsプロセスを待機させない。
     await prisma.$disconnect()
   })
-  

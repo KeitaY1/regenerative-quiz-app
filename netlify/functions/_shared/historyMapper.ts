@@ -1,6 +1,11 @@
+/*
+ * Prismaの学習履歴モデルをクライアント公開用の履歴形式へ変換する。
+ * DBのJSONスナップショットは実行時に検証し、不正な内容をQuestionとして公開しない。
+ */
 import type { Prisma } from '../../../generated/prisma/client'
 import { isNonEmptyString, isPositiveInt32, isRecord } from './validation'
 
+// 履歴取得では回答順もAPI仕様の一部となるため、常にorder昇順で読み込んだ型を使う。
 export type QuizSessionWithAnswers = Prisma.QuizSessionGetPayload<{
   include: {
     answers: {
@@ -11,6 +16,7 @@ export type QuizSessionWithAnswers = Prisma.QuizSessionGetPayload<{
   }
 }>
 
+// 回答時点の問題内容を再現するため、QuizAnswer.questionSnapshotへ保存する構造。
 type QuestionSnapshot = {
   id: number
   revisionId?: string
@@ -36,6 +42,7 @@ const isStringRecord = (value: unknown): value is Record<string, string> => {
   return isRecord(value) && Object.values(value).every((entry) => typeof entry === 'string')
 }
 
+/** Prisma.JsonValueを、画面がQuestionとして安全に利用できる構造か検証する。 */
 const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
   if (!isRecord(value)) {
     return false
@@ -62,8 +69,10 @@ const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
   )
 }
 
+/** セッションと回答行を、日付・集計値・検証済みスナップショットを含む履歴へ変換する。 */
 export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
   const answers = session.answers.map((answer) => {
+    // 旧履歴や破損したJSONではスナップショットだけを省略し、回答行自体は残す。
     const snapshot = isQuestionSnapshot(answer.questionSnapshot)
       ? answer.questionSnapshot
       : undefined
@@ -79,10 +88,12 @@ export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
     }
   })
 
+  // テーマは検証を通過した回答時点のスナップショットから重複なく復元する。
   const themes = [
     ...new Set(answers.flatMap((answer) => (answer.question ? [answer.question.theme] : []))),
   ]
 
+  // 保存済み件数を基準にし、回答行の欠損があってもセッション集計との整合を保つ。
   const correctRate =
     session.questionCount === 0
       ? 0
