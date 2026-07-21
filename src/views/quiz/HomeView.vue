@@ -25,19 +25,21 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
 
 <template>
   <AppLayout>
-    <!--
-      PCではタイトルと回答数カードを横並びにし、
-      画面幅が狭い場合は縦並びにします。
-    -->
-    <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
-      <WeeklyAnswerCountCard :count="156" />
-    </header>
+    <div class="mx-auto w-full max-w-5xl">
+      <!--
+        PCではタイトルと回答数カードを横並びにし、
+        画面幅が狭い場合は縦並びにします。
+      -->
+      <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
+        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+      </header>
 
-    <AppAlert v-if="quizStore.errorMessage" class="mb-4">
-      {{ quizStore.errorMessage }}
-    </AppAlert>
+      <AppAlert v-if="quizStore.errorMessage" class="mb-4">
+        {{ quizStore.errorMessage }}
+      </AppAlert>
 
-    <QuizStartForm @start="handleStart" />
+      <QuizStartForm @start="handleStart" />
+    </div>
   </AppLayout>
 </template>

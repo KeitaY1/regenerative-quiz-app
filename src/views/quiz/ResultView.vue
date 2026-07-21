@@ -79,33 +79,42 @@ const startMistakeReview = async (): Promise<void> => {
 <template>
   <AppLayout>
     <template v-if="quizStore.summary">
-      <h1 class="mb-6 text-4xl font-black tracking-tight text-slate-900">結果</h1>
+      <div class="mx-auto w-full max-w-5xl">
+        <h1 class="mb-6 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">結果</h1>
 
-      <AppAlert v-if="isSaving" tone="info" class="mb-5"> 学習結果を保存しています。 </AppAlert>
+        <AppAlert v-if="isSaving" tone="info" class="mb-5"> 学習結果を保存しています。 </AppAlert>
 
-      <AppAlert v-if="saveErrorMessage" class="mb-5">
-        {{ saveErrorMessage }}
-      </AppAlert>
+        <AppAlert v-if="saveErrorMessage" class="mb-5">
+          {{ saveErrorMessage }}
+        </AppAlert>
 
-      <QuizResultSummary :summary="quizStore.summary" />
+        <QuizResultSummary :summary="quizStore.summary" />
 
-      <div class="mt-6">
-        <AnswerStatusList :answers="quizStore.summary.answers" :total="quizStore.summary.total" />
-      </div>
+        <div class="mt-5">
+          <AnswerStatusList :answers="quizStore.summary.answers" :total="quizStore.summary.total" />
+        </div>
 
-      <div class="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:justify-end">
-        <AppButton variant="secondary" size="lg" :disabled="isSaving" @click="goToQuizStart">
-          クイズへ戻る
-        </AppButton>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">
+          <AppButton
+            v-if="missedQuestionIds.length > 0"
+            size="lg"
+            class="w-full sm:w-auto"
+            :disabled="isSaving"
+            @click="startMistakeReview"
+          >
+            間違えた問題を復習する
+          </AppButton>
 
-        <AppButton
-          v-if="missedQuestionIds.length > 0"
-          size="lg"
-          :disabled="isSaving"
-          @click="startMistakeReview"
-        >
-          間違えた問題を復習する
-        </AppButton>
+          <AppButton
+            variant="secondary"
+            size="lg"
+            class="w-full sm:w-auto"
+            :disabled="isSaving"
+            @click="goToQuizStart"
+          >
+            クイズへ戻る
+          </AppButton>
+        </div>
       </div>
     </template>
   </AppLayout>

@@ -66,33 +66,8 @@ const finishQuiz = async (): Promise<void> => {
     <template v-if="quizStore.currentQuestion">
       <div class="mx-auto w-full max-w-295">
         <!-- ページヘッダー -->
-        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <h1 class="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">クイズ</h1>
-
-          <div class="flex flex-wrap gap-3">
-            <AppButton variant="secondary" @click="stopQuiz"> ↪ 途中でやめる </AppButton>
-
-            <button
-              type="button"
-              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-200 bg-app-surface px-5 font-bold text-error transition hover:bg-error-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2"
-              @click="finishQuiz"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                class="size-4"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 3h12v18l-6-4-6 4z" />
-              </svg>
-
-              クイズを終了
-            </button>
-          </div>
+        <header class="mb-4 sm:mb-5">
+          <h1 class="text-2xl font-black tracking-tight text-slate-950 md:text-3xl">クイズ</h1>
         </header>
 
         <QuizQuestionCard
@@ -112,12 +87,28 @@ const finishQuiz = async (): Promise<void> => {
             />
           </div>
 
-          <div class="mt-7 flex justify-end border-t border-slate-100 pt-5">
-            <AppButton :disabled="quizStore.selectedAnswerIndex === null" @click="submitAnswer">
+          <div class="mt-6 flex justify-end border-t border-slate-100 pt-5">
+            <AppButton
+              class="w-full sm:w-auto sm:min-w-44"
+              :disabled="quizStore.selectedAnswerIndex === null"
+              @click="submitAnswer"
+            >
               解答する
+              <span aria-hidden="true">→</span>
             </AppButton>
           </div>
         </QuizQuestionCard>
+
+        <!-- セッションを破棄する操作は、解答より優先度を下げて問題カードの外へ置く。 -->
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
+          <AppButton class="w-full sm:w-auto" variant="ghost" @click="stopQuiz">
+            ↪ 途中でやめる
+          </AppButton>
+
+          <AppButton class="w-full sm:w-auto" variant="secondary" @click="finishQuiz">
+            クイズを終了
+          </AppButton>
+        </div>
       </div>
     </template>
   </AppLayout>

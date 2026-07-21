@@ -23,18 +23,19 @@ const selectChoice = (index: number): void => {
 </script>
 
 <template>
-  <div class="space-y-3">
+  <div class="space-y-3" role="group" aria-label="選択肢">
     <button
       v-for="(choice, index) in props.choices"
       :key="`${index}-${choice}`"
       type="button"
       :disabled="props.readonly"
-      class="group flex min-h-14 w-full items-center gap-4 rounded-xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      class="group flex min-h-14 w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-4 sm:px-4"
       :class="
         props.selectedIndex === index
           ? 'border-primary bg-primary-light text-app-text shadow-sm'
           : 'border-app-border bg-app-surface text-app-text hover:border-teal-200 hover:bg-primary-light/40'
       "
+      :aria-pressed="props.selectedIndex === index"
       @click="selectChoice(index)"
     >
       <span
@@ -48,7 +49,7 @@ const selectChoice = (index: number): void => {
         {{ CHOICE_LABELS[index] }}
       </span>
 
-      <span class="flex-1 text-sm font-bold leading-7 md:text-base">
+      <span class="min-w-0 flex-1 text-sm font-bold leading-7 sm:text-base">
         {{ choice }}
       </span>
 

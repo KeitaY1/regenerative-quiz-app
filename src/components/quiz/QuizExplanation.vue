@@ -35,128 +35,133 @@ const wrongChoiceItems = computed(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <!-- 正解・不正解ヘッダー -->
-    <section
-      class="flex flex-col gap-4 rounded-2xl border px-5 py-4 shadow-sm md:flex-row md:items-center md:justify-between"
-      :class="
-        props.answer.isCorrect
-          ? 'border-green-200 bg-success-light'
-          : 'border-red-200 bg-error-light'
-      "
-    >
-      <div class="flex flex-wrap items-center gap-4">
-        <p
-          class="text-2xl font-black"
-          :class="props.answer.isCorrect ? 'text-green-800' : 'text-error'"
-        >
-          問題 {{ props.currentNumber }} / {{ props.total }}
-        </p>
-
-        <AppBadge tone="green"> テーマ：{{ getThemeLabel(props.question.theme) }} </AppBadge>
-
-        <AppBadge tone="orange">
-          難易度：{{ getDifficultyLabel(props.question.difficulty) }}
-        </AppBadge>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <span
-          class="flex size-11 items-center justify-center rounded-full text-2xl font-black text-white"
-          :class="props.answer.isCorrect ? 'bg-success' : 'bg-error'"
-        >
-          {{ props.answer.isCorrect ? '✓' : '×' }}
-        </span>
-
-        <h2
-          class="text-3xl font-black md:text-4xl"
-          :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
-        >
-          {{ props.answer.isCorrect ? '正解！' : '不正解' }}
-        </h2>
-      </div>
-    </section>
-
-    <!-- 問題文 -->
-    <section class="app-card p-5">
-      <h3 class="text-lg font-black text-slate-900">問題文</h3>
-
-      <p class="mt-3 leading-8 tracking-normal text-slate-800">
-        {{ props.question.question }}
-      </p>
-    </section>
-
-    <!-- ユーザーの回答 -->
-    <section class="app-card p-5">
-      <h3 class="text-lg font-black text-slate-900">あなたの回答</h3>
-
-      <p
-        class="mt-3 flex items-start gap-3 rounded-xl p-3 font-bold leading-7 ring-1"
-        :class="
-          props.answer.isCorrect
-            ? 'bg-success-light text-green-900 ring-green-200'
-            : 'bg-error-light text-red-900 ring-red-200'
-        "
+  <div class="space-y-4">
+    <section class="app-card overflow-hidden">
+      <!-- 状態色は結果と回答だけに使い、本文・解説の白背景を維持する。 -->
+      <header
+        class="flex flex-col gap-4 border-b border-app-border px-5 py-5 sm:px-6 md:flex-row md:items-center md:justify-between"
+        role="status"
+        aria-live="polite"
       >
-        <span
-          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-primary"
-        >
-          {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
-        </span>
-
-        <span>
-          {{ props.question.choices[props.answer.selectedAnswerIndex] }}
-        </span>
-      </p>
-    </section>
-
-    <!-- 不正解時の正解 -->
-    <section v-if="!props.answer.isCorrect" class="app-card p-5">
-      <h3 class="text-lg font-black text-slate-900">正解の選択肢</h3>
-
-      <p
-        class="mt-3 flex items-start gap-3 rounded-xl bg-success-light p-3 font-bold leading-7 text-green-900 ring-1 ring-green-200"
-      >
-        <span
-          class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-primary"
-        >
-          {{ CHOICE_LABELS[props.question.answerIndex] }}
-        </span>
-
-        <span>
-          {{ props.question.choices[props.question.answerIndex] }}
-        </span>
-      </p>
-    </section>
-
-    <!-- 解説 -->
-    <section class="app-card p-5">
-      <h3 class="text-lg font-black text-slate-900">解説</h3>
-
-      <p class="mt-3 leading-8 tracking-normal text-slate-800">
-        {{ props.question.explanation }}
-      </p>
-    </section>
-
-    <!-- 他選択肢 -->
-    <section v-if="wrongChoiceItems.length > 0" class="app-card p-5">
-      <h3 class="text-lg font-black text-slate-900">他の選択肢について</h3>
-
-      <div class="mt-4 space-y-3">
-        <p
-          v-for="item in wrongChoiceItems"
-          :key="item.label"
-          class="flex items-start gap-3 leading-8 text-slate-700"
-        >
+        <div class="flex items-center gap-3">
           <span
-            class="inline-flex min-w-9 items-center justify-center rounded-lg bg-primary-light px-2 py-0.5 font-black text-primary"
+            class="flex size-11 shrink-0 items-center justify-center rounded-full text-2xl font-black text-white"
+            :class="props.answer.isCorrect ? 'bg-success' : 'bg-error'"
+            aria-hidden="true"
           >
-            {{ item.label }}
+            {{ props.answer.isCorrect ? '✓' : '×' }}
           </span>
 
-          <span>{{ item.text }}</span>
+          <h2
+            class="text-2xl font-black sm:text-3xl"
+            :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
+          >
+            {{ props.answer.isCorrect ? '正解！' : '不正解' }}
+          </h2>
+        </div>
+
+        <p class="text-sm font-black text-app-muted sm:text-base">
+          問題 {{ props.currentNumber }} / {{ props.total }}
         </p>
+      </header>
+
+      <!-- 問題文 -->
+      <section class="px-5 py-5 sm:px-6 sm:py-6">
+        <div class="flex flex-wrap gap-2">
+          <AppBadge tone="green"> テーマ：{{ getThemeLabel(props.question.theme) }} </AppBadge>
+
+          <AppBadge tone="orange">
+            難易度：{{ getDifficultyLabel(props.question.difficulty) }}
+          </AppBadge>
+        </div>
+
+        <h3 class="mt-5 text-sm font-black text-app-muted">問題文</h3>
+
+        <p class="mt-2 text-lg font-black leading-8 tracking-normal text-slate-900 sm:text-xl">
+          {{ props.question.question }}
+        </p>
+      </section>
+
+      <!-- 不正解時は誤答と正答を並べ、モバイルでは読む順番のまま縦に積む。 -->
+      <div
+        class="grid gap-5 border-t border-app-border px-5 py-5 sm:px-6 sm:py-6"
+        :class="props.answer.isCorrect ? '' : 'md:grid-cols-2'"
+      >
+        <section>
+          <h3 class="text-base font-black text-slate-900">あなたの回答</h3>
+
+          <p
+            class="mt-3 flex items-start gap-3 rounded-xl border p-3 font-bold leading-7"
+            :class="
+              props.answer.isCorrect
+                ? 'border-green-200 bg-success-light text-green-900'
+                : 'border-red-200 bg-error-light text-red-900'
+            "
+          >
+            <span
+              class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1"
+              :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
+            >
+              {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
+            </span>
+
+            <span class="min-w-0 break-words">
+              {{ props.question.choices[props.answer.selectedAnswerIndex] }}
+            </span>
+          </p>
+        </section>
+
+        <section v-if="!props.answer.isCorrect">
+          <h3 class="text-base font-black text-slate-900">正解の選択肢</h3>
+
+          <p
+            class="mt-3 flex items-start gap-3 rounded-xl border border-green-200 bg-success-light p-3 font-bold leading-7 text-green-900"
+          >
+            <span
+              class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-success"
+            >
+              {{ CHOICE_LABELS[props.question.answerIndex] }}
+            </span>
+
+            <span class="min-w-0 break-words">
+              {{ props.question.choices[props.question.answerIndex] }}
+            </span>
+          </p>
+        </section>
       </div>
+
+      <!-- 解説 -->
+      <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
+        <h3 class="text-lg font-black text-slate-900">解説</h3>
+
+        <p class="mt-3 leading-8 tracking-normal text-slate-800">
+          {{ props.question.explanation }}
+        </p>
+      </section>
+
+      <!-- 他選択肢 -->
+      <section
+        v-if="wrongChoiceItems.length > 0"
+        class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6"
+      >
+        <h3 class="text-lg font-black text-slate-900">他の選択肢について</h3>
+
+        <div class="mt-3 divide-y divide-slate-100">
+          <p
+            v-for="item in wrongChoiceItems"
+            :key="item.label"
+            class="flex items-start gap-3 py-3 leading-8 text-slate-700 first:pt-0 last:pb-0"
+          >
+            <span
+              class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
+            >
+              {{ item.label }}
+            </span>
+
+            <span class="min-w-0 break-words">{{ item.text }}</span>
+          </p>
+        </div>
+      </section>
     </section>
 
     <!-- 不正解時の復習機能通知 -->
@@ -183,10 +188,10 @@ const wrongChoiceItems = computed(() => {
     </div>
 
     <!-- 下部操作 -->
-    <div class="flex flex-col-reverse gap-3 pt-3 sm:flex-row sm:justify-end">
-      <BookmarkButton :question-id="props.question.id" size="lg" />
+    <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+      <BookmarkButton :question-id="props.question.id" size="lg" class="w-full sm:w-auto" />
 
-      <AppButton size="lg" @click="emit('next')">
+      <AppButton size="lg" class="w-full sm:w-auto sm:min-w-52" @click="emit('next')">
         {{ props.isLast ? '結果を見る' : '次の問題へ' }}
         <span aria-hidden="true">→</span>
       </AppButton>

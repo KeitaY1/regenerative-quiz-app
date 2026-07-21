@@ -13,43 +13,78 @@ const themeText = computed(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <div class="grid gap-6 md:grid-cols-2">
-      <section class="app-card p-7">
-        <h2 class="text-xl font-black text-slate-900">あなたのスコア</h2>
-        <p class="mt-8 text-center text-6xl font-black tracking-tight text-primary">
-          {{ summary.correct }}
-          <span class="text-2xl text-slate-900">/ {{ summary.total }}問 正解</span>
-        </p>
-      </section>
+  <section class="app-card overflow-hidden">
+    <div
+      class="grid gap-7 p-5 sm:p-6 md:grid-cols-[minmax(260px,0.9fr)_1.1fr] md:items-center md:p-8"
+    >
+      <div class="flex justify-center">
+        <div
+          class="relative flex size-52 items-center justify-center"
+          role="img"
+          :aria-label="`正答率 ${summary.correctRate}%`"
+        >
+          <svg viewBox="0 0 128 128" class="size-full -rotate-90" aria-hidden="true">
+            <circle
+              cx="64"
+              cy="64"
+              r="49"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="10"
+              class="text-slate-200"
+            />
+            <circle
+              cx="64"
+              cy="64"
+              r="49"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="10"
+              stroke-linecap="round"
+              pathLength="100"
+              :stroke-dasharray="`${summary.correctRate} 100`"
+              class="text-primary"
+            />
+          </svg>
 
-      <section class="app-card p-7">
-        <h2 class="text-xl font-black text-slate-900">正答率</h2>
-        <p class="mt-8 text-center text-6xl font-black tracking-tight text-primary">
-          {{ summary.correctRate }}%
-        </p>
-      </section>
-    </div>
-
-    <section class="app-card p-6">
-      <h2 class="text-xl font-black text-slate-900">今回の学習テーマ</h2>
-      <div class="mt-5 grid gap-4 md:grid-cols-[1fr_260px] md:items-center">
-        <div class="space-y-3 text-base font-bold text-slate-700">
-          <p>▤　{{ themeText }}</p>
-          <p>
-            ▥　難易度：<span class="text-app-text">{{ summary.difficultyLabel }}</span>
-          </p>
-        </div>
-        <div class="border-t border-slate-200 pt-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-          <p class="font-black text-slate-900">復習対象</p>
-          <p class="mt-2 text-5xl font-black text-error">
-            {{ summary.incorrect }}<span class="ml-1 text-lg text-slate-900">問</span>
-          </p>
-          <p class="mt-2 text-sm leading-6 text-slate-600">
-            間違えた問題を復習して理解を深めましょう。
-          </p>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <p class="text-sm font-bold text-app-muted">正答率</p>
+            <p class="mt-1 text-5xl font-black tracking-tight text-app-text">
+              {{ summary.correctRate }}<span class="text-2xl">%</span>
+            </p>
+          </div>
         </div>
       </div>
-    </section>
-  </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <section class="rounded-xl border border-app-border bg-slate-50 p-5">
+          <h2 class="text-sm font-black text-app-muted">あなたのスコア</h2>
+          <p class="mt-3 text-4xl font-black tracking-tight text-app-text">
+            {{ summary.correct }}
+            <span class="text-lg">/ {{ summary.total }}問 正解</span>
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-app-border bg-slate-50 p-5">
+          <h2 class="text-sm font-black text-app-muted">復習対象</h2>
+          <p class="mt-3 text-4xl font-black text-error">
+            {{ summary.incorrect }}<span class="ml-1 text-lg text-app-text">問</span>
+          </p>
+          <p class="mt-2 text-sm leading-6 text-app-muted">
+            間違えた問題を復習して理解を深めましょう。
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="border-t border-app-border px-5 py-5 sm:px-6 md:px-8">
+      <h2 class="text-lg font-black text-slate-900">今回の学習テーマ</h2>
+      <div class="mt-4 grid gap-3 text-base font-bold text-slate-700 sm:grid-cols-2">
+        <p class="rounded-lg bg-slate-50 px-4 py-3">▤　{{ themeText }}</p>
+        <p class="rounded-lg bg-slate-50 px-4 py-3">
+          ▥　難易度：<span class="text-app-text">{{ summary.difficultyLabel }}</span>
+        </p>
+      </div>
+    </div>
+  </section>
 </template>
