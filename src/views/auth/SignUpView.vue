@@ -70,11 +70,22 @@ onMounted(() => {
     title="新規登録"
     description="アカウントを作成すると、学習履歴を複数端末で引き継げます。"
   >
-    <AppAlert v-if="localErrorMessage || authStore.errorMessage" class="mb-5">
+    <AppAlert
+      v-if="localErrorMessage || authStore.errorMessage"
+      id="signup-form-error"
+      class="mb-5"
+    >
       {{ localErrorMessage || authStore.errorMessage }}
     </AppAlert>
 
-    <form class="space-y-5" @submit.prevent="handleSubmit">
+    <form
+      class="space-y-5"
+      :aria-busy="authStore.isLoading"
+      :aria-describedby="
+        localErrorMessage || authStore.errorMessage ? 'signup-form-error' : undefined
+      "
+      @submit.prevent="handleSubmit"
+    >
       <label for="signup-display-name" class="block">
         <span class="mb-2 block text-sm font-bold text-slate-800"> 表示名 </span>
 
@@ -109,9 +120,12 @@ onMounted(() => {
         v-model="password"
         label="パスワード"
         autocomplete="new-password"
+        describedby="signup-password-help"
       />
 
-      <p class="-mt-3 text-xs font-medium text-slate-500">8文字以上で入力してください。</p>
+      <p id="signup-password-help" class="-mt-3 text-xs font-medium text-slate-500">
+        8文字以上で入力してください。
+      </p>
 
       <PasswordInput
         id="signup-password-confirmation"

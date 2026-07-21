@@ -16,7 +16,9 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
+const drawerRef = ref<HTMLElement | null>(null)
 const closeButtonRef = ref<HTMLButtonElement | null>(null)
+let previouslyFocusedElement: HTMLElement | null = null
 
 const navigationItems: NavigationItem[] = [
   {
@@ -50,13 +52,52 @@ const isActivePath = (path: string): boolean => {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
+const getFocusableElements = (): HTMLElement[] => {
+  if (!drawerRef.value) {
+    return []
+  }
+
+  return Array.from(
+    drawerRef.value.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  )
+}
+
 const handleKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') {
+    event.preventDefault()
     emit('close')
+    return
+  }
+
+  if (event.key !== 'Tab') {
+    return
+  }
+
+  const focusableElements = getFocusableElements()
+
+  if (focusableElements.length === 0) {
+    event.preventDefault()
+    drawerRef.value?.focus()
+    return
+  }
+
+  const firstElement = focusableElements[0]
+  const lastElement = focusableElements[focusableElements.length - 1]
+
+  if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault()
+    lastElement.focus()
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault()
+    firstElement.focus()
   }
 }
 
 onMounted(async () => {
+  previouslyFocusedElement =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null
   window.addEventListener('keydown', handleKeydown)
 
   await nextTick()
@@ -66,6 +107,8 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
+  previouslyFocusedElement?.focus()
+  previouslyFocusedElement = null
 })
 </script>
 
@@ -79,12 +122,16 @@ onBeforeUnmount(() => {
     >
       <button
         type="button"
+        tabindex="-1"
         class="absolute inset-0 h-full w-full cursor-default bg-slate-950/45"
         aria-label="メニューを閉じる"
         @click="$emit('close')"
       />
 
       <aside
+        id="app-mobile-drawer"
+        ref="drawerRef"
+        tabindex="-1"
         class="relative z-10 flex h-full w-[min(82vw,320px)] flex-col bg-app-surface shadow-xl"
       >
         <div class="flex h-20 items-center justify-between border-b border-app-border px-5">

@@ -107,7 +107,11 @@ onBeforeUnmount(() => {
       通常ページのモバイル用ヘッダー。
       クイズ回答中と解説中は表示しません。
     -->
-    <AppMobileHeader v-if="!isQuizSessionRoute" @open-menu="openMobileMenu" />
+    <AppMobileHeader
+      v-if="!isQuizSessionRoute"
+      :is-menu-open="isMobileMenuOpen"
+      @open-menu="openMobileMenu"
+    />
 
     <!-- モバイル用ドロワーメニュー -->
     <AppMobileDrawer v-if="isMobileMenuOpen && !isQuizSessionRoute" @close="closeMobileMenu" />

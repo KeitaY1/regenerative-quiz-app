@@ -7,12 +7,15 @@ defineProps<{
 
 <template>
   <header class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-    <div>
-      <h1 class="text-3xl font-black tracking-tight text-app-text md:text-4xl">
+    <div class="min-w-0">
+      <h1 class="break-words text-3xl font-black tracking-tight text-app-text md:text-4xl">
         {{ title }}
       </h1>
 
-      <p v-if="description" class="mt-2 text-sm font-medium leading-7 text-app-muted md:text-base">
+      <p
+        v-if="description"
+        class="mt-2 break-words text-sm font-medium leading-7 text-app-muted md:text-base"
+      >
         {{ description }}
       </p>
     </div>

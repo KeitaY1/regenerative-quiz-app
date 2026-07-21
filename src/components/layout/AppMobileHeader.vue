@@ -2,6 +2,10 @@
 import { RouterLink } from 'vue-router'
 import { ROUTES } from '@/router'
 
+defineProps<{
+  isMenuOpen: boolean
+}>()
+
 defineEmits<{
   openMenu: []
 }>()
@@ -21,6 +25,8 @@ defineEmits<{
       class="flex size-11 shrink-0 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       aria-label="メニューを開く"
       aria-haspopup="dialog"
+      aria-controls="app-mobile-drawer"
+      :aria-expanded="isMenuOpen"
       @click="$emit('openMenu')"
     >
       <svg

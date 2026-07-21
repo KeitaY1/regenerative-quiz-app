@@ -51,7 +51,7 @@ const sizeClasses = computed(() => {
   <button
     :type="props.type"
     :disabled="props.disabled"
-    class="inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
+    class="inline-flex items-center justify-center gap-2 rounded-xl border text-center font-bold leading-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
     :class="[variantClasses, sizeClasses, props.fullWidth ? 'w-full' : '']"
   >
     <slot />

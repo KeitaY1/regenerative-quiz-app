@@ -54,11 +54,16 @@ onMounted(() => {
       メールアドレスの確認が完了しました。ログインしてください。
     </AppAlert>
 
-    <AppAlert v-if="authStore.errorMessage" class="mb-5">
+    <AppAlert v-if="authStore.errorMessage" id="login-form-error" class="mb-5">
       {{ authStore.errorMessage }}
     </AppAlert>
 
-    <form class="space-y-5" @submit.prevent="handleSubmit">
+    <form
+      class="space-y-5"
+      :aria-busy="authStore.isLoading"
+      :aria-describedby="authStore.errorMessage ? 'login-form-error' : undefined"
+      @submit.prevent="handleSubmit"
+    >
       <label for="login-email" class="block">
         <span class="mb-2 block text-sm font-bold text-slate-800"> メールアドレス </span>
 

@@ -40,11 +40,15 @@ onMounted(() => {
     </AppAlert>
 
     <template v-else>
-      <AppAlert v-if="authStore.errorMessage" class="mb-5">
+      <AppAlert v-if="authStore.errorMessage" id="forgot-password-form-error" class="mb-5">
         {{ authStore.errorMessage }}
       </AppAlert>
 
-      <form @submit.prevent="handleSubmit">
+      <form
+        :aria-busy="authStore.isLoading"
+        :aria-describedby="authStore.errorMessage ? 'forgot-password-form-error' : undefined"
+        @submit.prevent="handleSubmit"
+      >
         <label for="reset-email" class="block">
           <span class="mb-2 block text-sm font-bold text-slate-800"> メールアドレス </span>
 

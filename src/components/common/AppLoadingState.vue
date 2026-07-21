@@ -12,6 +12,6 @@ withDefaults(
 <template>
   <div class="app-state-panel" role="status" aria-live="polite">
     <div class="app-spinner" aria-hidden="true" />
-    <p class="mt-4 font-bold text-app-muted">{{ message }}</p>
+    <p class="mt-4 break-words font-bold text-app-muted">{{ message }}</p>
   </div>
 </template>

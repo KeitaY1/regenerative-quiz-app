@@ -8,6 +8,7 @@ withDefaults(
     autocomplete?: string
     placeholder?: string
     required?: boolean
+    describedby?: string
   }>(),
   {
     autocomplete: 'current-password',
@@ -37,6 +38,7 @@ const isVisible = ref(false)
         :autocomplete="autocomplete"
         :placeholder="placeholder"
         :required="required"
+        :aria-describedby="describedby"
         class="app-input pr-12"
       />
 

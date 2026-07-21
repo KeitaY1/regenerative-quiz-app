@@ -69,8 +69,16 @@ onMounted(() => {
       </AppButton>
     </div>
 
-    <form v-else class="space-y-5" @submit.prevent="handleSubmit">
-      <AppAlert v-if="localErrorMessage || authStore.errorMessage">
+    <form
+      v-else
+      class="space-y-5"
+      :aria-busy="authStore.isLoading"
+      :aria-describedby="
+        localErrorMessage || authStore.errorMessage ? 'reset-password-form-error' : undefined
+      "
+      @submit.prevent="handleSubmit"
+    >
+      <AppAlert v-if="localErrorMessage || authStore.errorMessage" id="reset-password-form-error">
         {{ localErrorMessage || authStore.errorMessage }}
       </AppAlert>
 

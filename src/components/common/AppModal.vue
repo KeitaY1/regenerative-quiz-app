@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
         <header
           class="flex shrink-0 items-start justify-between gap-4 border-b border-app-border px-5 py-4 sm:px-6 sm:py-5"
         >
-          <div class="min-w-0 flex-1">
+          <div class="min-w-0 flex-1 break-words">
             <slot name="header" />
           </div>
 
