@@ -21,5 +21,9 @@ withDefaults(
     <p v-if="description" class="mt-2 text-sm leading-6 text-app-muted">
       {{ description }}
     </p>
+
+    <div v-if="$slots.default" class="mt-6 flex justify-center">
+      <slot />
+    </div>
   </div>
 </template>

@@ -7,6 +7,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
+import AppBadge from '@/components/common/AppBadge.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
@@ -146,6 +148,15 @@ const paginatedItems = computed(() => {
   return filteredItems.value.slice(start, start + PAGE_SIZE)
 })
 
+// 履歴統計と問題カタログの両方が揃うまで、空状態を確定させない。
+const isPageLoading = computed(() => {
+  return historyStore.isLoading || quizStore.isLoading
+})
+
+const pageErrorMessage = computed(() => {
+  return pageError.value || historyStore.errorMessage
+})
+
 const tabDescription = computed(() => {
   if (activeTab.value === 'today') {
     return '今日のクイズで間違えた問題を表示しています。'
@@ -173,16 +184,6 @@ const emptyDescription = computed(() => {
 
   return '直近の回答で不正解が多い問題が、ここに表示されます。'
 })
-
-const difficultyBadgeClass = (difficulty: Difficulty): string => {
-  const classMap: Record<Difficulty, string> = {
-    beginner: 'border-app-border bg-slate-50 text-slate-700',
-    intermediate: 'border-app-border bg-slate-50 text-slate-700',
-    advanced: 'border-app-border bg-slate-50 text-slate-700',
-  }
-
-  return classMap[difficulty]
-}
 
 const formatTime = (input: string): string => {
   const date = new Date(input)
@@ -299,22 +300,24 @@ onMounted(async () => {
       <!-- ページ上部 -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="復習機能" description="間違えた問題を確認し、理解を深めましょう。" />
-        <WeeklyAnswerCountCard :count="156" />
+        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
       </header>
 
       <!-- 復習機能本体 -->
       <section class="app-card overflow-hidden">
         <!-- タブ -->
         <div
-          class="grid max-w-152.5 grid-cols-2 border-b border-slate-200"
+          class="grid grid-cols-2 border-b border-slate-200"
           role="tablist"
           aria-label="復習対象の分類"
         >
           <button
             type="button"
             role="tab"
+            id="review-tab-today"
+            aria-controls="review-tab-panel"
             :aria-selected="activeTab === 'today'"
-            class="relative flex min-h-14 items-center justify-center gap-3 px-6 text-base font-bold transition"
+            class="relative flex min-h-14 items-center justify-center gap-2 px-3 text-sm font-bold transition focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:gap-3 sm:px-6 sm:text-base"
             :class="
               activeTab === 'today'
                 ? 'text-primary'
@@ -345,8 +348,10 @@ onMounted(async () => {
           <button
             type="button"
             role="tab"
+            id="review-tab-weak"
+            aria-controls="review-tab-panel"
             :aria-selected="activeTab === 'weak'"
-            class="relative flex min-h-14 items-center justify-center gap-3 border-l border-slate-200 px-6 text-base font-bold transition"
+            class="relative flex min-h-14 items-center justify-center gap-2 border-l border-slate-200 px-3 text-sm font-bold transition focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:gap-3 sm:px-6 sm:text-base"
             :class="
               activeTab === 'weak'
                 ? 'text-primary'
@@ -375,21 +380,26 @@ onMounted(async () => {
           </button>
         </div>
 
-        <div class="p-5 md:p-6">
+        <div
+          id="review-tab-panel"
+          role="tabpanel"
+          :aria-labelledby="activeTab === 'today' ? 'review-tab-today' : 'review-tab-weak'"
+          class="p-5 md:p-6"
+        >
           <!-- 説明 -->
           <p class="text-sm font-medium text-slate-600 md:text-base">
             {{ tabDescription }}
           </p>
 
           <!-- フィルターと一括復習 -->
-          <div class="mt-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div class="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+            <div class="grid gap-4 sm:grid-cols-2">
               <!-- テーマフィルター -->
               <label class="block">
                 <span class="mb-2 block text-sm font-bold text-slate-700"> テーマ </span>
 
                 <div class="relative">
-                  <select v-model="selectedTheme" class="app-select min-h-13 min-w-45 font-medium">
+                  <select v-model="selectedTheme" class="app-select min-h-13 font-medium">
                     <option
                       v-for="option in themeOptions"
                       :key="option.value"
@@ -417,10 +427,7 @@ onMounted(async () => {
                 <span class="mb-2 block text-sm font-bold text-slate-700"> 難易度 </span>
 
                 <div class="relative">
-                  <select
-                    v-model="selectedDifficulty"
-                    class="app-select min-h-13 min-w-45 font-medium"
-                  >
+                  <select v-model="selectedDifficulty" class="app-select min-h-13 font-medium">
                     <option
                       v-for="option in difficultyOptions"
                       :key="option.value"
@@ -445,10 +452,10 @@ onMounted(async () => {
             </div>
 
             <!-- 現在の絞り込み結果を一括復習 -->
-            <button
-              type="button"
+            <AppButton
+              size="lg"
               :disabled="filteredItems.length === 0 || isStartingQuiz"
-              class="inline-flex min-h-13 items-center justify-center rounded-xl border border-primary bg-primary px-6 text-base font-bold text-white shadow-sm transition hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:shadow-none"
+              class="w-full xl:w-auto"
               @click="startFilteredReview"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" class="mr-2 size-4" aria-hidden="true">
@@ -457,23 +464,23 @@ onMounted(async () => {
 
               現在の絞り込み結果
               {{ filteredItems.length }}問をまとめて復習する
-            </button>
+            </AppButton>
           </div>
 
-          <AppAlert v-if="pageError" class="mt-4">
-            {{ pageError }}
+          <AppAlert v-if="pageErrorMessage" class="mt-4">
+            {{ pageErrorMessage }}
           </AppAlert>
 
           <!-- 読み込み中 -->
           <AppLoadingState
-            v-if="quizStore.isLoading"
-            class="mt-5"
+            v-if="isPageLoading"
+            class="mt-5 min-h-64"
             message="問題を読み込んでいます"
           />
 
           <!-- 空状態 -->
           <EmptyState
-            v-else-if="filteredItems.length === 0"
+            v-else-if="!pageErrorMessage && filteredItems.length === 0"
             class="mt-5"
             :title="emptyTitle"
             :description="emptyDescription"
@@ -495,7 +502,10 @@ onMounted(async () => {
           </EmptyState>
 
           <!-- 問題一覧 -->
-          <div v-else class="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+          <div
+            v-else-if="filteredItems.length > 0"
+            class="mt-5 overflow-hidden rounded-2xl border border-slate-200"
+          >
             <article
               v-for="item in paginatedItems"
               :key="item.question.id"
@@ -503,70 +513,63 @@ onMounted(async () => {
             >
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span
-                    class="inline-flex items-center rounded-lg border border-teal-200 bg-primary-light px-3 py-1 text-xs font-bold text-primary"
-                  >
-                    {{ THEME_LABELS[item.question.theme] }}
-                  </span>
+                  <AppBadge tone="green"> {{ THEME_LABELS[item.question.theme] }} </AppBadge>
 
-                  <span
-                    class="inline-flex items-center rounded-lg border px-3 py-1 text-xs font-bold"
-                    :class="difficultyBadgeClass(item.question.difficulty)"
-                  >
+                  <AppBadge tone="slate">
                     {{ DIFFICULTY_LABELS[item.question.difficulty] }}
-                  </span>
+                  </AppBadge>
                 </div>
 
                 <h2 class="mt-2 text-sm font-bold leading-6 text-slate-900 md:text-base">
                   {{ item.question.question }}
                 </h2>
 
-                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-error">
-                  <span aria-hidden="true">×</span>
-                  {{ reasonText(item) }}
+                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-app-muted">
+                  <span class="font-black text-error" aria-hidden="true">×</span>
+                  <span>{{ reasonText(item) }}</span>
                 </p>
               </div>
 
-              <button
-                type="button"
+              <AppButton
+                variant="secondary"
                 :disabled="isStartingQuiz"
-                class="inline-flex min-h-12 min-w-46.25 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
+                class="w-full lg:w-auto lg:min-w-46.25"
                 @click="startSingleQuestion(item.question.id)"
               >
                 この問題を解く
-              </button>
+              </AppButton>
             </article>
           </div>
 
           <!-- ページネーション -->
           <nav
             v-if="filteredItems.length > PAGE_SIZE"
-            class="mt-6 flex items-center justify-center gap-6"
+            class="mt-6 flex items-center justify-center gap-3 sm:gap-6"
             aria-label="復習問題のページ切り替え"
           >
-            <button
-              type="button"
+            <AppButton
+              variant="secondary"
               :disabled="currentPage === 1"
-              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+              class="min-w-22 sm:min-w-25"
               @click="goToPreviousPage"
             >
               前へ
-            </button>
+            </AppButton>
 
-            <p class="min-w-15 text-center font-bold text-slate-800">
+            <p class="min-w-12 text-center font-bold text-slate-800" aria-live="polite">
               {{ currentPage }}
               /
               {{ totalPages }}
             </p>
 
-            <button
-              type="button"
+            <AppButton
+              variant="secondary"
               :disabled="currentPage === totalPages"
-              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted"
+              class="min-w-22 sm:min-w-25"
               @click="goToNextPage"
             >
               次へ
-            </button>
+            </AppButton>
           </nav>
         </div>
       </section>
