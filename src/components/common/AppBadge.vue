@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type Tone = 'green' | 'orange' | 'red' | 'blue' | 'purple' | 'slate'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     tone?: Tone
   }>(),
@@ -9,19 +11,24 @@ withDefaults(
     tone: 'slate',
   },
 )
+
+const toneClass = computed(() => {
+  if (props.tone === 'green') {
+    return 'border-teal-200 bg-primary-light text-primary'
+  }
+
+  if (props.tone === 'red') {
+    return 'border-red-200 bg-error-light text-error'
+  }
+
+  return 'border-app-border bg-slate-50 text-slate-700'
+})
 </script>
 
 <template>
   <span
-    class="inline-flex items-center rounded-lg border px-3 py-1 text-sm font-bold"
-    :class="{
-      'border-emerald-200 bg-emerald-50 text-emerald-700': tone === 'green',
-      'border-orange-200 bg-orange-50 text-orange-700': tone === 'orange',
-      'border-rose-200 bg-rose-50 text-rose-700': tone === 'red',
-      'border-blue-200 bg-blue-50 text-blue-700': tone === 'blue',
-      'border-violet-200 bg-violet-50 text-violet-700': tone === 'purple',
-      'border-slate-200 bg-slate-50 text-slate-700': tone === 'slate',
-    }"
+    class="inline-flex max-w-full items-center rounded-lg border px-3 py-1 text-left text-sm leading-5 font-bold whitespace-normal wrap-break-word"
+    :class="toneClass"
   >
     <slot />
   </span>

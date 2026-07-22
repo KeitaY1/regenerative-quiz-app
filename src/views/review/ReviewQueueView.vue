@@ -6,9 +6,13 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
+import AppBadge from '@/components/common/AppBadge.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { getTodayMistakeStats, getWeakQuestionStats } from '@/services/review/reviewService'
 import type { ReviewQueueDisplayItem, ReviewQueueTab, ReviewQuestionStat } from '@/types/review'
 import { useHistoryStore } from '@/stores/historyStore'
@@ -144,6 +148,15 @@ const paginatedItems = computed(() => {
   return filteredItems.value.slice(start, start + PAGE_SIZE)
 })
 
+// 履歴統計と問題カタログの両方が揃うまで、空状態を確定させない。
+const isPageLoading = computed(() => {
+  return historyStore.isLoading || quizStore.isLoading
+})
+
+const pageErrorMessage = computed(() => {
+  return pageError.value || historyStore.errorMessage
+})
+
 const tabDescription = computed(() => {
   if (activeTab.value === 'today') {
     return '今日のクイズで間違えた問題を表示しています。'
@@ -171,16 +184,6 @@ const emptyDescription = computed(() => {
 
   return '直近の回答で不正解が多い問題が、ここに表示されます。'
 })
-
-const difficultyBadgeClass = (difficulty: Difficulty): string => {
-  const classMap: Record<Difficulty, string> = {
-    beginner: 'border-blue-200 bg-blue-50 text-blue-700',
-    intermediate: 'border-amber-200 bg-amber-50 text-amber-700',
-    advanced: 'border-rose-200 bg-rose-50 text-rose-700',
-  }
-
-  return classMap[difficulty]
-}
 
 const formatTime = (input: string): string => {
   const date = new Date(input)
@@ -297,25 +300,27 @@ onMounted(async () => {
       <!-- ページ上部 -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="復習機能" description="間違えた問題を確認し、理解を深めましょう。" />
-        <WeeklyAnswerCountCard :count="156" />
+        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
       </header>
 
       <!-- 復習機能本体 -->
-      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section class="app-card overflow-hidden">
         <!-- タブ -->
         <div
-          class="grid max-w-152.5 grid-cols-2 border-b border-slate-200"
+          class="grid grid-cols-2 border-b border-slate-200"
           role="tablist"
           aria-label="復習対象の分類"
         >
           <button
             type="button"
             role="tab"
+            id="review-tab-today"
+            aria-controls="review-tab-panel"
             :aria-selected="activeTab === 'today'"
-            class="relative flex min-h-14 items-center justify-center gap-3 px-6 text-base font-bold transition"
+            class="relative flex min-h-14 items-center justify-center gap-2 px-3 text-sm font-bold transition focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:gap-3 sm:px-6 sm:text-base"
             :class="
               activeTab === 'today'
-                ? 'text-emerald-700'
+                ? 'text-primary'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             "
             @click="changeTab('today')"
@@ -326,7 +331,7 @@ onMounted(async () => {
               class="inline-flex min-w-7 items-center justify-center rounded-full px-2 py-0.5 text-sm font-black"
               :class="
                 activeTab === 'today'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-primary-light text-primary'
                   : 'bg-slate-100 text-slate-600'
               "
             >
@@ -335,7 +340,7 @@ onMounted(async () => {
 
             <span
               v-if="activeTab === 'today'"
-              class="absolute inset-x-6 bottom-0 h-0.5 bg-emerald-600"
+              class="absolute inset-x-6 bottom-0 h-0.5 bg-primary"
               aria-hidden="true"
             />
           </button>
@@ -343,11 +348,13 @@ onMounted(async () => {
           <button
             type="button"
             role="tab"
+            id="review-tab-weak"
+            aria-controls="review-tab-panel"
             :aria-selected="activeTab === 'weak'"
-            class="relative flex min-h-14 items-center justify-center gap-3 border-l border-slate-200 px-6 text-base font-bold transition"
+            class="relative flex min-h-14 items-center justify-center gap-2 border-l border-slate-200 px-3 text-sm font-bold transition focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:gap-3 sm:px-6 sm:text-base"
             :class="
               activeTab === 'weak'
-                ? 'text-emerald-700'
+                ? 'text-primary'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             "
             @click="changeTab('weak')"
@@ -358,7 +365,7 @@ onMounted(async () => {
               class="inline-flex min-w-7 items-center justify-center rounded-full px-2 py-0.5 text-sm font-black"
               :class="
                 activeTab === 'weak'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-primary-light text-primary'
                   : 'bg-slate-100 text-slate-600'
               "
             >
@@ -367,30 +374,32 @@ onMounted(async () => {
 
             <span
               v-if="activeTab === 'weak'"
-              class="absolute inset-x-6 bottom-0 h-0.5 bg-emerald-600"
+              class="absolute inset-x-6 bottom-0 h-0.5 bg-primary"
               aria-hidden="true"
             />
           </button>
         </div>
 
-        <div class="p-5 md:p-6">
+        <div
+          id="review-tab-panel"
+          role="tabpanel"
+          :aria-labelledby="activeTab === 'today' ? 'review-tab-today' : 'review-tab-weak'"
+          class="p-5 md:p-6"
+        >
           <!-- 説明 -->
           <p class="text-sm font-medium text-slate-600 md:text-base">
             {{ tabDescription }}
           </p>
 
           <!-- フィルターと一括復習 -->
-          <div class="mt-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div class="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+            <div class="grid gap-4 sm:grid-cols-2">
               <!-- テーマフィルター -->
               <label class="block">
                 <span class="mb-2 block text-sm font-bold text-slate-700"> テーマ </span>
 
                 <div class="relative">
-                  <select
-                    v-model="selectedTheme"
-                    class="min-h-13 min-w-45 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-                  >
+                  <select v-model="selectedTheme" class="app-select min-h-13 font-medium">
                     <option
                       v-for="option in themeOptions"
                       :key="option.value"
@@ -418,10 +427,7 @@ onMounted(async () => {
                 <span class="mb-2 block text-sm font-bold text-slate-700"> 難易度 </span>
 
                 <div class="relative">
-                  <select
-                    v-model="selectedDifficulty"
-                    class="min-h-13 min-w-45 appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-                  >
+                  <select v-model="selectedDifficulty" class="app-select min-h-13 font-medium">
                     <option
                       v-for="option in difficultyOptions"
                       :key="option.value"
@@ -446,10 +452,10 @@ onMounted(async () => {
             </div>
 
             <!-- 現在の絞り込み結果を一括復習 -->
-            <button
-              type="button"
+            <AppButton
+              size="lg"
               :disabled="filteredItems.length === 0 || isStartingQuiz"
-              class="inline-flex min-h-13 items-center justify-center rounded-xl border border-emerald-700 bg-emerald-700 px-6 text-base font-bold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+              class="w-full xl:w-auto"
               @click="startFilteredReview"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" class="mr-2 size-4" aria-hidden="true">
@@ -458,31 +464,23 @@ onMounted(async () => {
 
               現在の絞り込み結果
               {{ filteredItems.length }}問をまとめて復習する
-            </button>
+            </AppButton>
           </div>
 
-          <p
-            v-if="pageError"
-            class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
-          >
-            {{ pageError }}
-          </p>
+          <AppAlert v-if="pageErrorMessage" class="mt-4">
+            {{ pageErrorMessage }}
+          </AppAlert>
 
           <!-- 読み込み中 -->
-          <div
-            v-if="quizStore.isLoading"
-            class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center"
-          >
-            <div
-              class="mx-auto size-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-            />
-
-            <p class="mt-4 font-bold text-slate-600">問題を読み込んでいます</p>
-          </div>
+          <AppLoadingState
+            v-if="isPageLoading"
+            class="mt-5 min-h-64"
+            message="問題を読み込んでいます"
+          />
 
           <!-- 空状態 -->
           <EmptyState
-            v-else-if="filteredItems.length === 0"
+            v-else-if="!pageErrorMessage && filteredItems.length === 0"
             class="mt-5"
             :title="emptyTitle"
             :description="emptyDescription"
@@ -491,7 +489,7 @@ onMounted(async () => {
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                class="size-6 text-emerald-700"
+                class="size-6 text-primary"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
@@ -504,7 +502,10 @@ onMounted(async () => {
           </EmptyState>
 
           <!-- 問題一覧 -->
-          <div v-else class="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+          <div
+            v-else-if="filteredItems.length > 0"
+            class="mt-5 overflow-hidden rounded-2xl border border-slate-300"
+          >
             <article
               v-for="item in paginatedItems"
               :key="item.question.id"
@@ -512,70 +513,63 @@ onMounted(async () => {
             >
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span
-                    class="inline-flex items-center rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700"
-                  >
-                    {{ THEME_LABELS[item.question.theme] }}
-                  </span>
+                  <AppBadge tone="green"> {{ THEME_LABELS[item.question.theme] }} </AppBadge>
 
-                  <span
-                    class="inline-flex items-center rounded-lg border px-3 py-1 text-xs font-bold"
-                    :class="difficultyBadgeClass(item.question.difficulty)"
-                  >
+                  <AppBadge tone="slate">
                     {{ DIFFICULTY_LABELS[item.question.difficulty] }}
-                  </span>
+                  </AppBadge>
                 </div>
 
                 <h2 class="mt-2 text-sm font-bold leading-6 text-slate-900 md:text-base">
                   {{ item.question.question }}
                 </h2>
 
-                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-rose-600">
-                  <span aria-hidden="true">×</span>
-                  {{ reasonText(item) }}
+                <p class="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-app-muted">
+                  <span class="font-black text-error" aria-hidden="true">×</span>
+                  <span>{{ reasonText(item) }}</span>
                 </p>
               </div>
 
-              <button
-                type="button"
+              <AppButton
+                variant="secondary"
                 :disabled="isStartingQuiz"
-                class="inline-flex min-h-12 min-w-46.25 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
+                class="w-full lg:w-auto lg:min-w-46.25"
                 @click="startSingleQuestion(item.question.id)"
               >
                 この問題を解く
-              </button>
+              </AppButton>
             </article>
           </div>
 
           <!-- ページネーション -->
           <nav
             v-if="filteredItems.length > PAGE_SIZE"
-            class="mt-6 flex items-center justify-center gap-6"
+            class="mt-6 flex items-center justify-center gap-3 sm:gap-6"
             aria-label="復習問題のページ切り替え"
           >
-            <button
-              type="button"
+            <AppButton
+              variant="secondary"
               :disabled="currentPage === 1"
-              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+              class="min-w-22 sm:min-w-25"
               @click="goToPreviousPage"
             >
               前へ
-            </button>
+            </AppButton>
 
-            <p class="min-w-15 text-center font-bold text-slate-800">
+            <p class="min-w-12 text-center font-bold text-slate-800" aria-live="polite">
               {{ currentPage }}
               /
               {{ totalPages }}
             </p>
 
-            <button
-              type="button"
+            <AppButton
+              variant="secondary"
               :disabled="currentPage === totalPages"
-              class="inline-flex min-h-12 min-w-25 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+              class="min-w-22 sm:min-w-25"
               @click="goToNextPage"
             >
               次へ
-            </button>
+            </AppButton>
           </nav>
         </div>
       </section>

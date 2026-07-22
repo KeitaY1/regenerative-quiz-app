@@ -34,11 +34,11 @@ onMounted(() => {
 
 <template>
   <section
-    class="flex min-w-67.5 items-center gap-4 self-start rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-sm"
+    class="app-card flex min-w-67.5 items-center gap-4 self-start px-6 py-4"
     aria-label="今週の回答数"
   >
     <div
-      class="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
+      class="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary"
       aria-hidden="true"
     >
       <svg
@@ -59,18 +59,14 @@ onMounted(() => {
     </div>
 
     <div class="min-w-0">
-      <p class="text-sm font-bold text-slate-500">今週の回答数</p>
+      <p class="text-sm font-bold text-app-muted">今週の回答数</p>
 
       <div class="mt-0.5 flex items-baseline gap-1.5">
-        <strong
-          class="text-xl font-black leading-none tracking-tight text-emerald-600"
-        >
+        <strong class="text-xl font-black leading-none tracking-tight text-primary">
           {{ displayedCount.toLocaleString('ja-JP') }}
         </strong>
 
-        <span class="text-base font-bold leading-none text-slate-900">
-          問
-        </span>
+        <span class="text-base font-bold leading-none text-app-text"> 問 </span>
       </div>
     </div>
   </section>

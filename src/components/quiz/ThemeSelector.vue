@@ -6,22 +6,40 @@ const model = defineModel<QuizTheme | 'all'>({ required: true })
 </script>
 
 <template>
-  <section>
-    <h2 class="text-lg font-black text-slate-900">学習テーマ</h2>
-    <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+  <fieldset>
+    <legend class="text-lg font-black text-slate-900">学習テーマ</legend>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <button
         v-for="option in THEME_OPTIONS"
         :key="option.value"
         type="button"
-        class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/40"
+        class="rounded-xl border bg-app-surface p-4 text-left transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         :class="
-          model === option.value ? 'border-emerald-600 ring-2 ring-emerald-100' : 'border-slate-200'
+          model === option.value
+            ? 'border-primary bg-primary-light/60 shadow-sm hover:border-primary'
+            : 'border-slate-300 hover:border-slate-400 hover:bg-primary-light/40'
         "
+        :aria-pressed="model === option.value"
         @click="model = option.value"
       >
-        <p class="font-black text-slate-900">{{ option.label }}</p>
-        <p class="mt-1 text-sm leading-6 text-slate-500">{{ option.description }}</p>
+        <div class="flex items-start justify-between gap-3">
+          <p class="font-black text-app-text">{{ option.label }}</p>
+
+          <span
+            class="flex size-5 shrink-0 items-center justify-center rounded-full border text-xs font-black"
+            :class="
+              model === option.value
+                ? 'border-primary bg-primary text-white'
+                : 'border-slate-300 bg-white text-transparent'
+            "
+            aria-hidden="true"
+          >
+            ✓
+          </span>
+        </div>
+
+        <p class="app-caption mt-1">{{ option.description }}</p>
       </button>
     </div>
-  </section>
+  </fieldset>
 </template>

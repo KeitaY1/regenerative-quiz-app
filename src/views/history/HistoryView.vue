@@ -6,9 +6,12 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
-import { buildHistoryDetailPath } from '@/router'
+import { buildHistoryDetailPath } from '@/router/routes'
 import {
   filterHistories,
   getHistoryThemeLabel,
@@ -123,6 +126,15 @@ const paginatedHistories = computed(() => {
   return filteredHistories.value.slice(start, start + PAGE_SIZE)
 })
 
+// 履歴本体と互換履歴の補完用カタログが揃うまで、一覧の空状態を確定させない。
+const isPageLoading = computed(() => {
+  return historyStore.isLoading || quizStore.isLoading
+})
+
+const pageErrorMessage = computed(() => {
+  return errorMessage.value || historyStore.errorMessage
+})
+
 const formatHistoryDateTime = (input: string): string => {
   const date = new Date(input)
 
@@ -147,7 +159,7 @@ const resetFilters = (): void => {
 
 const openDetail = async (historyId: string): Promise<void> => {
   // Router定数と同じhistoryId param名で詳細URLを組み立てる。
-  console.log("buildHistoryDetailPath(historyId", buildHistoryDetailPath(historyId))
+  console.log('buildHistoryDetailPath(historyId', buildHistoryDetailPath(historyId))
   await router.push(buildHistoryDetailPath(historyId))
 }
 
@@ -200,10 +212,10 @@ onMounted(async () => {
       <!-- ページヘッダー -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="学習履歴" description="過去の学習結果を一覧で確認できます。" />
-        <WeeklyAnswerCountCard :count="156" />
+        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
       </header>
 
-      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section class="app-card overflow-hidden">
         <!-- フィルター -->
         <div
           class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end md:p-6"
@@ -212,10 +224,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> 期間 </span>
 
             <div class="relative">
-              <select
-                v-model="selectedPeriod"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedPeriod" class="app-select font-medium">
                 <option v-for="option in periodOptions" :key="option.value" :value="option.value">
                   {{ option.label }}
                 </option>
@@ -238,10 +247,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> テーマ </span>
 
             <div class="relative">
-              <select
-                v-model="selectedTheme"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedTheme" class="app-select font-medium">
                 <option v-for="option in themeOptions" :key="option.value" :value="option.value">
                   {{ option.label }}
                 </option>
@@ -264,10 +270,7 @@ onMounted(async () => {
             <span class="mb-2 block text-sm font-bold text-slate-800"> 難易度 </span>
 
             <div class="relative">
-              <select
-                v-model="selectedDifficulty"
-                class="min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pr-11 pl-4 font-medium text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-              >
+              <select v-model="selectedDifficulty" class="app-select font-medium">
                 <option
                   v-for="option in difficultyOptions"
                   :key="option.value"
@@ -290,11 +293,7 @@ onMounted(async () => {
             </div>
           </label>
 
-          <button
-            type="button"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-400 bg-white px-5 font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2"
-            @click="resetFilters"
-          >
+          <AppButton variant="ghost" @click="resetFilters">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -310,63 +309,65 @@ onMounted(async () => {
             </svg>
 
             フィルターをリセット
-          </button>
+          </AppButton>
         </div>
 
         <!-- 絞り込み結果サマリー -->
-        <div class="px-5 md:px-6">
-          <div
-            class="flex flex-col items-center gap-4 rounded-xl px-5 py-4 sm:flex-row sm:gap-12"
-          >
-            <div class="flex items-center gap-3">
-              <span class="font-bold text-slate-700"> 履歴件数 </span>
+        <div class="grid grid-cols-2 border-b border-app-border bg-slate-50/70">
+          <div class="border-r border-app-border px-4 py-4 text-center sm:px-6">
+            <span class="block text-sm font-bold text-app-muted"> 履歴件数 </span>
 
-              <strong class="mb-0.5 text-2xl font-black">
+            <div class="mt-1 flex items-baseline justify-center gap-1.5">
+              <strong class="text-2xl font-black text-app-text">
                 {{ historyCount }}
               </strong>
 
-              <span class="font-bold text-slate-700"> 件 </span>
+              <span class="font-bold text-app-muted"> 件 </span>
             </div>
+          </div>
 
-            <div class="flex items-center gap-3">
-              <span class="font-bold text-slate-700"> 合計回答数 </span>
+          <div class="px-4 py-4 text-center sm:px-6">
+            <span class="block text-sm font-bold text-app-muted"> 合計回答数 </span>
 
-              <strong class="mb-0.5 text-2xl font-black">
+            <div class="mt-1 flex items-baseline justify-center gap-1.5">
+              <strong class="text-2xl font-black text-app-text">
                 {{ totalAnswerCount }}
               </strong>
 
-              <span class="font-bold text-slate-700"> 問 </span>
+              <span class="font-bold text-app-muted"> 問 </span>
             </div>
           </div>
         </div>
 
-        <p
-          v-if="errorMessage"
-          class="mx-5 mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 md:mx-6"
-        >
-          {{ errorMessage }}
-        </p>
+        <AppAlert v-if="pageErrorMessage" class="mx-5 mt-5 md:mx-6">
+          {{ pageErrorMessage }}
+        </AppAlert>
 
-        <div v-if="quizStore.isLoading" class="p-12 text-center">
-          <div
-            class="mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"
-          />
-
-          <p class="mt-4 font-bold text-slate-600">学習履歴を読み込んでいます</p>
-        </div>
+        <AppLoadingState
+          v-if="isPageLoading"
+          class="m-5 min-h-64 md:m-6"
+          message="学習履歴を読み込んでいます"
+        />
 
         <EmptyState
-          v-else-if="filteredHistories.length === 0"
+          v-else-if="!pageErrorMessage && filteredHistories.length === 0"
           class="m-5 md:m-6"
           title="条件に一致する学習履歴はありません"
-          description="期間、テーマ、難易度の条件を変更してください。"
+          :description="
+            historyStore.histories.length === 0
+              ? ''
+              : '期間、テーマ、難易度の条件を変更してください。'
+          "
         />
 
         <!-- PC用テーブル -->
-        <div v-else class="mt-5 hidden overflow-x-auto px-5 md:block md:px-6">
-          <table class="w-full border-collapse">
+        <div
+          v-else-if="filteredHistories.length > 0"
+          class="hidden overflow-x-auto px-5 pt-5 lg:block lg:px-6"
+        >
+          <table class="w-full border-collapse border border-slate-300">
             <thead>
-              <tr class="border-b border-slate-200">
+              <tr class="border-b border-slate-200 bg-slate-50">
                 <th class="px-3 py-3 text-left text-sm font-black text-slate-700">日時 ↓</th>
 
                 <th class="px-3 py-3 text-left text-sm font-black text-slate-700">テーマ</th>
@@ -402,13 +403,9 @@ onMounted(async () => {
                 </td>
 
                 <td class="px-3 py-4 text-center">
-                  <button
-                    type="button"
-                    class="inline-flex min-h-9 items-center justify-center rounded-lg border border-emerald-600 bg-white px-5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
-                    @click="openDetail(history.id)"
-                  >
+                  <AppButton variant="secondary" size="sm" @click="openDetail(history.id)">
                     詳細
-                  </button>
+                  </AppButton>
                 </td>
               </tr>
             </tbody>
@@ -417,20 +414,20 @@ onMounted(async () => {
 
         <!-- スマートフォン用カード -->
         <div
-          v-if="!quizStore.isLoading && filteredHistories.length > 0"
-          class="mt-5 space-y-3 px-5 md:hidden"
+          v-if="!isPageLoading && filteredHistories.length > 0"
+          class="space-y-3 px-5 pt-5 lg:hidden"
         >
           <article
             v-for="history in paginatedHistories"
             :key="history.id"
-            class="rounded-xl border border-slate-200 p-4"
+            class="rounded-xl border border-slate-300 p-4"
           >
-            <p class="font-black text-slate-900">
-              {{ formatHistoryDateTime(history.completedAt) }}
-            </p>
-
-            <p class="mt-2 font-medium text-slate-700">
+            <h2 class="font-black leading-7 text-slate-900">
               {{ getHistoryThemeLabel(history, questionMap) }}
+            </h2>
+
+            <p class="mt-1 text-sm font-medium text-app-muted">
+              {{ formatHistoryDateTime(history.completedAt) }}
             </p>
 
             <div class="mt-3 flex items-center gap-5 text-sm">
@@ -445,45 +442,44 @@ onMounted(async () => {
               </span>
             </div>
 
-            <button
-              type="button"
-              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-emerald-600 font-bold text-emerald-700"
-              @click="openDetail(history.id)"
-            >
+            <AppButton variant="secondary" class="mt-4 w-full" @click="openDetail(history.id)">
               詳細
-            </button>
+            </AppButton>
           </article>
         </div>
 
         <!-- ページネーション -->
         <nav
           v-if="filteredHistories.length > PAGE_SIZE"
-          class="flex items-center justify-center gap-8 px-6 py-6"
+          class="flex items-center justify-center gap-3 px-4 py-6 sm:gap-8 sm:px-6"
           aria-label="学習履歴のページ切り替え"
         >
-          <button
-            type="button"
+          <AppButton
+            variant="secondary"
             :disabled="currentPage === 1"
-            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+            class="min-w-22 sm:min-w-30"
             @click="goToPreviousPage"
           >
             前へ
-          </button>
+          </AppButton>
 
-          <p class="min-w-16 text-center text-lg font-black text-slate-900">
+          <p
+            class="min-w-12 text-center font-black text-slate-900 sm:min-w-16 sm:text-lg"
+            aria-live="polite"
+          >
             {{ currentPage }}
             /
             {{ totalPages }}
           </p>
 
-          <button
-            type="button"
+          <AppButton
+            variant="secondary"
             :disabled="currentPage === totalPages"
-            class="inline-flex min-h-12 min-w-30 items-center justify-center rounded-xl border border-emerald-700 bg-white px-5 font-bold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            class="min-w-22 sm:min-w-30"
             @click="goToNextPage"
           >
             次へ
-          </button>
+          </AppButton>
         </nav>
 
         <div v-else-if="filteredHistories.length > 0" class="h-6" />

@@ -23,14 +23,18 @@ const props = withDefaults(
 
 const variantClasses = computed(() => {
   if (props.disabled) {
-    return 'border-slate-200 bg-slate-200 text-white cursor-not-allowed shadow-none'
+    return 'cursor-not-allowed border-app-border bg-slate-100 text-app-muted shadow-none'
   }
 
   return {
-    primary: 'border-emerald-700 bg-emerald-700 text-white shadow-sm hover:bg-emerald-800',
-    secondary: 'border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-slate-50',
-    ghost: 'border-transparent bg-transparent text-slate-700 hover:bg-slate-100',
-    danger: 'border-rose-600 bg-rose-600 text-white shadow-sm hover:bg-rose-700',
+    primary:
+      'border-primary bg-primary text-white shadow-sm hover:border-primary-hover hover:bg-primary-hover active:bg-teal-900',
+    secondary:
+      'border-slate-300 bg-app-surface text-primary shadow-sm hover:border-slate-400 hover:bg-primary-light focus-visible:border-primary active:bg-teal-200',
+    ghost:
+      'border-transparent bg-transparent text-app-muted hover:bg-slate-100 hover:text-app-text active:bg-slate-200',
+    danger:
+      'border-error bg-error text-white shadow-sm hover:border-red-700 hover:bg-red-700 active:bg-red-800 focus-visible:ring-error',
   }[props.variant]
 })
 
@@ -47,7 +51,7 @@ const sizeClasses = computed(() => {
   <button
     :type="props.type"
     :disabled="props.disabled"
-    class="inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+    class="inline-flex items-center justify-center gap-2 rounded-xl border text-center font-bold leading-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
     :class="[variantClasses, sizeClasses, props.fullWidth ? 'w-full' : '']"
   >
     <slot />

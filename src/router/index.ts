@@ -3,8 +3,12 @@
  * 保護画面の認証確認に加え、履歴詳細の直リンクに必要なデータ取得も遷移確定前に行う。
  */
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { ROUTES, ROUTE_NAMES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 import { useHistoryStore } from '@/stores/historyStore'
+
+export { ROUTES, ROUTE_NAMES, buildHistoryDetailPath } from '@/router/routes'
+export type { RoutePath } from '@/router/routes'
 
 import BookmarkView from '@/views/bookmark/BookmarkView.vue'
 import HistoryDetailView from '@/views/history/HistoryDetailView.vue'
@@ -26,43 +30,6 @@ declare module 'vue-router' {
     requiresAuth?: boolean
     guestOnly?: boolean
   }
-}
-
-// URL組み立てとルート定義で同じparam名を使い、履歴詳細の直リンクを一貫させる。
-export const ROUTES = {
-  HOME: '/',
-  QUIZ_START: '/',
-  QUIZ: '/quiz',
-  EXPLANATION: '/quiz/explanation',
-  RESULT: '/quiz/result',
-  REVIEW_QUEUE: '/review',
-
-  LEARNING_HISTORY: '/history',
-  LEARNING_HISTORY_DETAIL: '/history/:historyId',
-
-  /**
-   * 第1段階で生成したSidebarとの互換用です。
-   */
-  HISTORY: '/history',
-
-  BOOKMARK: '/bookmark',
-
-  LOGIN: '/login',
-  SIGN_UP: '/signup',
-  VERIFY_EMAIL: '/verify-email',
-  FORGOT_PASSWORD: '/forgot-password',
-  RESET_PASSWORD: '/reset-password',
-} as const
-
-export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
-
-export const ROUTE_NAMES = {
-  HISTORY_DETAIL: 'history-detail',
-} as const
-
-export const buildHistoryDetailPath = (historyId: string): string => {
-  // セッションIDをpath segmentとして安全に埋め込む。
-  return `${ROUTES.LEARNING_HISTORY}/` + encodeURIComponent(historyId)
 }
 
 // 認証必須画面で共有し、各ルートのrequiresAuth指定漏れを避ける。

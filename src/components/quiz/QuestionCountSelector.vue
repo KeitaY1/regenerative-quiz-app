@@ -6,30 +6,21 @@ const model = defineModel<number>({ required: true })
 
 <template>
   <section>
-    <label
-      for="question-count"
-      class="block text-lg font-black text-slate-900"
-    >
-      出題数
-    </label>
+    <label for="question-count" class="block text-lg font-black text-slate-900"> 出題数 </label>
 
     <div class="relative mt-4">
       <select
         id="question-count"
         v-model.number="model"
-        class="w-full appearance-none rounded-2xl border border-slate-200 bg-white px-4 py-4 pr-12 text-base font-bold text-slate-900 shadow-sm outline-none transition hover:border-emerald-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        class="app-select px-4 py-4 pr-12 text-base font-bold"
       >
-        <option
-          v-for="count in QUESTION_COUNT_OPTIONS"
-          :key="count"
-          :value="count"
-        >
+        <option v-for="count in QUESTION_COUNT_OPTIONS" :key="count" :value="count">
           {{ count }}問
         </option>
       </select>
 
       <div
-        class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500"
+        class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-app-muted"
         aria-hidden="true"
       >
         <svg

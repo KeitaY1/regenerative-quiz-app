@@ -4,10 +4,11 @@ import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useQuizStore } from '@/stores/quizStore'
 import type { QuizStartConfig } from '@/types/quiz'
 import PageHeader from '@/components/common/PageHeader.vue'
+import AppAlert from '@/components/common/AppAlert.vue'
 
 const router = useRouter()
 const quizStore = useQuizStore()
@@ -24,22 +25,21 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
 
 <template>
   <AppLayout>
-    <!--
-      PCではタイトルと回答数カードを横並びにし、
-      画面幅が狭い場合は縦並びにします。
-    -->
-    <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
-      <WeeklyAnswerCountCard :count="156" />
-    </header>
+    <div class="mx-auto w-full max-w-5xl">
+      <!--
+        PCではタイトルと回答数カードを横並びにし、
+        画面幅が狭い場合は縦並びにします。
+      -->
+      <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
+        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+      </header>
 
-    <p
-      v-if="quizStore.errorMessage"
-      class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 font-bold text-rose-700"
-    >
-      {{ quizStore.errorMessage }}
-    </p>
+      <AppAlert v-if="quizStore.errorMessage" class="mb-4">
+        {{ quizStore.errorMessage }}
+      </AppAlert>
 
-    <QuizStartForm @start="handleStart" />
+      <QuizStartForm @start="handleStart" />
+    </div>
   </AppLayout>
 </template>

@@ -21,18 +21,22 @@ const progressPercent = computed(() => {
 </script>
 
 <template>
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <section class="app-card overflow-hidden">
     <!-- 進捗情報 -->
-    <div class="border-b border-slate-100 px-6 py-5">
-      <div class="grid items-center gap-4 md:grid-cols-[100px_1fr_70px]">
-        <p class="font-black text-slate-900">問題 {{ props.currentNumber }} / {{ props.total }}</p>
+    <div class="border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
+      <div class="flex items-center justify-end gap-4 lg:justify-between">
+        <p class="hidden text-sm font-black text-slate-800 sm:text-base lg:block">
+          問題 {{ props.currentNumber }} / {{ props.total }}
+        </p>
 
-        <AppProgressBar :value="props.currentNumber" :max="props.total" />
-
-        <p class="text-right text-sm font-black text-slate-500">{{ progressPercent }}%</p>
+        <p class="text-sm font-bold text-app-muted">{{ progressPercent }}%</p>
       </div>
 
-      <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="mt-3">
+        <AppProgressBar :value="props.currentNumber" :max="props.total" />
+      </div>
+
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex flex-wrap gap-3">
           <AppBadge tone="green"> テーマ：{{ getThemeLabel(props.question.theme) }} </AppBadge>
 
@@ -41,13 +45,17 @@ const progressPercent = computed(() => {
           </AppBadge>
         </div>
 
-        <slot name="bookmark" />
+        <div class="hidden lg:block">
+          <slot name="bookmark" />
+        </div>
       </div>
     </div>
 
     <!-- 問題本文 -->
-    <div class="p-6">
-      <h2 class="text-xl font-black leading-9 tracking-normal text-slate-900 md:text-2xl">
+    <div class="p-4 sm:p-6">
+      <h2
+        class="text-lg font-black leading-8 tracking-normal text-slate-900 sm:text-xl sm:leading-9 md:text-2xl"
+      >
         {{ props.question.question }}
       </h2>
 

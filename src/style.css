@@ -1,28 +1,114 @@
 @import 'tailwindcss';
 
-body {
-  margin: 0;
-  background-color: #f8fafc;
-  color: #020617;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-light: #ccfbf1;
+  --color-app-background: #f8fafc;
+  --color-app-surface: #ffffff;
+  --color-app-border: #e2e8f0;
+  --color-app-heading: #0f172a;
+  --color-app-body: #334155;
+  --color-app-muted: #64748b;
+  --color-app-text: var(--color-app-heading);
+  --color-success: #16a34a;
+  --color-success-light: #dcfce7;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
+  --color-warning: #d97706;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+@layer base {
+  html {
+    background-color: var(--color-app-background);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-app-background);
+    color: var(--color-app-text);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  select {
+    touch-action: manipulation;
+  }
+
+  a:focus-visible {
+    border-radius: 0.5rem;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .app-section-title {
+    @apply text-lg leading-7 font-semibold text-app-heading;
+  }
+
+  .app-body-text {
+    @apply leading-8 font-normal text-app-body;
+  }
+
+  .app-caption {
+    @apply text-sm leading-6 font-normal text-app-muted;
+  }
+
+  .app-card {
+    @apply rounded-2xl border border-slate-300 bg-app-surface shadow-sm;
+  }
+
+  .app-input {
+    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-app-surface px-4 py-3 text-app-text outline-none transition placeholder:text-app-muted hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
+  }
+
+  .app-select {
+    @apply min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-app-surface py-3 pr-11 pl-4 text-app-text outline-none transition hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
+  }
+
+  .app-input[aria-invalid='true'],
+  .app-select[aria-invalid='true'] {
+    @apply border-error hover:border-error focus:border-error focus:ring-error-light;
+  }
+
+  .app-state-panel {
+    @apply rounded-2xl border border-slate-300 bg-app-surface p-10 text-center shadow-sm;
+  }
+
+  .app-spinner {
+    @apply mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-primary;
+  }
 }

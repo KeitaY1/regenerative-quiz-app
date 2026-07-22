@@ -12,11 +12,7 @@ withDefaults(
 </script>
 
 <template>
-  <component
-    :is="as"
-    class="rounded-2xl border border-slate-200 bg-white shadow-sm"
-    :class="padded ? 'p-5 md:p-6' : ''"
-  >
+  <component :is="as" class="app-card" :class="padded ? 'p-5 md:p-6' : ''">
     <slot />
   </component>
 </template>

@@ -7,9 +7,11 @@ const props = withDefaults(
   defineProps<{
     questionId: number
     size?: 'sm' | 'md' | 'lg'
+    iconOnly?: boolean
   }>(),
   {
     size: 'md',
+    iconOnly: false,
   },
 )
 
@@ -21,6 +23,10 @@ const isBookmarked = computed(() => {
 })
 
 const sizeClass = computed(() => {
+  if (props.iconOnly) {
+    return 'size-11 p-0'
+  }
+
   return {
     sm: 'min-h-9 px-3 text-sm',
     md: 'min-h-11 px-4 text-sm md:text-base',
@@ -36,19 +42,22 @@ const toggleBookmark = (): void => {
 <template>
   <button
     type="button"
-    class="inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+    class="inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
     :class="[
       sizeClass,
       isBookmarked
-        ? 'border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-        : 'border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50',
+        ? 'border-primary bg-primary-light text-primary hover:bg-teal-200'
+        : 'border-slate-300 bg-app-surface text-primary hover:border-slate-400 hover:bg-primary-light focus-visible:border-primary',
     ]"
     :aria-pressed="isBookmarked"
+    :aria-label="
+      props.iconOnly ? (isBookmarked ? 'ブックマークを解除' : 'ブックマークに追加') : undefined
+    "
     @click="toggleBookmark"
   >
     <svg
       viewBox="0 0 24 24"
-      class="size-4"
+      :class="props.iconOnly ? 'size-5' : 'size-4'"
       :fill="isBookmarked ? 'currentColor' : 'none'"
       stroke="currentColor"
       stroke-width="2"
@@ -59,6 +68,8 @@ const toggleBookmark = (): void => {
       <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
     </svg>
 
-    {{ isBookmarked ? 'ブックマーク済み' : 'ブックマークに追加' }}
+    <span v-if="!props.iconOnly">
+      {{ isBookmarked ? 'ブックマーク済み' : 'ブックマークに追加' }}
+    </span>
   </button>
 </template>

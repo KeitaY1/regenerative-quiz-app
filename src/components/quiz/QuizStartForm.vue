@@ -20,13 +20,16 @@ const form = reactive<QuizStartConfig>({
 </script>
 
 <template>
-  <div class="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="app-card space-y-7 p-5 sm:p-6 md:p-8">
     <ThemeSelector v-model="form.theme" />
-    <QuestionCountSelector v-model="form.questionCount" />
-    <DifficultySelector v-model="form.difficulty" />
 
-    <div class="flex justify-center border-t border-slate-100 pt-6">
-      <AppButton size="lg" class="w-full md:max-w-xl" @click="emit('start', { ...form })">
+    <div class="grid gap-7 border-t border-app-border pt-7 md:grid-cols-2">
+      <QuestionCountSelector v-model="form.questionCount" />
+      <DifficultySelector v-model="form.difficulty" />
+    </div>
+
+    <div class="flex justify-end border-t border-app-border pt-6">
+      <AppButton size="lg" class="w-full sm:w-auto sm:min-w-64" @click="emit('start', { ...form })">
         クイズを開始する
       </AppButton>
     </div>
