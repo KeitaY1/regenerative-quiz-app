@@ -42,7 +42,7 @@ const model = defineModel<DifficultyFilter>({ required: true })
       </div>
     </div>
 
-    <p class="mt-2 text-sm leading-6 text-app-muted">
+    <p class="app-caption mt-2">
       {{ DIFFICULTY_FILTER_OPTIONS.find((option) => option.value === model)?.description }}
     </p>
   </section>

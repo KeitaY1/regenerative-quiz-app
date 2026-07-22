@@ -5,7 +5,7 @@ import { RouterLink } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
 import AppButton from '@/components/common/AppButton.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 
 const authStore = useAuthStore()

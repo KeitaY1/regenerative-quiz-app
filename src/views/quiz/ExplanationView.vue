@@ -4,7 +4,7 @@ import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizExplanation from '@/components/quiz/QuizExplanation.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useQuizStore } from '@/stores/quizStore'
 
 const router = useRouter()

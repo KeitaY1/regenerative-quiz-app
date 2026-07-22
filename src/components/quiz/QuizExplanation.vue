@@ -60,7 +60,7 @@ const wrongChoiceItems = computed(() => {
           </h2>
         </div>
 
-        <p class="text-sm font-black text-app-muted sm:text-base">
+        <p class="app-caption hidden sm:text-base lg:block">
           問題 {{ props.currentNumber }} / {{ props.total }}
         </p>
       </header>
@@ -105,7 +105,7 @@ const wrongChoiceItems = computed(() => {
               {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
             </span>
 
-            <span class="min-w-0 break-words">
+            <span class="min-w-0 wrap-break-word">
               {{ props.question.choices[props.answer.selectedAnswerIndex] }}
             </span>
           </p>
@@ -123,7 +123,7 @@ const wrongChoiceItems = computed(() => {
               {{ CHOICE_LABELS[props.question.answerIndex] }}
             </span>
 
-            <span class="min-w-0 break-words">
+            <span class="min-w-0 wrap-break-word">
               {{ props.question.choices[props.question.answerIndex] }}
             </span>
           </p>
@@ -132,9 +132,9 @@ const wrongChoiceItems = computed(() => {
 
       <!-- 解説 -->
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
-        <h3 class="text-lg font-black text-slate-900">解説</h3>
+        <h3 class="app-section-title">解説</h3>
 
-        <p class="mt-3 leading-8 tracking-normal text-slate-800">
+        <p class="app-body-text mt-3 tracking-normal">
           {{ props.question.explanation }}
         </p>
       </section>
@@ -144,13 +144,13 @@ const wrongChoiceItems = computed(() => {
         v-if="wrongChoiceItems.length > 0"
         class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6"
       >
-        <h3 class="text-lg font-black text-slate-900">他の選択肢について</h3>
+        <h3 class="app-section-title">他の選択肢について</h3>
 
         <div class="mt-3 divide-y divide-slate-100">
           <p
             v-for="item in wrongChoiceItems"
             :key="item.label"
-            class="flex items-start gap-3 py-3 leading-8 text-slate-700 first:pt-0 last:pb-0"
+            class="app-body-text flex items-start gap-3 py-3 first:pt-0 last:pb-0"
           >
             <span
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
@@ -158,7 +158,7 @@ const wrongChoiceItems = computed(() => {
               {{ item.label }}
             </span>
 
-            <span class="min-w-0 break-words">{{ item.text }}</span>
+            <span class="min-w-0 wrap-break-word">{{ item.text }}</span>
           </p>
         </div>
       </section>
@@ -189,7 +189,7 @@ const wrongChoiceItems = computed(() => {
 
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
-      <BookmarkButton :question-id="props.question.id" size="lg" class="w-full sm:w-auto" />
+      <BookmarkButton :question-id="props.question.id" size="lg" class="hidden lg:inline-flex" />
 
       <AppButton size="lg" class="w-full sm:w-auto sm:min-w-52" @click="emit('next')">
         {{ props.isLast ? '結果を見る' : '次の問題へ' }}

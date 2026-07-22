@@ -7,8 +7,10 @@
   --color-app-background: #f8fafc;
   --color-app-surface: #ffffff;
   --color-app-border: #e2e8f0;
-  --color-app-text: #0f172a;
+  --color-app-heading: #0f172a;
+  --color-app-body: #334155;
   --color-app-muted: #64748b;
+  --color-app-text: var(--color-app-heading);
   --color-success: #16a34a;
   --color-success-light: #dcfce7;
   --color-error: #dc2626;
@@ -73,25 +75,37 @@
 }
 
 @layer components {
+  .app-section-title {
+    @apply text-lg leading-7 font-semibold text-app-heading;
+  }
+
+  .app-body-text {
+    @apply leading-8 font-normal text-app-body;
+  }
+
+  .app-caption {
+    @apply text-sm leading-6 font-normal text-app-muted;
+  }
+
   .app-card {
-    @apply rounded-2xl border border-app-border bg-app-surface shadow-sm;
+    @apply rounded-2xl border border-slate-300 bg-app-surface shadow-sm;
   }
 
   .app-input {
-    @apply min-h-12 w-full rounded-xl border border-app-border bg-app-surface px-4 py-3 text-app-text outline-none transition placeholder:text-app-muted hover:border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-app-muted;
+    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-app-surface px-4 py-3 text-app-text outline-none transition placeholder:text-app-muted hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
   }
 
   .app-select {
-    @apply min-h-12 w-full appearance-none rounded-xl border border-app-border bg-app-surface py-3 pr-11 pl-4 text-app-text outline-none transition hover:border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-app-muted;
+    @apply min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-app-surface py-3 pr-11 pl-4 text-app-text outline-none transition hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
   }
 
   .app-input[aria-invalid='true'],
   .app-select[aria-invalid='true'] {
-    @apply border-error focus:border-error focus:ring-error-light;
+    @apply border-error hover:border-error focus:border-error focus:ring-error-light;
   }
 
   .app-state-panel {
-    @apply rounded-2xl border border-app-border bg-app-surface p-10 text-center shadow-sm;
+    @apply rounded-2xl border border-slate-300 bg-app-surface p-10 text-center shadow-sm;
   }
 
   .app-spinner {

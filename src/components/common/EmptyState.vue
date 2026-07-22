@@ -11,7 +11,7 @@ withDefaults(
 </script>
 
 <template>
-  <div class="rounded-2xl border border-app-border bg-app-surface p-8 text-center">
+  <div class="rounded-2xl border border-slate-300 bg-app-surface p-8 text-center">
     <div
       class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-2xl text-primary"
       aria-hidden="true"
@@ -35,8 +35,8 @@ withDefaults(
         </svg>
       </slot>
     </div>
-    <p class="break-words font-bold text-app-text">{{ title }}</p>
-    <p v-if="description" class="mt-2 break-words text-sm leading-6 text-app-muted">
+    <p class="wrap-break-word font-bold text-app-text">{{ title }}</p>
+    <p v-if="description" class="mt-2 wrap-break-word text-sm leading-6 text-app-muted">
       {{ description }}
     </p>
 

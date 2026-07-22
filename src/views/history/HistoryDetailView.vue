@@ -13,7 +13,7 @@ import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import AppModal from '@/components/common/AppModal.vue'
 import { CHOICE_LABELS } from '@/constants/quiz'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import {
   getHistoryDifficultyLabel,
   getHistoryModeLabel,
@@ -272,11 +272,11 @@ onMounted(async () => {
         >
           <button
             type="button"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-base"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 text-sm font-bold transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-base"
             :class="
               activeFilter === 'all'
-                ? 'border-primary bg-primary-light text-primary'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-light text-primary hover:border-primary'
+                : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50'
             "
             :aria-pressed="activeFilter === 'all'"
             @click="activeFilter = 'all'"
@@ -286,11 +286,11 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-base"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 text-sm font-bold transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-base"
             :class="
               activeFilter === 'incorrect'
-                ? 'border-primary bg-primary-light text-primary'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-light text-primary hover:border-primary'
+                : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50'
             "
             :aria-pressed="activeFilter === 'incorrect'"
             @click="activeFilter = 'incorrect'"
@@ -411,7 +411,7 @@ onMounted(async () => {
       <AppModal :open="true" title-id="history-question-dialog-title" @close="closeQuestionDetail">
         <template #header>
           <div>
-            <p class="text-sm font-bold text-app-muted">
+            <p class="app-caption">
               問題
               {{ selectedItem.answer.order }}
             </p>
@@ -445,7 +445,7 @@ onMounted(async () => {
                   {{ getChoiceLabel(selectedItem.answer.selectedAnswerIndex) }}
                 </span>
 
-                <span class="min-w-0 break-words">
+                <span class="min-w-0 wrap-break-word">
                   {{ selectedItem.question.choices[selectedItem.answer.selectedAnswerIndex] }}
                 </span>
               </div>
@@ -463,7 +463,7 @@ onMounted(async () => {
                   {{ getChoiceLabel(selectedItem.question.answerIndex) }}
                 </span>
 
-                <span class="min-w-0 break-words">
+                <span class="min-w-0 wrap-break-word">
                   {{ selectedItem.question.choices[selectedItem.question.answerIndex] }}
                 </span>
               </div>
@@ -471,9 +471,9 @@ onMounted(async () => {
           </div>
 
           <section class="border-t border-slate-200 pt-5">
-            <h3 class="font-black text-slate-900">解説</h3>
+            <h3 class="app-section-title">解説</h3>
 
-            <p class="mt-3 leading-8 text-slate-700">
+            <p class="app-body-text mt-3">
               {{ selectedItem.question.explanation }}
             </p>
           </section>
@@ -482,7 +482,7 @@ onMounted(async () => {
             v-if="selectedItem.question.wrongChoiceExplanation"
             class="border-t border-slate-200 pt-5"
           >
-            <h3 class="font-black text-slate-900">他の選択肢について</h3>
+            <h3 class="app-section-title">他の選択肢について</h3>
 
             <div class="mt-3 divide-y divide-slate-100">
               <template v-for="(label, index) in CHOICE_LABELS" :key="label">
@@ -491,7 +491,7 @@ onMounted(async () => {
                     index !== selectedItem.question.answerIndex &&
                     selectedItem.question.wrongChoiceExplanation?.[label]
                   "
-                  class="flex items-start gap-3 py-3 leading-7 text-slate-700 first:pt-0 last:pb-0"
+                  class="app-body-text flex items-start gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <span
                     class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
@@ -499,7 +499,7 @@ onMounted(async () => {
                     {{ label }}
                   </span>
 
-                  <span class="min-w-0 break-words">
+                  <span class="min-w-0 wrap-break-word">
                     {{ selectedItem.question.wrongChoiceExplanation?.[label] }}
                   </span>
                 </p>

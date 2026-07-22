@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import AuthCard from '@/components/auth/AuthCard.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 
 const route = useRoute()
 
@@ -48,7 +48,7 @@ const email = computed(() => {
 
     <RouterLink
       :to="ROUTES.LOGIN"
-      class="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl border border-primary bg-app-surface px-5 font-bold text-primary transition hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      class="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-app-surface px-5 font-bold text-primary transition hover:border-slate-400 hover:bg-primary-light focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       ログイン画面へ戻る
     </RouterLink>

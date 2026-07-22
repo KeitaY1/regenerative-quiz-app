@@ -12,7 +12,7 @@ import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { getTodayMistakeStats, getWeakQuestionStats } from '@/services/review/reviewService'
 import type { ReviewQueueDisplayItem, ReviewQueueTab, ReviewQuestionStat } from '@/types/review'
 import { useHistoryStore } from '@/stores/historyStore'
@@ -504,7 +504,7 @@ onMounted(async () => {
           <!-- 問題一覧 -->
           <div
             v-else-if="filteredItems.length > 0"
-            class="mt-5 overflow-hidden rounded-2xl border border-slate-200"
+            class="mt-5 overflow-hidden rounded-2xl border border-slate-300"
           >
             <article
               v-for="item in paginatedItems"

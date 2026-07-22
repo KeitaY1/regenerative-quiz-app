@@ -27,7 +27,7 @@ const toneClass = computed(() => {
 
 <template>
   <span
-    class="inline-flex max-w-full items-center rounded-lg border px-3 py-1 text-left text-sm leading-5 font-bold whitespace-normal break-words"
+    class="inline-flex max-w-full items-center rounded-lg border px-3 py-1 text-left text-sm leading-5 font-bold whitespace-normal wrap-break-word"
     :class="toneClass"
   >
     <slot />

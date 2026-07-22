@@ -6,7 +6,7 @@ import AuthCard from '@/components/auth/AuthCard.vue'
 import PasswordInput from '@/components/auth/PasswordInput.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
 import AppButton from '@/components/common/AppButton.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 
 const route = useRoute()

@@ -30,7 +30,7 @@ const variantClasses = computed(() => {
     primary:
       'border-primary bg-primary text-white shadow-sm hover:border-primary-hover hover:bg-primary-hover active:bg-teal-900',
     secondary:
-      'border-primary bg-app-surface text-primary shadow-sm hover:bg-primary-light active:bg-teal-200',
+      'border-slate-300 bg-app-surface text-primary shadow-sm hover:border-slate-400 hover:bg-primary-light focus-visible:border-primary active:bg-teal-200',
     ghost:
       'border-transparent bg-transparent text-app-muted hover:bg-slate-100 hover:text-app-text active:bg-slate-200',
     danger:

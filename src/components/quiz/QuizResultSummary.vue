@@ -70,9 +70,7 @@ const themeText = computed(() => {
           <p class="mt-3 text-4xl font-black text-error">
             {{ summary.incorrect }}<span class="ml-1 text-lg text-app-text">問</span>
           </p>
-          <p class="mt-2 text-sm leading-6 text-app-muted">
-            間違えた問題を復習して理解を深めましょう。
-          </p>
+          <p class="app-caption mt-2">間違えた問題を復習して理解を深めましょう。</p>
         </section>
       </div>
     </div>
@@ -82,7 +80,7 @@ const themeText = computed(() => {
       <div class="mt-4 grid gap-3 text-base font-bold text-slate-700 sm:grid-cols-2">
         <p class="flex items-start gap-2 rounded-lg bg-slate-50 px-4 py-3">
           <span aria-hidden="true">▤</span>
-          <span class="min-w-0 break-words">{{ themeText }}</span>
+          <span class="min-w-0 wrap-break-word">{{ themeText }}</span>
         </p>
         <p class="rounded-lg bg-slate-50 px-4 py-3">
           <span aria-hidden="true">▥</span>

@@ -24,8 +24,8 @@ const progressPercent = computed(() => {
   <section class="app-card overflow-hidden">
     <!-- 進捗情報 -->
     <div class="border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
-      <div class="flex items-center justify-between gap-4">
-        <p class="text-sm font-black text-slate-800 sm:text-base">
+      <div class="flex items-center justify-end gap-4 lg:justify-between">
+        <p class="hidden text-sm font-black text-slate-800 sm:text-base lg:block">
           問題 {{ props.currentNumber }} / {{ props.total }}
         </p>
 
@@ -45,7 +45,9 @@ const progressPercent = computed(() => {
           </AppBadge>
         </div>
 
-        <slot name="bookmark" />
+        <div class="hidden lg:block">
+          <slot name="bookmark" />
+        </div>
       </div>
     </div>
 

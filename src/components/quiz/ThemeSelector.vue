@@ -13,11 +13,11 @@ const model = defineModel<QuizTheme | 'all'>({ required: true })
         v-for="option in THEME_OPTIONS"
         :key="option.value"
         type="button"
-        class="rounded-xl border bg-app-surface p-4 text-left transition hover:border-teal-200 hover:bg-primary-light/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        class="rounded-xl border bg-app-surface p-4 text-left transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         :class="
           model === option.value
-            ? 'border-primary bg-primary-light/60 shadow-sm'
-            : 'border-app-border'
+            ? 'border-primary bg-primary-light/60 shadow-sm hover:border-primary'
+            : 'border-slate-300 hover:border-slate-400 hover:bg-primary-light/40'
         "
         :aria-pressed="model === option.value"
         @click="model = option.value"
@@ -38,7 +38,7 @@ const model = defineModel<QuizTheme | 'all'>({ required: true })
           </span>
         </div>
 
-        <p class="mt-1 text-sm leading-6 text-app-muted">{{ option.description }}</p>
+        <p class="app-caption mt-1">{{ option.description }}</p>
       </button>
     </div>
   </fieldset>

@@ -32,8 +32,10 @@ const selectChoice = (index: number): void => {
       class="group flex min-h-14 w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-4 sm:px-4"
       :class="
         props.selectedIndex === index
-          ? 'border-primary bg-primary-light text-app-text shadow-sm'
-          : 'border-app-border bg-app-surface text-app-text hover:border-teal-200 hover:bg-primary-light/40'
+          ? 'border-primary bg-primary-light text-app-text shadow-sm hover:border-primary'
+          : props.readonly
+            ? 'cursor-not-allowed border-app-border bg-app-surface text-app-text'
+            : 'border-slate-300 bg-app-surface text-app-text hover:border-slate-400 hover:bg-primary-light/40'
       "
       :aria-pressed="props.selectedIndex === index"
       @click="selectChoice(index)"
@@ -43,7 +45,9 @@ const selectChoice = (index: number): void => {
         :class="
           props.selectedIndex === index
             ? 'border-primary bg-primary text-white'
-            : 'border-app-border bg-slate-50 text-primary group-hover:border-teal-200'
+            : props.readonly
+              ? 'border-app-border bg-slate-50 text-primary'
+              : 'border-slate-300 bg-slate-50 text-primary group-hover:border-slate-400'
         "
       >
         {{ CHOICE_LABELS[index] }}

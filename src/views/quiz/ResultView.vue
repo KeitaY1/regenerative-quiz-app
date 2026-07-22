@@ -7,7 +7,7 @@ import AppButton from '@/components/common/AppButton.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
 import AnswerStatusList from '@/components/quiz/AnswerStatusList.vue'
 import QuizResultSummary from '@/components/quiz/QuizResultSummary.vue'
-import { ROUTES } from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useHistoryStore } from '@/stores/historyStore'
 import { useQuizStore } from '@/stores/quizStore'
 

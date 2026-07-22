@@ -40,7 +40,7 @@ withDefaults(
       </template>
     </svg>
 
-    <div class="min-w-0 flex-1 break-words">
+    <div class="min-w-0 flex-1 wrap-break-word">
       <slot />
     </div>
   </div>

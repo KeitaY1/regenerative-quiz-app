@@ -11,7 +11,7 @@ import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
-import { buildHistoryDetailPath } from '@/router'
+import { buildHistoryDetailPath } from '@/router/routes'
 import {
   filterHistories,
   getHistoryThemeLabel,
@@ -365,7 +365,7 @@ onMounted(async () => {
           v-else-if="filteredHistories.length > 0"
           class="hidden overflow-x-auto px-5 pt-5 lg:block lg:px-6"
         >
-          <table class="w-full border-collapse">
+          <table class="w-full border-collapse border border-slate-300">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50">
                 <th class="px-3 py-3 text-left text-sm font-black text-slate-700">日時 ↓</th>
@@ -420,7 +420,7 @@ onMounted(async () => {
           <article
             v-for="history in paginatedHistories"
             :key="history.id"
-            class="rounded-xl border border-slate-200 p-4"
+            class="rounded-xl border border-slate-300 p-4"
           >
             <h2 class="font-black leading-7 text-slate-900">
               {{ getHistoryThemeLabel(history, questionMap) }}
