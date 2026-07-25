@@ -212,7 +212,7 @@ onMounted(async () => {
       <!-- ページヘッダー -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="学習履歴" description="過去の学習結果を一覧で確認できます。" />
-        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+        <WeeklyAnswerCountCard class="w-full sm:w-auto" />
       </header>
 
       <section class="app-card overflow-hidden">

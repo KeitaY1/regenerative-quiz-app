@@ -6,9 +6,11 @@ const props = withDefaults(
     open: boolean
     titleId: string
     size?: 'md' | 'lg' | 'xl'
+    dismissible?: boolean
   }>(),
   {
     size: 'lg',
+    dismissible: true,
   },
 )
 
@@ -45,7 +47,11 @@ const getFocusableElements = (): HTMLElement[] => {
 const handleKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') {
     event.preventDefault()
-    emit('close')
+
+    if (props.dismissible) {
+      emit('close')
+    }
+
     return
   }
 
@@ -81,7 +87,10 @@ const activateModal = async (): Promise<void> => {
   window.addEventListener('keydown', handleKeydown)
 
   await nextTick()
-  closeButtonRef.value?.focus()
+
+  const initialFocusTarget = closeButtonRef.value ?? getFocusableElements()[0] ?? dialogRef.value
+
+  initialFocusTarget?.focus()
 }
 
 const deactivateModal = (): void => {
@@ -109,6 +118,12 @@ watch(
 onBeforeUnmount(() => {
   deactivateModal()
 })
+
+const handleBackdropClick = (): void => {
+  if (props.dismissible) {
+    emit('close')
+  }
+}
 </script>
 
 <template>
@@ -117,7 +132,7 @@ onBeforeUnmount(() => {
       v-if="props.open"
       class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
       role="presentation"
-      @click.self="emit('close')"
+      @click.self="handleBackdropClick"
     >
       <section
         ref="dialogRef"
@@ -136,6 +151,7 @@ onBeforeUnmount(() => {
           </div>
 
           <button
+            v-if="props.dismissible"
             ref="closeButtonRef"
             type="button"
             class="flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl text-app-muted transition hover:bg-slate-100 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

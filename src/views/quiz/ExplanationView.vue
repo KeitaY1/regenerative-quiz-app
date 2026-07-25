@@ -11,6 +11,11 @@ const router = useRouter()
 const quizStore = useQuizStore()
 
 onMounted(() => {
+  if ((!quizStore.currentQuestion || !quizStore.currentAnswer) && quizStore.hasRecoverableQuiz) {
+    quizStore.showRecoveryPrompt()
+    return
+  }
+
   // 問題または回答が欠けた直リンクでは、異なるセッション情報を表示せず開始画面へ戻す。
   if (!quizStore.currentQuestion || !quizStore.currentAnswer) {
     router.replace(ROUTES.QUIZ_START)
@@ -41,6 +46,7 @@ const handleNext = async (): Promise<void> => {
           :current-number="quizStore.currentNumber"
           :total="quizStore.totalQuestionCount"
           :is-last="quizStore.isLastQuestion"
+          :is-review-addition-confirmed="quizStore.isSessionHistorySaved"
           @next="handleNext"
         />
       </div>

@@ -230,7 +230,7 @@ onMounted(async () => {
         <!-- ページヘッダー -->
         <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <PageHeader title="学習履歴詳細" description="実施したクイズ内容と結果を確認できます。" />
-          <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+          <WeeklyAnswerCountCard class="w-full sm:w-auto" />
         </header>
 
         <!-- 学習結果概要 -->

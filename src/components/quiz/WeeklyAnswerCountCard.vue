@@ -3,21 +3,6 @@
 import { computed, onMounted } from 'vue'
 import { useHistoryStore } from '@/stores/historyStore'
 
-/**
- * 既存Viewがcountを渡しているため、
- * 移行期間中の互換性目的でpropsを残しています。
- *
- * 表示値はSupabaseから取得したStore値を使用します。
- */
-withDefaults(
-  defineProps<{
-    count?: number
-  }>(),
-  {
-    count: 0,
-  },
-)
-
 const historyStore = useHistoryStore()
 
 const displayedCount = computed(() => {

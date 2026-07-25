@@ -6,6 +6,7 @@ import AppBottomNavigation from '@/components/layout/AppBottomNavigation.vue'
 import AppMobileHeader from '@/components/layout/AppMobileHeader.vue'
 import AppQuizSessionHeader from '@/components/layout/AppQuizSessionHeader.vue'
 import AppTopHeader from '@/components/layout/AppTopHeader.vue'
+import QuizResumeModal from '@/components/quiz/QuizResumeModal.vue'
 import { ROUTES } from '@/router/routes'
 
 const route = useRoute()
@@ -30,5 +31,7 @@ const isQuizSessionRoute = computed(() => {
     </main>
 
     <AppBottomNavigation v-if="!isQuizSessionRoute" />
+
+    <QuizResumeModal />
   </div>
 </template>

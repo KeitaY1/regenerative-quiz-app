@@ -2,11 +2,12 @@
  * Vueアプリの起動順を管理するエントリーポイント。
  * 認証状態を確定してからRouterを開始し、保護ルートの初回判定が未初期化状態を参照しないようにする。
  */
-import { createApp } from 'vue'
+import { createApp, watch } from 'vue'
 import { createPinia } from 'pinia'
 import App from '@/App.vue'
 import router from '@/router'
 import { useAuthStore } from '@/stores/authStore'
+import { useQuizStore } from '@/stores/quizStore'
 import '@/style.css'
 
 const bootstrap = async (): Promise<void> => {
@@ -18,6 +19,23 @@ const bootstrap = async (): Promise<void> => {
 
   const authStore = useAuthStore(pinia)
   await authStore.initialize()
+
+  // Router開始前に復元候補だけを準備し、直リンクViewの早すぎるリダイレクトを防ぐ。
+  const quizStore = useQuizStore(pinia)
+  quizStore.prepareInProgressQuiz(authStore.user?.id ?? null)
+
+  watch(
+    () => authStore.user?.id ?? null,
+    (userId, previousUserId) => {
+      if (previousUserId && previousUserId !== userId) {
+        quizStore.resetQuiz()
+      }
+
+      if (userId && userId !== previousUserId) {
+        quizStore.prepareInProgressQuiz(userId)
+      }
+    },
+  )
 
   // 初期URLのガードと遷移が完了してからDOMへ描画する。
   app.use(router)

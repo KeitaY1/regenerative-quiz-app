@@ -16,6 +16,11 @@ const quizStore = useQuizStore()
 const { exitQuiz } = useQuizSessionExit()
 
 onMounted(() => {
+  if (!quizStore.currentQuestion && quizStore.hasRecoverableQuiz) {
+    quizStore.showRecoveryPrompt()
+    return
+  }
+
   // セッションなしの直リンクでは問題を表示できないため、開始画面へ戻す。
   if (!quizStore.currentQuestion) {
     router.replace(ROUTES.QUIZ_START)

@@ -25,6 +25,11 @@ const saveErrorMessage = ref('')
 onMounted(async () => {
   // 未完了セッションの直リンクでは、履歴へ不完全な回答を保存しない。
   if (!quizStore.session || !quizStore.summary) {
+    if (quizStore.hasRecoverableQuiz) {
+      quizStore.showRecoveryPrompt()
+      return
+    }
+
     await router.replace(ROUTES.QUIZ_START)
 
     return
@@ -42,6 +47,7 @@ onMounted(async () => {
     await historyStore.addSessionHistory(quizStore.session, quizStore.summary)
 
     savedSessionId.value = quizStore.session.id
+    quizStore.markSessionHistorySaved()
   } catch (error) {
     console.error('[ResultView] 学習結果を保存できませんでした。', error)
 

@@ -24,8 +24,8 @@ import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 type ThemeFilter = QuizTheme | 'all'
 type DifficultyFilter = Difficulty | 'all'
 
-// タブ・フィルター適用後の問題を4件ずつ表示する。
-const PAGE_SIZE = 4
+// タブ・フィルター適用後の問題を10件ずつ表示する。
+const PAGE_SIZE = 10
 
 const router = useRouter()
 const historyStore = useHistoryStore()
@@ -300,7 +300,7 @@ onMounted(async () => {
       <!-- ページ上部 -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="復習機能" description="間違えた問題を確認し、理解を深めましょう。" />
-        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+        <WeeklyAnswerCountCard class="w-full sm:w-auto" />
       </header>
 
       <!-- 復習機能本体 -->

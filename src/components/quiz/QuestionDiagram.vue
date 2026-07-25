@@ -2,8 +2,18 @@
 import { ref, watch } from 'vue'
 import type { QuestionDiagram } from '@/types/questionDiagram'
 
-const props = defineProps<{
-  diagram: QuestionDiagram
+const props = withDefaults(
+  defineProps<{
+    diagram: QuestionDiagram
+    embedded?: boolean
+  }>(),
+  {
+    embedded: false,
+  },
+)
+
+const emit = defineEmits<{
+  error: []
 }>()
 
 const isImageVisible = ref(false)
@@ -20,14 +30,21 @@ watch(
 const handleImageError = (): void => {
   // 図解は補助教材なので、画像だけを取り除き、解説とクイズ操作は維持する。
   isImageVisible.value = false
+  emit('error')
 }
 </script>
 
 <template>
-  <section v-if="isImageVisible" class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
-    <h3 class="app-section-title">図解</h3>
+  <section
+    v-if="isImageVisible"
+    :class="props.embedded ? '' : 'border-t border-app-border px-5 py-5 sm:px-6 sm:py-6'"
+  >
+    <h3 v-if="!props.embedded" class="app-section-title">図解</h3>
 
-    <figure class="mt-4 rounded-xl border border-app-border bg-slate-50 p-2 sm:p-4">
+    <figure
+      class="rounded-xl border border-app-border bg-slate-50 p-2 sm:p-4"
+      :class="props.embedded ? '' : 'mt-4'"
+    >
       <img
         :key="props.diagram.imagePath"
         :src="props.diagram.imagePath"

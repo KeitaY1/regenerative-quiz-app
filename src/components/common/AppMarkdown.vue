@@ -149,7 +149,7 @@ const blocks = computed(() => parseMarkdown(props.content))
 <template>
   <div v-if="blocks.length > 0" class="app-body-text min-w-0 wrap-break-word">
     <template v-for="(block, blockIndex) in blocks" :key="blockIndex">
-      <p v-if="block.type === 'paragraph'" class="mt-4 tracking-normal first:mt-0">
+      <p v-if="block.type === 'paragraph'" class="mt-2 tracking-normal first:mt-0">
         <template v-for="(inline, inlineIndex) in block.inlines" :key="inlineIndex">
           <strong v-if="inline.type === 'strong'" class="font-semibold text-app-heading">
             {{ inline.content }}
@@ -162,7 +162,7 @@ const blocks = computed(() => parseMarkdown(props.content))
       <component
         :is="block.type === 'ordered-list' ? 'ol' : 'ul'"
         v-else
-        class="mt-4 space-y-2 pl-6 first:mt-0"
+        class="mt-2 space-y-2 pl-6 first:mt-0"
         :class="block.type === 'ordered-list' ? 'list-decimal' : 'list-disc'"
       >
         <li v-for="(itemInlines, itemIndex) in block.items" :key="itemIndex" class="pl-1">
