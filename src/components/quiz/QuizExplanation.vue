@@ -28,14 +28,17 @@ const { questionDiagram } = useQuestionDiagram(questionId)
 
 // 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
 const wrongChoiceItems = computed(() => {
-  return CHOICE_LABELS.map((label, index) => {
+  return CHOICE_LABELS.flatMap((label, index) => {
+    const text = props.question.wrongChoiceExplanation?.[label]
+
+    if (index === props.question.answerIndex || typeof text !== 'string' || !text.trim()) {
+      return []
+    }
+
     return {
       label,
-      text: props.question.wrongChoiceExplanation?.[label],
-      isCorrectChoice: index === props.question.answerIndex,
+      text,
     }
-  }).filter((item) => {
-    return !item.isCorrectChoice && item.text
   })
 })
 </script>
@@ -157,10 +160,10 @@ const wrongChoiceItems = computed(() => {
         <h3 class="app-section-title">他の選択肢について</h3>
 
         <div class="mt-3 divide-y divide-slate-100">
-          <p
+          <div
             v-for="item in wrongChoiceItems"
             :key="item.label"
-            class="app-body-text flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+            class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
           >
             <span
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
@@ -168,8 +171,8 @@ const wrongChoiceItems = computed(() => {
               {{ item.label }}
             </span>
 
-            <span class="min-w-0 wrap-break-word">{{ item.text }}</span>
-          </p>
+            <AppMarkdown class="flex-1" :content="item.text" />
+          </div>
         </div>
       </section>
     </section>

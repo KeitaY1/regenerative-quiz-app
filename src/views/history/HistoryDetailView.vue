@@ -60,6 +60,28 @@ const activeFilter = ref<QuestionFilter>('all')
 // 解決済みQuestionを保持し、一覧とモーダルが同じrevisionの内容を参照する。
 const selectedItem = ref<AvailableHistoryQuestionItem | null>(null)
 
+// モーダルでは、正解選択肢と空の説明を除いた項目だけを表示する。
+const selectedWrongChoiceItems = computed(() => {
+  const question = selectedItem.value?.question
+
+  if (!question) {
+    return []
+  }
+
+  return CHOICE_LABELS.flatMap((label, index) => {
+    const text = question.wrongChoiceExplanation?.[label]
+
+    if (index === question.answerIndex || typeof text !== 'string' || !text.trim()) {
+      return []
+    }
+
+    return {
+      label,
+      text,
+    }
+  })
+})
+
 const currentQuestionCatalogErrorMessage = ref('')
 
 const isLoadingCurrentQuestionCatalog = ref(false)
@@ -478,31 +500,25 @@ onMounted(async () => {
           </section>
 
           <section
-            v-if="selectedItem.question.wrongChoiceExplanation"
+            v-if="selectedWrongChoiceItems.length > 0"
             class="border-t border-slate-200 pt-5"
           >
             <h3 class="app-section-title">他の選択肢について</h3>
 
             <div class="mt-3 divide-y divide-slate-100">
-              <template v-for="(label, index) in CHOICE_LABELS" :key="label">
-                <p
-                  v-if="
-                    index !== selectedItem.question.answerIndex &&
-                    selectedItem.question.wrongChoiceExplanation?.[label]
-                  "
-                  class="app-body-text flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+              <div
+                v-for="item in selectedWrongChoiceItems"
+                :key="item.label"
+                class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+              >
+                <span
+                  class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
                 >
-                  <span
-                    class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
-                  >
-                    {{ label }}
-                  </span>
+                  {{ item.label }}
+                </span>
 
-                  <span class="min-w-0 wrap-break-word">
-                    {{ selectedItem.question.wrongChoiceExplanation?.[label] }}
-                  </span>
-                </p>
-              </template>
+                <AppMarkdown class="flex-1" :content="item.text" />
+              </div>
             </div>
           </section>
         </div>

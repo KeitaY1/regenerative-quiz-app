@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import AppAlert from '@/components/common/AppAlert.vue'
 import { ROUTES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -11,6 +12,7 @@ const authStore = useAuthStore()
 const rootRef = ref<HTMLElement | null>(null)
 const triggerRef = ref<HTMLButtonElement | null>(null)
 const isOpen = ref(false)
+const isSigningOut = ref(false)
 
 const initial = computed(() => {
   return authStore.displayName.trim().charAt(0).toUpperCase() || 'U'
@@ -39,12 +41,17 @@ const handleKeydown = (event: KeyboardEvent): void => {
   closeMenu(true)
 }
 
-const handleFocusout = (): void => {
-  void nextTick(() => {
-    if (!rootRef.value?.contains(document.activeElement)) {
-      closeMenu()
-    }
-  })
+const handleFocusout = (event: FocusEvent): void => {
+  const nextFocusedElement = event.relatedTarget
+
+  if (
+    nextFocusedElement instanceof Node &&
+    rootRef.value?.contains(nextFocusedElement)
+  ) {
+    return
+  }
+
+  closeMenu()
 }
 
 const handleViewportResize = (): void => {
@@ -52,12 +59,33 @@ const handleViewportResize = (): void => {
 }
 
 const handleSignOut = async (): Promise<void> => {
-  const signedOut = await authStore.signOut()
+  if (isSigningOut.value) {
+    return
+  }
 
-  if (!signedOut) return
+  isSigningOut.value = true
 
-  closeMenu()
-  await router.replace(ROUTES.LOGIN)
+  try {
+    const signedOut = await authStore.signOut()
+
+    // Supabase SDKは一部の失敗でもローカルセッションを削除するため、
+    // Storeが未認証ならログイン画面への遷移を止めない。
+    if (!signedOut && authStore.isAuthenticated) {
+      return
+    }
+
+    closeMenu()
+
+    try {
+      await router.replace(ROUTES.LOGIN)
+    } catch (error) {
+      console.error('[AppUserMenu] ログアウト後の画面遷移に失敗しました。', error)
+      // 認証済み画面を残さないよう、Routerで遷移できない場合だけページ遷移へフォールバックする。
+      window.location.replace(ROUTES.LOGIN)
+    }
+  } finally {
+    isSigningOut.value = false
+  }
 }
 
 watch(
@@ -128,14 +156,28 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
+      <AppAlert
+        v-if="authStore.errorMessage && authStore.isAuthenticated"
+        id="user-menu-sign-out-error"
+        class="mt-3"
+      >
+        {{ authStore.errorMessage }}
+      </AppAlert>
+
       <div class="mt-3 border-t border-app-border pt-3">
         <button
           type="button"
           class="flex min-h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-app-surface px-3 text-sm font-bold text-slate-700 transition hover:border-red-200 hover:bg-error-light hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border"
-          :disabled="authStore.isLoading"
+          :disabled="isSigningOut"
+          :aria-busy="isSigningOut"
+          :aria-describedby="
+            authStore.errorMessage && authStore.isAuthenticated
+              ? 'user-menu-sign-out-error'
+              : undefined
+          "
           @click="handleSignOut"
         >
-          ログアウト
+          {{ isSigningOut ? 'ログアウト中...' : 'ログアウト' }}
         </button>
       </div>
     </div>
