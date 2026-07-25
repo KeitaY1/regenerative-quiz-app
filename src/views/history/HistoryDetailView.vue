@@ -11,6 +11,7 @@ import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
+import AppMarkdown from '@/components/common/AppMarkdown.vue'
 import AppModal from '@/components/common/AppModal.vue'
 import { CHOICE_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
@@ -473,9 +474,7 @@ onMounted(async () => {
           <section class="border-t border-slate-200 pt-5">
             <h3 class="app-section-title">解説</h3>
 
-            <p class="app-body-text mt-3">
-              {{ selectedItem.question.explanation }}
-            </p>
+            <AppMarkdown class="mt-3" :content="selectedItem.question.explanation" />
           </section>
 
           <section

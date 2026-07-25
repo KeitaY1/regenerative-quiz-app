@@ -1,0 +1,61 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 640"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="640" rx="28" fill="#ffffff" />
+  <text x="380" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">幹細胞ニッチ＝周囲を含む局所環境</text>
+
+  <g id="extracellular-matrix">
+    <path d="M 118 410 C 214 370, 292 446, 386 402 C 472 362, 550 428, 650 388" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+    <path d="M 118 446 C 220 408, 302 478, 398 438 C 486 400, 566 466, 650 426" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round" />
+    <text x="590" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#475569">細胞外基質</text>
+  </g>
+
+  <g id="central-stem-cell">
+    <circle cx="380" cy="306" r="88" fill="#ccfbf1" stroke="#0f766e" stroke-width="5" />
+    <circle cx="380" cy="306" r="30" fill="#ffffff" stroke="#0f766e" stroke-width="4" />
+    <text x="380" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">幹細胞</text>
+  </g>
+
+  <g id="neighboring-cells">
+    <circle cx="132" cy="194" r="54" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+    <circle cx="132" cy="194" r="17" fill="#ffffff" stroke="#d97706" stroke-width="3" />
+    <text x="132" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f172a">周囲の細胞</text>
+    <path d="M 188 216 C 246 240, 272 254, 294 270" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-in)" />
+  </g>
+
+  <g id="secreted-signals">
+    <circle cx="604" cy="178" r="13" fill="#d97706" />
+    <circle cx="646" cy="218" r="11" fill="#d97706" />
+    <circle cx="584" cy="238" r="9" fill="#d97706" />
+    <text x="604" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#92400e">分泌因子</text>
+    <path d="M 574 240 C 528 260, 498 276, 470 286" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-in)" />
+  </g>
+
+  <g id="physical-signals">
+    <rect x="282" y="86" width="196" height="70" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="3" />
+    <path d="M 324 121 H 436" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+    <path d="M 324 121 L 348 104 M 324 121 L 348 138 M 436 121 L 412 104 M 436 121 L 412 138" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+    <text x="380" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#334155">物理的刺激</text>
+    <path d="M 380 196 V 208" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-in)" />
+  </g>
+
+  <g id="cell-fate-balance">
+    <path d="M 380 398 V 514" stroke="#475569" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-out)" />
+    <rect x="112" y="520" width="536" height="84" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <text x="380" y="554" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f172a">自己複製・休止・分化のバランスに影響</text>
+    <text x="380" y="586" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">一つの要因だけで運命が決まるわけではない</text>
+  </g>
+</svg>

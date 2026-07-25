@@ -3,8 +3,11 @@
 import { computed } from 'vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
+import AppMarkdown from '@/components/common/AppMarkdown.vue'
 import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
+import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getDifficultyLabel, getThemeLabel } from '@/constants/quiz'
+import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
 import type { Question } from '@/types/question'
 import type { QuizAnswer } from '@/types/quiz'
 
@@ -19,6 +22,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   next: []
 }>()
+
+const questionId = computed(() => props.question.id)
+const { questionDiagram } = useQuestionDiagram(questionId)
 
 // 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
 const wrongChoiceItems = computed(() => {
@@ -134,10 +140,14 @@ const wrongChoiceItems = computed(() => {
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
         <h3 class="app-section-title">解説</h3>
 
-        <p class="app-body-text mt-3 tracking-normal">
-          {{ props.question.explanation }}
-        </p>
+        <AppMarkdown class="mt-3" :content="props.question.explanation" />
       </section>
+
+      <QuestionDiagram
+        v-if="questionDiagram"
+        :key="questionDiagram.imagePath"
+        :diagram="questionDiagram"
+      />
 
       <!-- 他選択肢 -->
       <section

@@ -1,0 +1,66 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 680"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="680" rx="28" fill="#ffffff" />
+  <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">細胞系譜は「どの細胞へつながるか」を示す</text>
+
+  <g id="hematopoietic-stem-cell">
+    <circle cx="380" cy="142" r="64" fill="#ccfbf1" stroke="#0f766e" stroke-width="5" />
+    <circle cx="380" cy="142" r="22" fill="#ffffff" stroke="#0f766e" stroke-width="3" />
+    <text x="380" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">造血幹細胞</text>
+  </g>
+
+  <g id="lineage-branches" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round">
+    <path d="M 380 248 V 282" marker-end="url(#arrow)" />
+    <path d="M 380 324 C 290 348, 212 358, 142 396" marker-end="url(#arrow)" />
+    <path d="M 380 324 V 396" marker-end="url(#arrow)" />
+    <path d="M 380 324 C 470 348, 548 358, 618 396" marker-end="url(#arrow)" />
+  </g>
+
+  <g id="progenitor-cells">
+    <rect x="252" y="282" width="256" height="72" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+    <text x="380" y="327" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#92400e">複数の前駆細胞群</text>
+  </g>
+
+  <g id="red-blood-cell-branch">
+    <rect x="42" y="418" width="200" height="160" rx="22" fill="#fff7ed" stroke="#d97706" stroke-width="3" />
+    <g fill="#fee2e2" stroke="#dc2626" stroke-width="4">
+      <circle cx="112" cy="486" r="30" />
+      <circle cx="172" cy="506" r="30" />
+    </g>
+    <circle cx="112" cy="486" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="3" />
+    <circle cx="172" cy="506" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="3" />
+    <text x="142" y="554" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">赤血球</text>
+  </g>
+
+  <g id="white-blood-cell-branch">
+    <rect x="280" y="418" width="200" height="160" rx="22" fill="#f0fdfa" stroke="#0f766e" stroke-width="3" />
+    <circle cx="350" cy="490" r="34" fill="#ccfbf1" stroke="#0f766e" stroke-width="4" />
+    <path d="M 338 480 C 348 462, 370 476, 362 496 C 354 516, 330 504, 338 480 Z" fill="#ffffff" stroke="#0f766e" stroke-width="3" />
+    <circle cx="414" cy="500" r="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="4" />
+    <text x="380" y="554" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">白血球</text>
+  </g>
+
+  <g id="platelet-branch">
+    <rect x="518" y="418" width="200" height="160" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <g fill="#e2e8f0" stroke="#475569" stroke-width="3">
+      <ellipse cx="578" cy="486" rx="24" ry="14" transform="rotate(-18 578 486)" />
+      <ellipse cx="638" cy="480" rx="24" ry="14" transform="rotate(18 638 480)" />
+      <ellipse cx="608" cy="520" rx="24" ry="14" />
+    </g>
+    <text x="618" y="554" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">血小板</text>
+  </g>
+
+  <text x="380" y="626" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">造血系譜の一例。実際の分化には</text>
+  <text x="380" y="656" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">さらに複数の段階と分岐がある</text>
+</svg>
