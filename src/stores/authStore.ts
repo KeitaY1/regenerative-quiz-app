@@ -12,6 +12,7 @@ import {
   authService,
   type AuthSubscription,
 } from '@/services/auth/authService'
+import { inProgressQuizRepository } from '@/services/quiz/inProgressQuizRepository'
 import type {
   PasswordResetInput,
   SignInInput,
@@ -94,6 +95,14 @@ export const useAuthStore = defineStore(
     const setSession = (
       nextSession: Session | null,
     ): void => {
+      const previousUserId = user.value?.id ?? null
+      const nextUserId = nextSession?.user.id ?? null
+
+      if (previousUserId && previousUserId !== nextUserId) {
+        // タブ内の進行状況を別ユーザーへ引き継がず、ログアウト時にも残さない。
+        inProgressQuizRepository.remove()
+      }
+
       session.value = nextSession
       user.value = nextSession?.user ?? null
     }

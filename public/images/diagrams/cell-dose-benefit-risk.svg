@@ -1,0 +1,70 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 560"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="560" rx="28" fill="#ffffff" />
+  <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">細胞数は「多いほどよい」とは限らない</text>
+
+  <path d="M 96 104 H 664" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" />
+  <text x="380" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">投与する細胞数</text>
+
+  <g id="low-dose">
+    <rect x="32" y="136" width="212" height="310" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <text x="138" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#334155">少なすぎる場合</text>
+
+    <g fill="#e2e8f0" stroke="#475569" stroke-width="3">
+      <circle cx="104" cy="246" r="20" />
+      <circle cx="154" cy="246" r="20" />
+      <circle cx="129" cy="292" r="20" />
+    </g>
+
+    <path d="M 82 344 H 194" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" />
+    <text x="138" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#334155">期待する作用が</text>
+    <text x="138" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#334155">得にくい可能性</text>
+  </g>
+
+  <g id="evaluated-dose">
+    <rect x="274" y="124" width="212" height="334" rx="22" fill="#f0fdfa" stroke="#0f766e" stroke-width="5" />
+    <text x="380" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f766e">検討された範囲</text>
+
+    <g fill="#ccfbf1" stroke="#0f766e" stroke-width="3">
+      <circle cx="330" cy="236" r="19" />
+      <circle cx="380" cy="226" r="19" />
+      <circle cx="430" cy="236" r="19" />
+      <circle cx="346" cy="282" r="19" />
+      <circle cx="400" cy="282" r="19" />
+    </g>
+
+    <path d="M 326 340 L 365 379 L 438 306" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="380" y="422" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#0f172a">有効性と安全性を</text>
+    <text x="380" y="450" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#0f172a">両方から評価</text>
+  </g>
+
+  <g id="high-dose">
+    <rect x="516" y="136" width="212" height="310" rx="22" fill="#fff7ed" stroke="#d97706" stroke-width="3" />
+    <text x="622" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#92400e">多すぎる場合</text>
+
+    <g fill="#fef3c7" stroke="#d97706" stroke-width="3">
+      <circle cx="582" cy="234" r="23" />
+      <circle cx="622" cy="226" r="23" />
+      <circle cx="662" cy="238" r="23" />
+      <circle cx="594" cy="274" r="23" />
+      <circle cx="638" cy="276" r="23" />
+    </g>
+
+    <path d="M 570 330 C 604 306, 644 306, 678 330" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+    <text x="622" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" font-weight="700" fill="#92400e">凝集・局所反応</text>
+    <text x="622" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" font-weight="700" fill="#92400e">などの可能性を評価</text>
+  </g>
+
+  <text x="380" y="512" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">適切な範囲は、製品・投与部位・投与方法によって異なる</text>
+</svg>

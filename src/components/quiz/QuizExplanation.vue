@@ -1,10 +1,17 @@
 <script setup lang="ts">
-/* 採点済み回答と同じQuestionから、選択肢本文・正解・解説をまとめて表示する。 */
-import { computed } from 'vue'
+/*
+ * 採点済みQuestionを基準に、正誤、Markdown解説、任意図解、誤答解説を表示する。
+ * 図解取得とMarkdown解析は専用層へ委譲し、このコンポーネントは表示順と開閉状態だけを担う。
+ */
+import { computed, ref, watch } from 'vue'
+import AppAccordion from '@/components/common/AppAccordion.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
+import AppMarkdown from '@/components/common/AppMarkdown.vue'
 import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
+import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getDifficultyLabel, getThemeLabel } from '@/constants/quiz'
+import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
 import type { Question } from '@/types/question'
 import type { QuizAnswer } from '@/types/quiz'
 
@@ -14,24 +21,65 @@ const props = defineProps<{
   currentNumber: number
   total: number
   isLast: boolean
+  isReviewAdditionConfirmed: boolean
 }>()
 
 const emit = defineEmits<{
   next: []
 }>()
 
+const questionId = computed(() => props.question.id)
+const { questionDiagram } = useQuestionDiagram(questionId)
+const isDiagramOpen = ref(false)
+const areWrongChoicesOpen = ref(false)
+const failedDiagramPath = ref<string | null>(null)
+
+// 同じViewインスタンスで問題だけが変わっても、前問の開閉・画像失敗状態を引き継がない。
+watch(questionId, () => {
+  isDiagramOpen.value = false
+  areWrongChoicesOpen.value = false
+  failedDiagramPath.value = null
+})
+
 // 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
 const wrongChoiceItems = computed(() => {
-  return CHOICE_LABELS.map((label, index) => {
+  return CHOICE_LABELS.flatMap((label, index) => {
+    const text = props.question.wrongChoiceExplanation?.[label]
+
+    if (index === props.question.answerIndex || typeof text !== 'string' || !text.trim()) {
+      return []
+    }
+
     return {
       label,
-      text: props.question.wrongChoiceExplanation?.[label],
-      isCorrectChoice: index === props.question.answerIndex,
+      text,
     }
-  }).filter((item) => {
-    return !item.isCorrectChoice && item.text
   })
 })
+
+const diagramPanelId = computed(() => {
+  return `question-diagram-${props.question.id}`
+})
+
+const displayedDiagram = computed(() => {
+  const diagram = questionDiagram.value
+
+  // 読込に失敗した画像は再描画ループを避け、図解のない問題と同じ表示へ戻す。
+  if (!diagram || diagram.imagePath === failedDiagramPath.value) {
+    return null
+  }
+
+  return diagram
+})
+
+const wrongChoicesPanelId = computed(() => {
+  return `wrong-choice-explanations-${props.question.id}`
+})
+
+const handleDiagramError = (): void => {
+  failedDiagramPath.value = displayedDiagram.value?.imagePath ?? null
+  isDiagramOpen.value = false
+}
 </script>
 
 <template>
@@ -134,58 +182,74 @@ const wrongChoiceItems = computed(() => {
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
         <h3 class="app-section-title">解説</h3>
 
-        <p class="app-body-text mt-3 tracking-normal">
-          {{ props.question.explanation }}
-        </p>
+        <AppMarkdown class="mt-3" :content="props.question.explanation" />
       </section>
 
-      <!-- 他選択肢 -->
       <section
-        v-if="wrongChoiceItems.length > 0"
+        v-if="displayedDiagram || wrongChoiceItems.length > 0"
         class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6"
       >
-        <h3 class="app-section-title">他の選択肢について</h3>
-
-        <div class="mt-3 divide-y divide-slate-100">
-          <p
-            v-for="item in wrongChoiceItems"
-            :key="item.label"
-            class="app-body-text flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+        <div class="space-y-3">
+          <AppAccordion
+            v-if="displayedDiagram"
+            v-model:open="isDiagramOpen"
+            :label="isDiagramOpen ? '図解を閉じる' : '図解を見る'"
+            :control-id="diagramPanelId"
           >
-            <span
-              class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
-            >
-              {{ item.label }}
-            </span>
+            <QuestionDiagram
+              :key="displayedDiagram.imagePath"
+              :diagram="displayedDiagram"
+              embedded
+              @error="handleDiagramError"
+            />
+          </AppAccordion>
 
-            <span class="min-w-0 wrap-break-word">{{ item.text }}</span>
-          </p>
+          <AppAccordion
+            v-if="wrongChoiceItems.length > 0"
+            v-model:open="areWrongChoicesOpen"
+            label="他の選択肢について"
+            :control-id="wrongChoicesPanelId"
+          >
+            <div class="divide-y divide-slate-100">
+              <div
+                v-for="item in wrongChoiceItems"
+                :key="item.label"
+                class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+              >
+                <span
+                  class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
+                >
+                  {{ item.label }}
+                </span>
+
+                <AppMarkdown class="flex-1" :content="item.text" />
+              </div>
+            </div>
+          </AppAccordion>
         </div>
       </section>
     </section>
 
-    <!-- 不正解時の復習機能通知 -->
-    <div
-      v-if="!props.answer.isCorrect"
-      class="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900"
+    <p
+      v-if="!props.answer.isCorrect && props.isReviewAdditionConfirmed"
+      class="flex items-center gap-2 text-sm leading-6 font-normal text-app-muted"
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        class="size-5 shrink-0 text-warning"
+        class="size-4 shrink-0"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.8"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <path d="M12 3v12" />
-        <path d="m8 11 4 4 4-4" />
-        <path d="M5 21h14" />
+        <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+        <path d="M20 4v7h-7" />
       </svg>
 
-      この問題は「今日間違えた問題」に追加されます。
-    </div>
+      復習できるよう、「今日間違えた問題」に追加しました。
+    </p>
 
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">

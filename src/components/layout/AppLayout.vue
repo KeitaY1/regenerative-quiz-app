@@ -1,11 +1,15 @@
 <script setup lang="ts">
-/* PC上部ナビゲーションとモバイル下部ナビゲーションを切り替える共通レイアウト。 */
+/*
+ * PC・モバイルのナビゲーションを切り替え、保護画面共通の復元モーダルも配置する。
+ * 各Viewが復元判定中で未描画でも、モーダルをルート横断で提示できる構成にする。
+ */
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppBottomNavigation from '@/components/layout/AppBottomNavigation.vue'
 import AppMobileHeader from '@/components/layout/AppMobileHeader.vue'
 import AppQuizSessionHeader from '@/components/layout/AppQuizSessionHeader.vue'
 import AppTopHeader from '@/components/layout/AppTopHeader.vue'
+import QuizResumeModal from '@/components/quiz/QuizResumeModal.vue'
 import { ROUTES } from '@/router/routes'
 
 const route = useRoute()
@@ -30,5 +34,7 @@ const isQuizSessionRoute = computed(() => {
     </main>
 
     <AppBottomNavigation v-if="!isQuizSessionRoute" />
+
+    <QuizResumeModal />
   </div>
 </template>

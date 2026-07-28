@@ -32,7 +32,7 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
       -->
       <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
-        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+        <WeeklyAnswerCountCard class="w-full sm:w-auto" />
       </header>
 
       <AppAlert v-if="quizStore.errorMessage" class="mb-4">

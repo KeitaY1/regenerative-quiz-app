@@ -1,0 +1,71 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 610"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="610" rx="28" fill="#ffffff" />
+  <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">二次元は平面、三次元は立体構造で培養する</text>
+
+  <g id="two-dimensional-culture">
+    <rect x="30" y="82" width="334" height="426" rx="24" fill="#f0fdfa" stroke="#5eead4" stroke-width="3" />
+    <text x="197" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f766e">二次元培養</text>
+
+    <path d="M 72 214 V 342 Q 72 374 104 374 H 290 Q 322 374 322 342 V 214" fill="#ffffff" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 74 284 H 320 V 342 Q 320 372 290 372 H 104 Q 74 372 74 342 Z" fill="#e0f2fe" />
+
+    <g id="monolayer" fill="#ccfbf1" stroke="#0f766e" stroke-width="3">
+      <ellipse cx="112" cy="344" rx="27" ry="13" />
+      <ellipse cx="168" cy="344" rx="27" ry="13" />
+      <ellipse cx="224" cy="344" rx="27" ry="13" />
+      <ellipse cx="280" cy="344" rx="27" ry="13" />
+    </g>
+
+    <path d="M 197 408 V 382" stroke="#0f766e" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <text x="197" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f172a">平面上の単層</text>
+    <text x="197" y="472" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">観察・回収が</text>
+    <text x="197" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">比較的しやすい</text>
+  </g>
+
+  <g id="three-dimensional-culture">
+    <rect x="396" y="82" width="334" height="426" rx="24" fill="#fff7ed" stroke="#d97706" stroke-width="3" />
+    <text x="563" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#92400e">三次元培養</text>
+
+    <g id="spheroid">
+      <circle cx="563" cy="288" r="108" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+      <g fill="#fde68a" stroke="#d97706" stroke-width="2.5">
+        <circle cx="508" cy="238" r="22" />
+        <circle cx="558" cy="224" r="22" />
+        <circle cx="608" cy="244" r="22" />
+        <circle cx="492" cy="292" r="22" />
+        <circle cx="545" cy="278" r="22" />
+        <circle cx="598" cy="290" r="22" />
+        <circle cx="626" cy="328" r="22" />
+        <circle cx="520" cy="334" r="22" />
+        <circle cx="570" cy="338" r="22" />
+      </g>
+      <circle cx="563" cy="288" r="38" fill="#fed7aa" stroke="#c2410c" stroke-width="3" />
+      <text x="563" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#7c2d12">内部</text>
+    </g>
+
+    <path d="M 700 208 C 666 222, 650 240, 634 256" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)" />
+    <path d="M 700 368 C 666 354, 650 338, 634 320" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)" />
+    <text x="686" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#0f766e">酸素・栄養</text>
+
+    <text x="563" y="438" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f172a">立体的な細胞間相互作用</text>
+    <text x="563" y="472" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#334155">内部に酸素・栄養の</text>
+    <text x="563" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#334155">勾配が生じる場合も</text>
+  </g>
+
+  <g id="model-limit">
+    <rect x="64" y="530" width="632" height="54" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="380" y="565" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#64748b">三次元培養も、生体組織を完全に再現するものではない</text>
+  </g>
+</svg>

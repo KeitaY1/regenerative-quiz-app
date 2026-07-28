@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * Teleport先でも背景へフォーカスを逃がさず、開閉前後のフォーカスとスクロールを復元する。
+ * dismissible=falseは、利用者が選択するまで閉じられない確認フローで使用する。
+ */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = withDefaults(
@@ -6,9 +10,11 @@ const props = withDefaults(
     open: boolean
     titleId: string
     size?: 'md' | 'lg' | 'xl'
+    dismissible?: boolean
   }>(),
   {
     size: 'lg',
+    dismissible: true,
   },
 )
 
@@ -43,9 +49,14 @@ const getFocusableElements = (): HTMLElement[] => {
 }
 
 const handleKeydown = (event: KeyboardEvent): void => {
+  // 閉じられない確認モーダルでもEscapeの既定動作は抑止し、意図しない回避を防ぐ。
   if (event.key === 'Escape') {
     event.preventDefault()
-    emit('close')
+
+    if (props.dismissible) {
+      emit('close')
+    }
+
     return
   }
 
@@ -74,6 +85,7 @@ const handleKeydown = (event: KeyboardEvent): void => {
 }
 
 const activateModal = async (): Promise<void> => {
+  // 閉じた後に操作位置を失わないよう、表示前のフォーカスと背景スクロール設定を保存する。
   previouslyFocusedElement =
     document.activeElement instanceof HTMLElement ? document.activeElement : null
   previousBodyOverflow = document.body.style.overflow
@@ -81,7 +93,11 @@ const activateModal = async (): Promise<void> => {
   window.addEventListener('keydown', handleKeydown)
 
   await nextTick()
-  closeButtonRef.value?.focus()
+
+  // 閉じるボタンがない場合は最初の操作へ移し、確認フローをキーボードだけでも開始できるようにする。
+  const initialFocusTarget = closeButtonRef.value ?? getFocusableElements()[0] ?? dialogRef.value
+
+  initialFocusTarget?.focus()
 }
 
 const deactivateModal = (): void => {
@@ -109,6 +125,12 @@ watch(
 onBeforeUnmount(() => {
   deactivateModal()
 })
+
+const handleBackdropClick = (): void => {
+  if (props.dismissible) {
+    emit('close')
+  }
+}
 </script>
 
 <template>
@@ -117,7 +139,7 @@ onBeforeUnmount(() => {
       v-if="props.open"
       class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
       role="presentation"
-      @click.self="emit('close')"
+      @click.self="handleBackdropClick"
     >
       <section
         ref="dialogRef"
@@ -136,6 +158,7 @@ onBeforeUnmount(() => {
           </div>
 
           <button
+            v-if="props.dismissible"
             ref="closeButtonRef"
             type="button"
             class="flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl text-app-muted transition hover:bg-slate-100 hover:text-app-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

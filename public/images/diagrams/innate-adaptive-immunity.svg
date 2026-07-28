@@ -1,0 +1,57 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 440"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="640" height="440" rx="24" fill="#ffffff" />
+  <text x="320" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" fill="#334155">二つの仕組みが役割を分けながら連携する</text>
+
+  <g id="innate-immunity">
+    <rect x="28" y="72" width="246" height="260" rx="22" fill="#f0fdfa" stroke="#0f766e" stroke-width="4" />
+    <circle cx="74" cy="118" r="24" fill="#ccfbf1" stroke="#0f766e" stroke-width="3" />
+    <path d="M 62 118 L 71 127 L 88 108" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="151" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#0f172a">自然免疫</text>
+
+    <text x="52" y="174" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#0f766e">比較的速い初期防御</text>
+    <text x="52" y="215" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• 共通する特徴を認識</text>
+    <text x="52" y="250" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• 損傷の信号にも応答</text>
+    <text x="52" y="285" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• 好中球・マクロファージ等</text>
+  </g>
+
+  <g id="adaptive-immunity">
+    <rect x="366" y="72" width="246" height="260" rx="22" fill="#f8fafc" stroke="#475569" stroke-width="4" />
+    <path d="M 414 94 C 388 111, 395 143, 414 151 C 433 143, 440 111, 414 94 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3" />
+    <text x="489" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#0f172a">獲得免疫</text>
+
+    <text x="390" y="174" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#334155">抗原特異性</text>
+    <text x="390" y="215" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• T細胞・B細胞が担う</text>
+    <text x="390" y="250" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• 初回応答には時間が必要</text>
+    <text x="390" y="285" font-family="system-ui, sans-serif" font-size="18" fill="#334155">• 免疫記憶を形成</text>
+  </g>
+
+  <g id="immune-crosstalk">
+    <path d="M 282 151 H 354" stroke="#0f766e" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <text x="318" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f766e">抗原提示</text>
+
+    <path d="M 354 253 H 282" stroke="#475569" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-slate)" />
+    <text x="318" y="282" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#475569">抗体・情報伝達</text>
+  </g>
+
+  <g id="shared-outcome">
+    <path d="M 151 344 C 204 386, 246 394, 296 394" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <path d="M 489 344 C 436 386, 394 394, 344 394" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-slate)" />
+    <rect x="296" y="370" width="48" height="48" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+    <text x="320" y="401" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#92400e">防御</text>
+  </g>
+</svg>

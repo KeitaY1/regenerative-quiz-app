@@ -1,0 +1,67 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 460"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="640" height="460" rx="24" fill="#ffffff" />
+
+  <g id="autologous-row">
+    <rect x="26" y="48" width="588" height="154" rx="20" fill="#f0fdfa" stroke="#5eead4" stroke-width="3" />
+    <text x="52" y="82" font-family="system-ui, sans-serif" font-size="23" font-weight="700" fill="#0f766e">自家細胞</text>
+
+    <g id="autologous-patient-source">
+      <circle cx="112" cy="130" r="28" fill="#ccfbf1" stroke="#0f766e" stroke-width="3" />
+      <path d="M 76 184 C 82 150, 142 150, 148 184" fill="#ccfbf1" stroke="#0f766e" stroke-width="3" />
+      <text x="112" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">患者本人</text>
+    </g>
+
+    <path d="M 166 138 H 258" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <text x="212" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#334155">採取</text>
+
+    <rect x="278" y="105" width="118" height="64" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="3" />
+    <text x="337" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a">加工・培養</text>
+
+    <path d="M 410 138 H 500" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <text x="455" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#334155">戻す</text>
+
+    <circle cx="550" cy="138" r="32" fill="#ccfbf1" stroke="#0f766e" stroke-width="4" />
+    <text x="550" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">同じ人</text>
+  </g>
+
+  <g id="allogeneic-row">
+    <rect x="26" y="222" width="588" height="154" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <text x="52" y="256" font-family="system-ui, sans-serif" font-size="23" font-weight="700" fill="#334155">他家細胞</text>
+
+    <g id="allogeneic-donor">
+      <circle cx="112" cy="304" r="28" fill="#e2e8f0" stroke="#475569" stroke-width="3" />
+      <path d="M 76 358 C 82 324, 142 324, 148 358" fill="#e2e8f0" stroke="#475569" stroke-width="3" />
+      <text x="112" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">ドナー</text>
+    </g>
+
+    <path d="M 166 312 H 258" stroke="#475569" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-slate)" />
+    <text x="212" y="299" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#334155">採取</text>
+
+    <rect x="278" y="279" width="118" height="64" rx="14" fill="#ffffff" stroke="#475569" stroke-width="3" />
+    <text x="337" y="318" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a">加工・培養</text>
+
+    <path d="M 410 312 H 500" stroke="#475569" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-slate)" />
+    <text x="455" y="299" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#334155">届ける</text>
+
+    <circle cx="550" cy="312" r="32" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+    <text x="550" y="318" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">患者</text>
+  </g>
+
+  <text x="320" y="422" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0f172a">どちらも製品に応じた品質・安全性の評価が必要</text>
+  <text x="320" y="448" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#64748b">由来の違いにより、免疫・供給・管理の観点が変わる</text>
+</svg>

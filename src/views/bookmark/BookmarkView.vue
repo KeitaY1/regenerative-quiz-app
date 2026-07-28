@@ -28,7 +28,7 @@ type BookmarkDisplayItem = BookmarkItem & {
 }
 
 // 1ページの表示件数。絞り込み結果全体からこの単位で切り出す。
-const PAGE_SIZE = 4
+const PAGE_SIZE = 10
 
 const router = useRouter()
 const bookmarkStore = useBookmarkStore()
@@ -268,7 +268,7 @@ const selectedDifficultyLabel = computed(() => {
       <!-- ページヘッダー -->
       <header class="mb-7 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <PageHeader title="ブックマーク" description="あとで見返したい問題を確認できます。" />
-        <WeeklyAnswerCountCard :count="156" class="w-full sm:w-auto" />
+        <WeeklyAnswerCountCard class="w-full sm:w-auto" />
       </header>
 
       <!-- ブックマーク一覧全体 -->

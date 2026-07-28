@@ -1,6 +1,6 @@
 /*
  * 問題カタログと進行中のクイズセッションを管理するStore。
- * 問題取得・絞り込みはServiceへ委譲し、View間で現在問題・回答・進捗を共有する。
+ * 問題取得はService、タブ内保存はRepositoryへ委譲し、View間で現在問題・回答・進捗を共有する。
  */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
@@ -9,7 +9,14 @@ import {
   loadAllQuestions,
   pickQuestions,
 } from '@/services/quiz/questionService'
+import { inProgressQuizRepository } from '@/services/quiz/inProgressQuizRepository'
 import { createQuizSummary } from '@/services/quiz/quizResultService'
+import { useAuthStore } from '@/stores/authStore'
+import {
+  IN_PROGRESS_QUIZ_VERSION,
+  type InProgressQuizSnapshot,
+  type QuizSessionScreen,
+} from '@/types/inProgressQuiz'
 import type { Question } from '@/types/question'
 import type {
   QuizAnswer,
@@ -27,6 +34,8 @@ const DEFAULT_CONFIG: QuizStartConfig = {
 }
 
 export const useQuizStore = defineStore('quiz', () => {
+  const authStore = useAuthStore()
+
   // APIまたはIndexedDBから取得した現在公開中の問題カタログ。
   const allQuestions = ref<Question[]>([])
 
@@ -36,6 +45,91 @@ export const useQuizStore = defineStore('quiz', () => {
   const isLoading = ref(false)
 
   const errorMessage = ref('')
+
+  const currentScreen = ref<QuizSessionScreen>('question')
+
+  const recoverableQuiz = ref<InProgressQuizSnapshot | null>(null)
+
+  const isRecoveryPromptVisible = ref(false)
+
+  const isSessionHistorySaved = ref(false)
+
+  // Store内部を丸ごと保存せず、同じ問題順とrevisionを再現する値だけを保存用型へ複製する。
+  const createInProgressSnapshot = (): InProgressQuizSnapshot | null => {
+    const currentSession = session.value
+    const userId = authStore.user?.id
+
+    if (!currentSession || currentSession.isCompleted || !userId) {
+      return null
+    }
+
+    return {
+      version: IN_PROGRESS_QUIZ_VERSION,
+      userId,
+      savedAt: new Date().toISOString(),
+      screen: currentScreen.value,
+      session: {
+        id: currentSession.id,
+        mode: currentSession.mode,
+        startedAt: currentSession.startedAt,
+        config: { ...currentSession.config },
+        questions: currentSession.questions.map((question) => ({
+          ...question,
+          choices: [...question.choices],
+          ...(question.wrongChoiceExplanation
+            ? {
+                wrongChoiceExplanation: {
+                  ...question.wrongChoiceExplanation,
+                },
+              }
+            : {}),
+        })),
+        answers: currentSession.answers.map((answer) => ({ ...answer })),
+        currentIndex: currentSession.currentIndex,
+        selectedAnswerIndex: currentSession.selectedAnswerIndex,
+      },
+    }
+  }
+
+  const persistInProgressQuiz = (): boolean => {
+    const snapshot = createInProgressSnapshot()
+
+    if (!snapshot) {
+      return false
+    }
+
+    const isSaved = inProgressQuizRepository.save(snapshot)
+
+    if (isSaved) {
+      recoverableQuiz.value = snapshot
+    }
+
+    return isSaved
+  }
+
+  const beginSession = (nextSession: QuizSession): void => {
+    // 前セッションの画面・確認・履歴保存状態を、新しい出題へ持ち越さない。
+    session.value = nextSession
+    currentScreen.value = 'question'
+    isRecoveryPromptVisible.value = false
+    isSessionHistorySaved.value = false
+    persistInProgressQuiz()
+  }
+
+  const shouldRequestRecoveryBeforeStarting = (): boolean => {
+    if (session.value && !session.value.isCompleted) {
+      persistInProgressQuiz()
+    }
+
+    // 新しい開始操作で既存スナップショットを上書きする前に、利用者へ選択を委ねる。
+    if (!recoverableQuiz.value) {
+      return false
+    }
+
+    errorMessage.value = ''
+    isRecoveryPromptVisible.value = true
+    return true
+  }
 
   /** 問題が未読込の場合だけRepository経由でカタログを準備する。 */
   const ensureQuestionsLoaded = async (): Promise<void> => {
@@ -62,8 +156,7 @@ export const useQuizStore = defineStore('quiz', () => {
     }
   }
 
-  /** 選択条件で候補を絞り、指定件数をランダムに選んで通常クイズを開始する。 */
-  const startQuiz = async (config: QuizStartConfig): Promise<boolean> => {
+  const startQuizWithoutRecoveryCheck = async (config: QuizStartConfig): Promise<boolean> => {
     errorMessage.value = ''
 
     try {
@@ -85,7 +178,7 @@ export const useQuizStore = defineStore('quiz', () => {
       return false
     }
 
-    session.value = {
+    beginSession({
       id: createId('session'),
       mode: 'normal',
       startedAt: new Date().toISOString(),
@@ -95,13 +188,12 @@ export const useQuizStore = defineStore('quiz', () => {
       currentIndex: 0,
       selectedAnswerIndex: null,
       isCompleted: false,
-    }
+    })
 
     return true
   }
 
-  /** 履歴・ブックマーク等が指定した問題IDだけで復習セッションを開始する。 */
-  const startReviewQuiz = async (
+  const startReviewQuizWithoutRecoveryCheck = async (
     questionIds: number[],
     mode: QuizMode = 'review',
   ): Promise<boolean> => {
@@ -123,7 +215,7 @@ export const useQuizStore = defineStore('quiz', () => {
       return false
     }
 
-    session.value = {
+    beginSession({
       id: createId('session'),
       mode,
       startedAt: new Date().toISOString(),
@@ -136,9 +228,30 @@ export const useQuizStore = defineStore('quiz', () => {
       currentIndex: 0,
       selectedAnswerIndex: null,
       isCompleted: false,
-    }
+    })
 
     return true
+  }
+
+  /** 選択条件で候補を絞り、指定件数をランダムに選んで通常クイズを開始する。 */
+  const startQuiz = async (config: QuizStartConfig): Promise<boolean> => {
+    if (shouldRequestRecoveryBeforeStarting()) {
+      return false
+    }
+
+    return startQuizWithoutRecoveryCheck(config)
+  }
+
+  /** 履歴・ブックマーク等が指定した問題IDだけで復習セッションを開始する。 */
+  const startReviewQuiz = async (
+    questionIds: number[],
+    mode: QuizMode = 'review',
+  ): Promise<boolean> => {
+    if (shouldRequestRecoveryBeforeStarting()) {
+      return false
+    }
+
+    return startReviewQuizWithoutRecoveryCheck(questionIds, mode)
   }
 
   // currentIndexを唯一の基準として、クイズ画面と解説画面へ同じ問題を公開する。
@@ -189,6 +302,8 @@ export const useQuizStore = defineStore('quiz', () => {
     () => session.value?.selectedAnswerIndex ?? null,
   )
 
+  const hasRecoverableQuiz = computed(() => recoverableQuiz.value !== null)
+
   // 完了済みセッションだけを結果画面用Summaryへ変換する。
   const summary = computed<QuizSummary | null>(() => {
     if (!session.value || !session.value.isCompleted) {
@@ -199,14 +314,25 @@ export const useQuizStore = defineStore('quiz', () => {
   })
 
   const selectAnswer = (index: number): void => {
-    if (!session.value) {
+    // 復元データやイベント引数が不正でも、現在問題の選択状態を壊さない。
+    if (
+      !session.value ||
+      !currentQuestion.value ||
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= currentQuestion.value.choices.length
+    ) {
       return
     }
 
     session.value.selectedAnswerIndex = index
+    persistInProgressQuiz()
   }
 
-  /** 選択中の問題を採点し、問題ID単位で回答を置き換える。 */
+  /**
+   * 選択中の問題を採点し、解説画面の復元に必要な結果をStoreとsessionStorageへ確定する。
+   * 解説復元ではこの結果を再利用するため、回答処理を再実行しない。
+   */
   const answerCurrentQuestion = (): QuizAnswer | null => {
     if (
       !session.value ||
@@ -234,6 +360,9 @@ export const useQuizStore = defineStore('quiz', () => {
       answer,
     ]
 
+    currentScreen.value = 'explanation'
+    persistInProgressQuiz()
+
     return answer
   }
 
@@ -253,6 +382,9 @@ export const useQuizStore = defineStore('quiz', () => {
 
     session.value.selectedAnswerIndex =
       previousAnswer?.selectedAnswerIndex ?? null
+
+    currentScreen.value = 'question'
+    persistInProgressQuiz()
   }
 
   const completeQuiz = (): void => {
@@ -263,11 +395,138 @@ export const useQuizStore = defineStore('quiz', () => {
     session.value.isCompleted = true
 
     session.value.completedAt = new Date().toISOString()
+
+    // 完了後の履歴保存と途中再開を混同しないよう、進行中データは結果画面へ残さない。
+    recoverableQuiz.value = null
+    isRecoveryPromptVisible.value = false
+    isSessionHistorySaved.value = false
+    inProgressQuizRepository.remove()
   }
 
   const resetQuiz = (): void => {
+    // 明示的な終了・ログアウトではメモリとsessionStorageを同時に破棄する。
     session.value = null
+    currentScreen.value = 'question'
+    recoverableQuiz.value = null
+    isRecoveryPromptVisible.value = false
+    isSessionHistorySaved.value = false
     errorMessage.value = ''
+    inProgressQuizRepository.remove()
+  }
+
+  const prepareInProgressQuiz = (userId: string | null): void => {
+    // Repositoryのユーザー照合と検証を通過した候補だけを、モーダル表示可能な状態へ置く。
+    if (!userId || session.value?.isCompleted) {
+      recoverableQuiz.value = null
+      isRecoveryPromptVisible.value = false
+      return
+    }
+
+    const snapshot = inProgressQuizRepository.loadForUser(userId)
+
+    recoverableQuiz.value = snapshot
+    isRecoveryPromptVisible.value = snapshot !== null
+  }
+
+  /**
+   * 保存済みの問題順・回答・表示段階をStoreへ戻し、遷移先だけを呼び出し元へ返す。
+   * 解説状態も採点済み回答から再現するため、answerCurrentQuestionは呼び直さない。
+   */
+  const restoreInProgressQuiz = (): QuizSessionScreen | null => {
+    const userId = authStore.user?.id
+
+    if (!userId) {
+      errorMessage.value = 'ログイン状態を確認できないため、クイズを再開できません。'
+      return null
+    }
+
+    const snapshot = inProgressQuizRepository.loadForUser(userId)
+
+    if (!snapshot) {
+      recoverableQuiz.value = null
+      isRecoveryPromptVisible.value = false
+      errorMessage.value = '保存されていたクイズを復元できませんでした。'
+      return null
+    }
+
+    session.value = {
+      ...snapshot.session,
+      config: { ...snapshot.session.config },
+      questions: snapshot.session.questions.map((question) => ({
+        ...question,
+        choices: [...question.choices],
+        ...(question.wrongChoiceExplanation
+          ? {
+              wrongChoiceExplanation: {
+                ...question.wrongChoiceExplanation,
+              },
+            }
+          : {}),
+      })),
+      answers: snapshot.session.answers.map((answer) => ({ ...answer })),
+      isCompleted: false,
+    }
+    currentScreen.value = snapshot.screen
+    recoverableQuiz.value = snapshot
+    isRecoveryPromptVisible.value = false
+    isSessionHistorySaved.value = false
+    errorMessage.value = ''
+    persistInProgressQuiz()
+
+    return snapshot.screen
+  }
+
+  const restartInProgressQuiz = async (): Promise<boolean> => {
+    const userId = authStore.user?.id
+
+    if (!userId) {
+      errorMessage.value = 'ログイン状態を確認できないため、クイズを開始できません。'
+      return false
+    }
+
+    const snapshot = inProgressQuizRepository.loadForUser(userId)
+
+    if (!snapshot) {
+      recoverableQuiz.value = null
+      isRecoveryPromptVisible.value = false
+      errorMessage.value = '保存されていたクイズを確認できませんでした。'
+      return false
+    }
+
+    // 通常・復習とも既存の開始経路を通し、保存済みセッション自体は巻き戻さない。
+    const started =
+      snapshot.session.mode === 'normal'
+        ? await startQuizWithoutRecoveryCheck(snapshot.session.config)
+        : await startReviewQuizWithoutRecoveryCheck(
+            snapshot.session.questions.map((question) => question.id),
+            snapshot.session.mode,
+          )
+
+    if (!started) {
+      recoverableQuiz.value = snapshot
+      isRecoveryPromptVisible.value = true
+    }
+
+    return started
+  }
+
+  const dismissRecoveryPrompt = (): void => {
+    // 一覧へ戻った後も再開できるよう、モーダル状態だけを閉じて保存データは維持する。
+    isRecoveryPromptVisible.value = false
+    errorMessage.value = ''
+  }
+
+  const showRecoveryPrompt = (): void => {
+    if (recoverableQuiz.value) {
+      isRecoveryPromptVisible.value = true
+    }
+  }
+
+  const markSessionHistorySaved = (): void => {
+    // 復習追加の成功表示は、Netlify Functionへの履歴保存が完了した後だけ許可する。
+    if (session.value?.isCompleted) {
+      isSessionHistorySaved.value = true
+    }
   }
 
   return {
@@ -284,6 +543,11 @@ export const useQuizStore = defineStore('quiz', () => {
     correctCount,
     incorrectCount,
     selectedAnswerIndex,
+    currentScreen,
+    recoverableQuiz,
+    isRecoveryPromptVisible,
+    isSessionHistorySaved,
+    hasRecoverableQuiz,
     summary,
     ensureQuestionsLoaded,
     startQuiz,
@@ -293,5 +557,11 @@ export const useQuizStore = defineStore('quiz', () => {
     goToNextQuestion,
     completeQuiz,
     resetQuiz,
+    prepareInProgressQuiz,
+    restoreInProgressQuiz,
+    restartInProgressQuiz,
+    dismissRecoveryPrompt,
+    showRecoveryPrompt,
+    markSessionHistorySaved,
   }
 })

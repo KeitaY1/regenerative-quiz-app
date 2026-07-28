@@ -1,0 +1,70 @@
+{
+  "6": {
+    "imagePath": "/images/diagrams/autologous-allogeneic.svg",
+    "alt": "自家細胞は患者本人から採取・加工して同じ患者へ戻し、他家細胞はドナーから採取・加工して患者へ届けるという由来の違い"
+  },
+  "7": {
+    "imagePath": "/images/diagrams/stem-cell-self-renewal.svg",
+    "alt": "幹細胞が自己複製によって幹細胞を維持する経路と、前駆細胞を経て成熟細胞へ分化する経路"
+  },
+  "11": {
+    "imagePath": "/images/diagrams/ips-cell-process.svg",
+    "alt": "体細胞へ初期化因子を働かせてiPS細胞を作製し、分化誘導によって目的細胞を得る流れ"
+  },
+  "14": {
+    "imagePath": "/images/diagrams/ips-es-origin-comparison.svg",
+    "alt": "体細胞を初期化して作るiPS細胞と、初期胚の内部細胞塊に由来するES細胞が、異なる由来から共通の多能性へつながる比較"
+  },
+  "22": {
+    "imagePath": "/images/diagrams/cell-dose-benefit-risk.svg",
+    "alt": "投与細胞数が少なすぎる場合と多すぎる場合の懸念を比べ、有効性と安全性の両面から適切な範囲を検討する関係"
+  },
+  "48": {
+    "imagePath": "/images/diagrams/stem-cell-niche.svg",
+    "alt": "幹細胞を中心に、周囲の細胞、分泌因子、細胞外基質、物理的刺激からなる局所環境が細胞の状態へ影響する関係"
+  },
+  "52": {
+    "imagePath": "/images/diagrams/hematopoietic-cell-lineage.svg",
+    "alt": "造血幹細胞から複数の前駆細胞群を経て、赤血球、白血球、血小板などの成熟細胞へ分岐する細胞系譜の一例"
+  },
+  "57": {
+    "imagePath": "/images/diagrams/stem-cell-potency-range.svg",
+    "alt": "iPS細胞やES細胞は多様な細胞系列へ分化し、造血幹細胞などの組織幹細胞は主に特定系列へ分化する範囲の比較"
+  },
+  "84": {
+    "imagePath": "/images/diagrams/disease-specific-ips-model.svg",
+    "alt": "患者の体細胞を初期化して疾患特異的iPS細胞を作り、病気に関係する細胞へ分化させて病態研究や薬剤評価に用いる流れ"
+  },
+  "91": {
+    "imagePath": "/images/diagrams/residual-undifferentiated-cells.svg",
+    "alt": "iPS細胞の分化誘導後に得られる細胞集団へ未分化なiPS細胞が残る場合があり、検出・除去・管理が必要となる関係"
+  },
+  "121": {
+    "imagePath": "/images/diagrams/innate-adaptive-immunity.svg",
+    "alt": "比較的速い初期防御を担う自然免疫と、抗原特異性と免疫記憶を持つ獲得免疫が相互に情報を伝える関係"
+  },
+  "130": {
+    "imagePath": "/images/diagrams/inflammation-response-repair.svg",
+    "alt": "感染や組織損傷をきっかけに炎症反応が起こり、原因の除去と組織修復へ進む一方、強すぎたり長引いたりすると組織障害へつながる関係"
+  },
+  "138": {
+    "imagePath": "/images/diagrams/complement-defense-pathways.svg",
+    "alt": "補体タンパク質が連鎖的に活性化し、病原体の標識、免疫細胞の動員、一部の病原体の膜障害へ分岐する防御機構"
+  },
+  "163": {
+    "imagePath": "/images/diagrams/cell-culture-passaging.svg",
+    "alt": "細胞を播種して培養・増殖させ、適切な時期に回収・分割して新しい培養容器へ移し、培養を続ける継代の流れ"
+  },
+  "164": {
+    "imagePath": "/images/diagrams/adherent-suspension-cells.svg",
+    "alt": "接着細胞が培養面へ付着して増殖する様子と、浮遊細胞が培養液中で増殖する様子、および回収方法の違い"
+  },
+  "165": {
+    "imagePath": "/images/diagrams/cell-confluency-levels.svg",
+    "alt": "接着細胞が培養面を覆う程度を低・中・高の三段階で比較し、継代などの時期を判断する目安となること"
+  },
+  "193": {
+    "imagePath": "/images/diagrams/two-dimensional-three-dimensional-culture.svg",
+    "alt": "平面上に単層を作る二次元培養と、立体的な細胞間相互作用や内部の酸素・栄養勾配が生じる三次元培養の比較"
+  }
+}

@@ -1,0 +1,74 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 590"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect width="760" height="590" rx="28" fill="#ffffff" />
+  <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">コンフルエンシー＝培養面を覆う程度</text>
+
+  <g id="low-confluency">
+    <rect x="26" y="86" width="220" height="370" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <text x="136" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#334155">低い</text>
+
+    <rect x="52" y="168" width="168" height="182" rx="28" fill="#ffffff" stroke="#475569" stroke-width="4" />
+    <path d="M 56 300 H 216 V 320 Q 216 346 190 346 H 82 Q 56 346 56 320 Z" fill="#e0f2fe" />
+    <g fill="#e2e8f0" stroke="#475569" stroke-width="3">
+      <ellipse cx="86" cy="316" rx="22" ry="11" />
+      <ellipse cx="140" cy="326" rx="22" ry="11" />
+      <ellipse cx="190" cy="310" rx="22" ry="11" />
+    </g>
+
+    <text x="136" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">細胞間が離れる</text>
+    <text x="136" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#64748b">低密度が不利な場合も</text>
+  </g>
+
+  <g id="middle-confluency">
+    <rect x="270" y="76" width="220" height="390" rx="24" fill="#f0fdfa" stroke="#0f766e" stroke-width="5" />
+    <text x="380" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f766e">中程度</text>
+
+    <rect x="296" y="168" width="168" height="182" rx="28" fill="#ffffff" stroke="#0f766e" stroke-width="4" />
+    <path d="M 300 300 H 460 V 320 Q 460 346 434 346 H 326 Q 300 346 300 320 Z" fill="#e0f2fe" />
+    <g fill="#ccfbf1" stroke="#0f766e" stroke-width="3">
+      <ellipse cx="324" cy="310" rx="21" ry="11" />
+      <ellipse cx="365" cy="322" rx="21" ry="11" />
+      <ellipse cx="406" cy="308" rx="21" ry="11" />
+      <ellipse cx="438" cy="329" rx="21" ry="11" />
+      <ellipse cx="338" cy="340" rx="21" ry="11" />
+      <ellipse cx="398" cy="340" rx="21" ry="11" />
+    </g>
+
+    <text x="380" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a">状態と目的を確認</text>
+    <text x="380" y="432" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#334155">継代などの時期を判断</text>
+  </g>
+
+  <g id="high-confluency">
+    <rect x="514" y="86" width="220" height="370" rx="24" fill="#fff7ed" stroke="#d97706" stroke-width="3" />
+    <text x="624" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#92400e">高い</text>
+
+    <rect x="540" y="168" width="168" height="182" rx="28" fill="#ffffff" stroke="#d97706" stroke-width="4" />
+    <path d="M 544 300 H 704 V 320 Q 704 346 678 346 H 570 Q 544 346 544 320 Z" fill="#e0f2fe" />
+    <g fill="#fef3c7" stroke="#d97706" stroke-width="2.5">
+      <ellipse cx="562" cy="306" rx="18" ry="10" />
+      <ellipse cx="596" cy="306" rx="18" ry="10" />
+      <ellipse cx="630" cy="306" rx="18" ry="10" />
+      <ellipse cx="664" cy="306" rx="18" ry="10" />
+      <ellipse cx="690" cy="306" rx="16" ry="10" />
+      <ellipse cx="572" cy="330" rx="18" ry="10" />
+      <ellipse cx="606" cy="330" rx="18" ry="10" />
+      <ellipse cx="640" cy="330" rx="18" ry="10" />
+      <ellipse cx="674" cy="330" rx="18" ry="10" />
+    </g>
+
+    <text x="624" y="392" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">培養面を広く覆う</text>
+    <text x="624" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#64748b">過密で状態が</text>
+    <text x="624" y="450" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" fill="#64748b">変わる場合も</text>
+  </g>
+
+  <g id="confluency-note">
+    <rect x="70" y="484" width="620" height="80" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="380" y="516" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">目視による程度の目安</text>
+    <text x="380" y="546" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">適切な範囲は細胞種と目的によって異なる</text>
+  </g>
+</svg>

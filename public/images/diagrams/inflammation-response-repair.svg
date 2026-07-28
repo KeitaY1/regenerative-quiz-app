@@ -1,0 +1,61 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 760 700"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="700" rx="28" fill="#ffffff" />
+  <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">炎症は防御と修復を始める反応</text>
+
+  <g id="inflammation-triggers">
+    <rect x="54" y="88" width="252" height="104" rx="22" fill="#fff7ed" stroke="#d97706" stroke-width="3" />
+    <circle cx="106" cy="140" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+    <path d="M 96 140 H 116 M 106 130 V 150" stroke="#d97706" stroke-width="4" stroke-linecap="round" />
+    <text x="206" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">感染・異物</text>
+
+    <rect x="454" y="88" width="252" height="104" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <path d="M 500 118 L 530 140 L 508 166 L 548 154" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="616" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">組織損傷</text>
+
+    <path d="M 180 204 C 208 246, 258 258, 304 270" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <path d="M 580 204 C 552 246, 502 258, 456 270" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+  </g>
+
+  <g id="protective-inflammation">
+    <rect x="250" y="266" width="260" height="122" rx="24" fill="#f0fdfa" stroke="#0f766e" stroke-width="4" />
+    <text x="380" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f766e">炎症反応</text>
+    <text x="380" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">血管反応</text>
+    <text x="380" y="372" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#334155">免疫細胞の動員</text>
+  </g>
+
+  <g id="cause-removal">
+    <path d="M 380 398 V 438" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <rect x="224" y="452" width="312" height="94" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+    <text x="380" y="490" text-anchor="middle" font-family="system-ui, sans-serif" font-size="27" font-weight="700" fill="#0f172a">原因・死細胞を取り除く</text>
+    <text x="380" y="524" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">防御に必要な段階</text>
+  </g>
+
+  <g id="repair-and-resolution">
+    <path d="M 380 556 V 588" stroke="#0f766e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+    <rect x="224" y="600" width="312" height="68" rx="22" fill="#f0fdfa" stroke="#0f766e" stroke-width="3" />
+    <text x="380" y="644" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">収束し、組織修復へ</text>
+  </g>
+
+  <g id="excessive-inflammation">
+    <path d="M 520 326 C 584 328, 610 362, 620 414" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" marker-end="url(#arrow-red)" />
+    <rect x="542" y="432" width="184" height="146" rx="22" fill="#fef2f2" stroke="#dc2626" stroke-width="3" />
+    <text x="634" y="472" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#dc2626">強すぎる・</text>
+    <text x="634" y="506" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#dc2626">長引く場合</text>
+    <text x="634" y="550" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#7f1d1d">正常組織の障害へ</text>
+  </g>
+</svg>

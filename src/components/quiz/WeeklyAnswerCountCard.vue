@@ -3,21 +3,6 @@
 import { computed, onMounted } from 'vue'
 import { useHistoryStore } from '@/stores/historyStore'
 
-/**
- * 既存Viewがcountを渡しているため、
- * 移行期間中の互換性目的でpropsを残しています。
- *
- * 表示値はSupabaseから取得したStore値を使用します。
- */
-withDefaults(
-  defineProps<{
-    count?: number
-  }>(),
-  {
-    count: 0,
-  },
-)
-
 const historyStore = useHistoryStore()
 
 const displayedCount = computed(() => {
@@ -27,7 +12,7 @@ const displayedCount = computed(() => {
 onMounted(() => {
   // 複数画面に配置されてもStore側の取得済み判定・共有PromiseでAPI重複を避ける。
   void historyStore.ensureLoaded().catch(() => {
-    // StoreのerrorMessageへ保存されます。
+    // 未処理Promiseを残さず、利用者向けエラーはStoreの共有状態へ集約する。
   })
 })
 </script>
