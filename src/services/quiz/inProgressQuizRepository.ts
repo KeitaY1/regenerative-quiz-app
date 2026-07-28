@@ -202,6 +202,10 @@ const parseAnswer = (
   }
 }
 
+/**
+ * sessionStorage由来のunknownを、問題順・回答数・採点結果まで整合する場合だけ復元する。
+ * 型が似ていても画面段階と回答状態が矛盾するデータは、Storeへ渡さない。
+ */
 export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnapshot | null => {
   if (
     !isRecord(value) ||
@@ -280,6 +284,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
   }
 
   const parsedAnswers = answers.filter((answer): answer is QuizAnswer => answer !== null)
+  // 回答画面では現在問が未確定、解説画面では現在問まで確定済みである必要がある。
   const expectedAnswerCount = value.screen === 'explanation' ? currentIndex + 1 : currentIndex
 
   if (
@@ -342,6 +347,10 @@ const removeInProgressQuiz = (): void => {
 }
 
 export const inProgressQuizRepository = {
+  /**
+   * 現在ユーザーと形式の両方が一致するデータだけを返す。
+   * 不正データや別ユーザーのデータは、後続画面で再利用されないよう同時に破棄する。
+   */
   loadForUser(userId: string): InProgressQuizSnapshot | null {
     try {
       const storage = getSessionStorage()
@@ -356,6 +365,7 @@ export const inProgressQuizRepository = {
         return null
       }
 
+      // JSON.parseの結果はブラウザ上で改変可能なため、型アサーションせず全体を検証する。
       const parsedJson: unknown = JSON.parse(serializedSnapshot)
       const snapshot = parseInProgressQuizSnapshot(parsedJson)
 
@@ -384,6 +394,7 @@ export const inProgressQuizRepository = {
         return false
       }
 
+      // 保存不能でも回答操作は継続できるよう、例外ではなく成否だけをStoreへ返す。
       storage.setItem(STORAGE_KEYS.IN_PROGRESS_QUIZ, JSON.stringify(snapshot))
       return true
     } catch (error) {

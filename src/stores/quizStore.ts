@@ -1,6 +1,6 @@
 /*
  * 問題カタログと進行中のクイズセッションを管理するStore。
- * 問題取得・絞り込みはServiceへ委譲し、View間で現在問題・回答・進捗を共有する。
+ * 問題取得はService、タブ内保存はRepositoryへ委譲し、View間で現在問題・回答・進捗を共有する。
  */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
@@ -54,6 +54,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
   const isSessionHistorySaved = ref(false)
 
+  // Store内部を丸ごと保存せず、同じ問題順とrevisionを再現する値だけを保存用型へ複製する。
   const createInProgressSnapshot = (): InProgressQuizSnapshot | null => {
     const currentSession = session.value
     const userId = authStore.user?.id
@@ -107,6 +108,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const beginSession = (nextSession: QuizSession): void => {
+    // 前セッションの画面・確認・履歴保存状態を、新しい出題へ持ち越さない。
     session.value = nextSession
     currentScreen.value = 'question'
     isRecoveryPromptVisible.value = false
@@ -119,6 +121,7 @@ export const useQuizStore = defineStore('quiz', () => {
       persistInProgressQuiz()
     }
 
+    // 新しい開始操作で既存スナップショットを上書きする前に、利用者へ選択を委ねる。
     if (!recoverableQuiz.value) {
       return false
     }
@@ -311,6 +314,7 @@ export const useQuizStore = defineStore('quiz', () => {
   })
 
   const selectAnswer = (index: number): void => {
+    // 復元データやイベント引数が不正でも、現在問題の選択状態を壊さない。
     if (
       !session.value ||
       !currentQuestion.value ||
@@ -325,7 +329,10 @@ export const useQuizStore = defineStore('quiz', () => {
     persistInProgressQuiz()
   }
 
-  /** 選択中の問題を採点し、問題ID単位で回答を置き換える。 */
+  /**
+   * 選択中の問題を採点し、解説画面の復元に必要な結果をStoreとsessionStorageへ確定する。
+   * 解説復元ではこの結果を再利用するため、回答処理を再実行しない。
+   */
   const answerCurrentQuestion = (): QuizAnswer | null => {
     if (
       !session.value ||
@@ -389,6 +396,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     session.value.completedAt = new Date().toISOString()
 
+    // 完了後の履歴保存と途中再開を混同しないよう、進行中データは結果画面へ残さない。
     recoverableQuiz.value = null
     isRecoveryPromptVisible.value = false
     isSessionHistorySaved.value = false
@@ -396,6 +404,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const resetQuiz = (): void => {
+    // 明示的な終了・ログアウトではメモリとsessionStorageを同時に破棄する。
     session.value = null
     currentScreen.value = 'question'
     recoverableQuiz.value = null
@@ -406,6 +415,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const prepareInProgressQuiz = (userId: string | null): void => {
+    // Repositoryのユーザー照合と検証を通過した候補だけを、モーダル表示可能な状態へ置く。
     if (!userId || session.value?.isCompleted) {
       recoverableQuiz.value = null
       isRecoveryPromptVisible.value = false
@@ -418,6 +428,10 @@ export const useQuizStore = defineStore('quiz', () => {
     isRecoveryPromptVisible.value = snapshot !== null
   }
 
+  /**
+   * 保存済みの問題順・回答・表示段階をStoreへ戻し、遷移先だけを呼び出し元へ返す。
+   * 解説状態も採点済み回答から再現するため、answerCurrentQuestionは呼び直さない。
+   */
   const restoreInProgressQuiz = (): QuizSessionScreen | null => {
     const userId = authStore.user?.id
 
@@ -479,6 +493,7 @@ export const useQuizStore = defineStore('quiz', () => {
       return false
     }
 
+    // 通常・復習とも既存の開始経路を通し、保存済みセッション自体は巻き戻さない。
     const started =
       snapshot.session.mode === 'normal'
         ? await startQuizWithoutRecoveryCheck(snapshot.session.config)
@@ -496,6 +511,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const dismissRecoveryPrompt = (): void => {
+    // 一覧へ戻った後も再開できるよう、モーダル状態だけを閉じて保存データは維持する。
     isRecoveryPromptVisible.value = false
     errorMessage.value = ''
   }
@@ -507,6 +523,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const markSessionHistorySaved = (): void => {
+    // 復習追加の成功表示は、Netlify Functionへの履歴保存が完了した後だけ許可する。
     if (session.value?.isCompleted) {
       isSessionHistorySaved.value = true
     }

@@ -16,6 +16,7 @@ const quizStore = useQuizStore()
 const { exitQuiz } = useQuizSessionExit()
 
 onMounted(() => {
+  // 起動時にStoreが空でも復元候補があれば、開始画面へ戻す前に利用者の選択を待つ。
   if (!quizStore.currentQuestion && quizStore.hasRecoverableQuiz) {
     quizStore.showRecoveryPrompt()
     return
@@ -38,9 +39,6 @@ const submitAnswer = async (): Promise<void> => {
   await router.push(ROUTES.EXPLANATION)
 }
 
-/**
- * クイズ画面へ戻します。
- */
 const finishQuiz = async (): Promise<void> => {
   const confirmed = window.confirm('クイズを終了しますか？\n現在の回答内容は保存されません。')
 

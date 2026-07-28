@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/* PC上部ナビゲーションとモバイル下部ナビゲーションを切り替える共通レイアウト。 */
+/*
+ * PC・モバイルのナビゲーションを切り替え、保護画面共通の復元モーダルも配置する。
+ * 各Viewが復元判定中で未描画でも、モーダルをルート横断で提示できる構成にする。
+ */
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppBottomNavigation from '@/components/layout/AppBottomNavigation.vue'

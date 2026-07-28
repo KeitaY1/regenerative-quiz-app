@@ -60,7 +60,7 @@ const activeFilter = ref<QuestionFilter>('all')
 // 解決済みQuestionを保持し、一覧とモーダルが同じrevisionの内容を参照する。
 const selectedItem = ref<AvailableHistoryQuestionItem | null>(null)
 
-// モーダルでは、正解選択肢と空の説明を除いた項目だけを表示する。
+// 主解説と同じ安全なMarkdown描画へ渡せるよう、正解選択肢と空の説明を先に除外する。
 const selectedWrongChoiceItems = computed(() => {
   const question = selectedItem.value?.question
 

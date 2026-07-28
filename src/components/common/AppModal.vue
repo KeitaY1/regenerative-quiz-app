@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * Teleport先でも背景へフォーカスを逃がさず、開閉前後のフォーカスとスクロールを復元する。
+ * dismissible=falseは、利用者が選択するまで閉じられない確認フローで使用する。
+ */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = withDefaults(
@@ -45,6 +49,7 @@ const getFocusableElements = (): HTMLElement[] => {
 }
 
 const handleKeydown = (event: KeyboardEvent): void => {
+  // 閉じられない確認モーダルでもEscapeの既定動作は抑止し、意図しない回避を防ぐ。
   if (event.key === 'Escape') {
     event.preventDefault()
 
@@ -80,6 +85,7 @@ const handleKeydown = (event: KeyboardEvent): void => {
 }
 
 const activateModal = async (): Promise<void> => {
+  // 閉じた後に操作位置を失わないよう、表示前のフォーカスと背景スクロール設定を保存する。
   previouslyFocusedElement =
     document.activeElement instanceof HTMLElement ? document.activeElement : null
   previousBodyOverflow = document.body.style.overflow
@@ -88,6 +94,7 @@ const activateModal = async (): Promise<void> => {
 
   await nextTick()
 
+  // 閉じるボタンがない場合は最初の操作へ移し、確認フローをキーボードだけでも開始できるようにする。
   const initialFocusTarget = closeButtonRef.value ?? getFocusableElements()[0] ?? dialogRef.value
 
   initialFocusTarget?.focus()

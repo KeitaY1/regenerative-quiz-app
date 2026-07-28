@@ -11,6 +11,7 @@ const router = useRouter()
 const quizStore = useQuizStore()
 
 onMounted(() => {
+  // 解説状態を復元できる場合は、未初期化のStoreを理由に先にリダイレクトしない。
   if ((!quizStore.currentQuestion || !quizStore.currentAnswer) && quizStore.hasRecoverableQuiz) {
     quizStore.showRecoveryPrompt()
     return

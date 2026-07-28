@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 教材文で許可する段落・改行・強調・リストだけをVue要素として描画する。
+ * 生HTML、リンク、画像を解釈せず、v-htmlを使わないことで問題データ由来のHTML実行を防ぐ。
+ */
 import { computed } from 'vue'
 
 type MarkdownInline =
@@ -31,6 +35,7 @@ const props = defineProps<{
 const UNORDERED_LIST_PATTERN = /^\s{0,3}-\s+(.+)$/
 const ORDERED_LIST_PATTERN = /^\s{0,3}\d+\.\s+(.+)$/
 
+// インライン文字列はVueのテキスト補間へ渡し、Markdown中のHTMLを文字列のまま扱う。
 const parseInline = (text: string): MarkdownInline[] => {
   const inlines: MarkdownInline[] = []
   const strongPattern = /\*\*(.+?)\*\*/g
@@ -81,6 +86,7 @@ const parseParagraph = (lines: string[]): MarkdownBlock => {
 }
 
 const parseMarkdown = (markdown: string): MarkdownBlock[] => {
+  // 対応構文を明示的なブロック型へ限定し、未対応構文を任意HTMLへ展開しない。
   const lines = markdown.replace(/\r\n?/g, '\n').split('\n')
   const blocks: MarkdownBlock[] = []
   let lineIndex = 0

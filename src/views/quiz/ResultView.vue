@@ -25,6 +25,7 @@ const saveErrorMessage = ref('')
 onMounted(async () => {
   // 未完了セッションの直リンクでは、履歴へ不完全な回答を保存しない。
   if (!quizStore.session || !quizStore.summary) {
+    // 進行中データがある場合は開始画面へ逃がさず、共通モーダルで復元先を選ばせる。
     if (quizStore.hasRecoverableQuiz) {
       quizStore.showRecoveryPrompt()
       return

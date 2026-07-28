@@ -27,6 +27,7 @@ const bootstrap = async (): Promise<void> => {
   watch(
     () => authStore.user?.id ?? null,
     (userId, previousUserId) => {
+      // 認証ユーザーを境界として進行状態を分離し、別ユーザーへ問題・回答を引き継がない。
       if (previousUserId && previousUserId !== userId) {
         quizStore.resetQuiz()
       }

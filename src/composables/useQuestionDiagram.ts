@@ -1,3 +1,7 @@
+/*
+ * Repositoryが共有取得した図解対応表から、リアクティブな問題IDに対応する1件だけを公開する。
+ * コンポーネントの生存期間だけを管理し、取得・検証・キャッシュはRepositoryへ委譲する。
+ */
 import { computed, onBeforeUnmount, onMounted, ref, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { questionDiagramRepository } from '@/services/quiz/questionDiagramRepository'
@@ -21,6 +25,7 @@ export const useQuestionDiagram = (questionId: MaybeRefOrGetter<number>) => {
   })
 
   const questionDiagram = computed(() => {
+    // JSONの対応表は文字列キーのため、数値の問題IDを表示層でのみ変換して結合する。
     return questionDiagrams.value[String(toValue(questionId))]
   })
 

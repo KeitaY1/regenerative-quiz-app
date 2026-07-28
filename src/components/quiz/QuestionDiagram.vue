@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 検証済みの図解メタデータをimgとして表示し、画像単体の失敗を親へ通知する。
+ * embedded時は外側のアコーディオンへ見出しと余白の責務を委譲する。
+ */
 import { ref, watch } from 'vue'
 import type { QuestionDiagram } from '@/types/questionDiagram'
 

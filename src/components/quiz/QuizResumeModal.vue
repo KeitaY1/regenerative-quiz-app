@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 検証済みの進行状況を再開・再開始・保留するための確認モーダル。
+ * 保存データを破棄する操作を暗黙の閉じ方へ割り当てず、選択結果をQuiz Storeへ委譲する。
+ */
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppAlert from '@/components/common/AppAlert.vue'
@@ -31,6 +35,7 @@ const resumeQuiz = async (): Promise<void> => {
   isProcessing.value = true
 
   try {
+    // 表示時点から保存内容が変わる可能性もあるため、Store側で再検証してから画面を決める。
     const screen = quizStore.restoreInProgressQuiz()
 
     if (!screen) {
@@ -52,6 +57,7 @@ const restartQuiz = async (): Promise<void> => {
   isProcessing.value = true
 
   try {
+    // 保存中セッションを巻き戻さず、既存の正式な開始処理で新しいセッションを作る。
     const started = await quizStore.restartInProgressQuiz()
 
     if (started) {
@@ -72,6 +78,7 @@ const returnToQuizList = async (): Promise<void> => {
     return
   }
 
+  // 後から再開できるよう、一覧へ戻るだけではsessionStorageを削除しない。
   quizStore.dismissRecoveryPrompt()
   await router.replace(ROUTES.QUIZ_START)
 }

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * ヘッダーのユーザー情報とログアウト操作を、PC・モバイル共通で提供する。
+ * 外側操作・フォーカス移動・認証処理を区別し、操作途中でメニュー項目を失わないよう管理する。
+ */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppAlert from '@/components/common/AppAlert.vue'
@@ -44,6 +48,7 @@ const handleKeydown = (event: KeyboardEvent): void => {
 const handleFocusout = (event: FocusEvent): void => {
   const nextFocusedElement = event.relatedTarget
 
+  // 先にDOMを閉じてclickを失わせないよう、メニュー内へのフォーカス移動は同期判定して無視する。
   if (
     nextFocusedElement instanceof Node &&
     rootRef.value?.contains(nextFocusedElement)
@@ -59,6 +64,7 @@ const handleViewportResize = (): void => {
 }
 
 const handleSignOut = async (): Promise<void> => {
+  // SupabaseへのsignOutと画面遷移が重複しないよう、完了まで追加操作を受け付けない。
   if (isSigningOut.value) {
     return
   }

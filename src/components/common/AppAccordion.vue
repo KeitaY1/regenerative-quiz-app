@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/*
+ * 開閉状態を親へ公開し、複数パネルの独立開閉や問題変更時の一括リセットを可能にする。
+ * native buttonと関連付けたregionにより、視覚表示と支援技術へ同じ開閉状態を伝える。
+ */
 import { computed } from 'vue'
 
 const props = defineProps<{
@@ -10,6 +14,7 @@ const isOpen = defineModel<boolean>('open', {
   default: false,
 })
 
+// トリガーとパネルを一意なIDで相互参照し、aria-controlsとaria-labelledbyを成立させる。
 const triggerId = computed(() => `${props.controlId}-trigger`)
 </script>
 

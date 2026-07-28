@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/* 採点済み回答と同じQuestionから、選択肢本文・正解・解説をまとめて表示する。 */
+/*
+ * 採点済みQuestionを基準に、正誤、Markdown解説、任意図解、誤答解説を表示する。
+ * 図解取得とMarkdown解析は専用層へ委譲し、このコンポーネントは表示順と開閉状態だけを担う。
+ */
 import { computed, ref, watch } from 'vue'
 import AppAccordion from '@/components/common/AppAccordion.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
@@ -31,6 +34,7 @@ const isDiagramOpen = ref(false)
 const areWrongChoicesOpen = ref(false)
 const failedDiagramPath = ref<string | null>(null)
 
+// 同じViewインスタンスで問題だけが変わっても、前問の開閉・画像失敗状態を引き継がない。
 watch(questionId, () => {
   isDiagramOpen.value = false
   areWrongChoicesOpen.value = false
@@ -60,6 +64,7 @@ const diagramPanelId = computed(() => {
 const displayedDiagram = computed(() => {
   const diagram = questionDiagram.value
 
+  // 読込に失敗した画像は再描画ループを避け、図解のない問題と同じ表示へ戻す。
   if (!diagram || diagram.imagePath === failedDiagramPath.value) {
     return null
   }
