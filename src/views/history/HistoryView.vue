@@ -159,7 +159,6 @@ const resetFilters = (): void => {
 
 const openDetail = async (historyId: string): Promise<void> => {
   // Router定数と同じhistoryId param名で詳細URLを組み立てる。
-  console.log('buildHistoryDetailPath(historyId', buildHistoryDetailPath(historyId))
   await router.push(buildHistoryDetailPath(historyId))
 }
 

@@ -7,7 +7,7 @@ import { questionCacheService } from './questionCacheService'
 import type { PersistedQuestion } from '@/types/persistence'
 
 export const questionRepository = {
-  async loadAll(): Promise<PersistedQuestion[]> {
+  async loadAll(isAuthenticated: boolean): Promise<PersistedQuestion[]> {
     // versionと問題一覧は同じIndexedDBから並行取得し、後続の更新要否判定に使う。
     let cachedVersion: string | null = null
     let cachedQuestions: PersistedQuestion[] = []
@@ -26,14 +26,14 @@ export const questionRepository = {
     }
 
     try {
-      const catalog = await questionApi.getCatalog()
+      const catalog = await questionApi.getCatalog(isAuthenticated)
 
       // version一致かつ実データがある場合だけ、全件APIを省略する。
       if (cachedVersion === catalog.version && cachedQuestions.length > 0) {
         return cachedQuestions
       }
 
-      const questions = await questionApi.list()
+      const questions = await questionApi.list(isAuthenticated)
 
       try {
         // キャッシュ保存失敗は問題表示の失敗にせず、取得済みのサーバーデータを返す。

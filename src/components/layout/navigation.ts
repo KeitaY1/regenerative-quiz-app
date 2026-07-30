@@ -7,6 +7,7 @@ export type NavigationItem = {
   mobileLabel: string
   path: string
   icon: NavigationIcon
+  requiresAuth: boolean
 }
 
 export const navigationItems: NavigationItem[] = [
@@ -15,24 +16,28 @@ export const navigationItems: NavigationItem[] = [
     mobileLabel: 'クイズ',
     path: ROUTES.QUIZ_START,
     icon: 'quiz',
+    requiresAuth: false,
   },
   {
     label: '復習',
     mobileLabel: '復習',
     path: ROUTES.REVIEW_QUEUE,
     icon: 'review',
+    requiresAuth: true,
   },
   {
     label: 'ブックマーク',
     mobileLabel: 'ブックマーク',
     path: ROUTES.BOOKMARK,
     icon: 'bookmark',
+    requiresAuth: true,
   },
   {
     label: '学習履歴',
     mobileLabel: '履歴',
     path: ROUTES.LEARNING_HISTORY,
     icon: 'history',
+    requiresAuth: true,
   },
 ]
 

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router'
 import AppNavigationIcon from '@/components/layout/AppNavigationIcon.vue'
+import AppRestrictedNavigationItem from '@/components/layout/AppRestrictedNavigationItem.vue'
 import { isNavigationItemActive, navigationItems } from '@/components/layout/navigation'
+import { useAuthStore } from '@/stores/authStore'
 
 const route = useRoute()
+const authStore = useAuthStore()
 </script>
 
 <template>
@@ -14,6 +17,7 @@ const route = useRoute()
     <ul class="mx-auto grid h-16 max-w-lg grid-cols-4">
       <li v-for="item in navigationItems" :key="item.path">
         <RouterLink
+          v-if="!item.requiresAuth || authStore.isAuthenticated"
           :to="item.path"
           class="relative flex h-full min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:text-xs"
           :class="
@@ -31,6 +35,8 @@ const route = useRoute()
             aria-hidden="true"
           />
         </RouterLink>
+
+        <AppRestrictedNavigationItem v-else :item="item" placement="bottom" />
       </li>
     </ul>
   </nav>

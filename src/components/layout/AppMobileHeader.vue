@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import AppLoginButton from '@/components/layout/AppLoginButton.vue'
 import AppUserMenu from '@/components/layout/AppUserMenu.vue'
 import { ROUTES } from '@/router/routes'
+import { useAuthStore } from '@/stores/authStore'
+
+const authStore = useAuthStore()
 </script>
 
 <template>
@@ -42,7 +46,8 @@ import { ROUTES } from '@/router/routes'
       </RouterLink>
 
       <div class="justify-self-end">
-        <AppUserMenu />
+        <AppUserMenu v-if="authStore.isAuthenticated" />
+        <AppLoginButton v-else />
       </div>
     </div>
   </header>

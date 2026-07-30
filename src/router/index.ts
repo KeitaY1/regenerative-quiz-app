@@ -42,25 +42,21 @@ const routes: RouteRecordRaw[] = [
     path: ROUTES.HOME,
     name: 'home',
     component: HomeView,
-    meta: protectedMeta,
   },
   {
     path: ROUTES.QUIZ,
     name: 'quiz',
     component: QuizView,
-    meta: protectedMeta,
   },
   {
     path: ROUTES.EXPLANATION,
     name: 'quiz-explanation',
     component: ExplanationView,
-    meta: protectedMeta,
   },
   {
     path: ROUTES.RESULT,
     name: 'quiz-result',
     component: ResultView,
-    meta: protectedMeta,
   },
   {
     path: ROUTES.REVIEW_QUEUE,
@@ -152,12 +148,9 @@ router.beforeEach(async (to) => {
   }
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-    // ログイン後に元の詳細URLへ戻せるよう、クエリへ遷移先全体を保持する。
+    // アカウント依存画面の内容を見せず、ゲストが利用できるクイズ開始画面へ戻す。
     return {
-      path: ROUTES.LOGIN,
-      query: {
-        redirect: to.fullPath,
-      },
+      path: ROUTES.QUIZ_START,
     }
   }
 
@@ -186,10 +179,7 @@ router.beforeEach(async (to) => {
 
     if (loadResult.status === 'unauthenticated') {
       return {
-        path: ROUTES.LOGIN,
-        query: {
-          redirect: to.fullPath,
-        },
+        path: ROUTES.QUIZ_START,
       }
     }
 

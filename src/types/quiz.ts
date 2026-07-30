@@ -4,6 +4,15 @@ export type DifficultyFilter = 'all' | 'beginner' | 'intermediate_or_advanced'
 
 export type QuizMode = 'normal' | 'review' | 'mistake_review'
 
+export type QuizSessionOwner =
+  | {
+      type: 'guest'
+    }
+  | {
+      type: 'authenticated'
+      userId: string
+    }
+
 export type QuizStartConfig = {
   theme: QuizTheme | 'all'
   difficulty: DifficultyFilter
@@ -20,6 +29,7 @@ export type QuizAnswer = {
 
 export type QuizSession = {
   id: string
+  owner: QuizSessionOwner
   mode: QuizMode
   startedAt: string
   completedAt?: string

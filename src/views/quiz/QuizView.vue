@@ -9,9 +9,11 @@ import QuizChoiceList from '@/components/quiz/QuizChoiceList.vue'
 import QuizQuestionCard from '@/components/quiz/QuizQuestionCard.vue'
 import { useQuizSessionExit } from '@/composables/useQuizSessionExit'
 import { ROUTES } from '@/router/routes'
+import { useAuthStore } from '@/stores/authStore'
 import { useQuizStore } from '@/stores/quizStore'
 
 const router = useRouter()
+const authStore = useAuthStore()
 const quizStore = useQuizStore()
 const { exitQuiz } = useQuizSessionExit()
 
@@ -66,7 +68,11 @@ const finishQuiz = async (): Promise<void> => {
           :total="quizStore.totalQuestionCount"
         >
           <template #bookmark>
-            <BookmarkButton :question-id="quizStore.currentQuestion.id" size="sm" />
+            <BookmarkButton
+              v-if="authStore.isAuthenticated"
+              :question-id="quizStore.currentQuestion.id"
+              size="sm"
+            />
           </template>
 
           <div class="mt-6">

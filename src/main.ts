@@ -6,6 +6,7 @@ import { createApp, watch } from 'vue'
 import { createPinia } from 'pinia'
 import App from '@/App.vue'
 import router from '@/router'
+import { ROUTES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 import { useQuizStore } from '@/stores/quizStore'
 import '@/style.css'
@@ -30,6 +31,15 @@ const bootstrap = async (): Promise<void> => {
       // 認証ユーザーを境界として進行状態を分離し、別ユーザーへ問題・回答を引き継がない。
       if (previousUserId && previousUserId !== userId) {
         quizStore.resetQuiz()
+
+        // ログアウトやセッション失効後に、前ユーザーの空になった回答画面を残さない。
+        if (
+          router.currentRoute.value.path === ROUTES.QUIZ ||
+          router.currentRoute.value.path === ROUTES.EXPLANATION ||
+          router.currentRoute.value.path === ROUTES.RESULT
+        ) {
+          void router.replace(ROUTES.QUIZ_START)
+        }
       }
 
       if (userId && userId !== previousUserId) {

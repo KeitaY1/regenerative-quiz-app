@@ -6,7 +6,7 @@
   --color-primary-light: #ccfbf1;
   --color-app-background: #f8fafc;
   --color-app-surface: #ffffff;
-  --color-app-border: #e2e8f0;
+  --color-app-border: #cbd5e1;
   --color-app-heading: #0f172a;
   --color-app-body: #334155;
   --color-app-muted: #64748b;
@@ -88,15 +88,15 @@
   }
 
   .app-card {
-    @apply rounded-2xl border border-slate-300 bg-app-surface shadow-sm;
+    @apply rounded-2xl border bg-app-surface shadow-sm;
   }
 
   .app-input {
-    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-app-surface px-4 py-3 text-app-text outline-none transition placeholder:text-app-muted hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
+    @apply min-h-12 w-full rounded-xl border bg-app-surface px-4 py-3 text-app-text outline-none transition placeholder:text-app-muted hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
   }
 
   .app-select {
-    @apply min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-app-surface py-3 pr-11 pl-4 text-app-text outline-none transition hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
+    @apply min-h-12 w-full appearance-none rounded-xl border bg-app-surface py-3 pr-11 pl-4 text-app-text outline-none transition hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:border-app-border disabled:bg-slate-100 disabled:text-app-muted disabled:hover:border-app-border;
   }
 
   .app-input[aria-invalid='true'],
@@ -105,7 +105,7 @@
   }
 
   .app-state-panel {
-    @apply rounded-2xl border border-slate-300 bg-app-surface p-10 text-center shadow-sm;
+    @apply rounded-2xl border bg-app-surface p-10 text-center shadow-sm;
   }
 
   .app-spinner {

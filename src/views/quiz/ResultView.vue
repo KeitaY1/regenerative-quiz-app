@@ -13,7 +13,6 @@ import { useQuizStore } from '@/stores/quizStore'
 
 const router = useRouter()
 const quizStore = useQuizStore()
-const historyStore = useHistoryStore()
 
 // 同じコンポーネント内でonMounted相当の保存処理が重なっても、同一セッションを再送しない。
 const savedSessionId = ref<string | null>(null)
@@ -40,15 +39,23 @@ onMounted(async () => {
     return
   }
 
+  // 開始時にゲストだったセッションは、途中でログインしても保存処理へ進めない。
+  if (!quizStore.canPersistSession) {
+    return
+  }
+
   isSaving.value = true
   saveErrorMessage.value = ''
 
   try {
     // Storeへ楽観反映した後、Netlify Functionで回答スナップショットを永続化する。
-    await historyStore.addSessionHistory(quizStore.session, quizStore.summary)
+    const historyStore = useHistoryStore()
+    const isSaved = await historyStore.addSessionHistory(quizStore.session, quizStore.summary)
 
-    savedSessionId.value = quizStore.session.id
-    quizStore.markSessionHistorySaved()
+    if (isSaved) {
+      savedSessionId.value = quizStore.session.id
+      quizStore.markSessionHistorySaved()
+    }
   } catch (error) {
     console.error('[ResultView] 学習結果を保存できませんでした。', error)
 
@@ -103,7 +110,7 @@ const startMistakeReview = async (): Promise<void> => {
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">
           <AppButton
-            v-if="missedQuestionIds.length > 0"
+            v-if="quizStore.canPersistSession && missedQuestionIds.length > 0"
             size="lg"
             class="w-full sm:w-auto"
             :disabled="isSaving"

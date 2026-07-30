@@ -42,20 +42,17 @@ const getAccessToken = async (): Promise<string> => {
   return accessToken
 }
 
-/**
- * 指定したNetlify Functionを認証付きで呼び出す。
- * 成功レスポンスは呼び出し元の型へ返し、失敗時はHTTPとネットワークで例外型を分ける。
- */
-export const apiRequest = async <T>(
+const requestFunction = async <T>(
   functionName: string,
-  init: RequestInit = {},
+  init: RequestInit,
+  accessToken: string | null,
 ): Promise<T> => {
-  const accessToken = await getAccessToken()
-
-  // 呼び出し元が指定したヘッダーを維持しつつ、所有者判定に必要なBearerトークンを上書きする。
   const headers = new Headers(init.headers)
 
-  headers.set('authorization', `Bearer ${accessToken}`)
+  if (accessToken) {
+    // 呼び出し元が指定したヘッダーを維持しつつ、所有者判定に必要なBearerトークンを上書きする。
+    headers.set('authorization', `Bearer ${accessToken}`)
+  }
 
   if (init.body && !headers.has('content-type')) {
     headers.set('content-type', 'application/json')
@@ -91,4 +88,23 @@ export const apiRequest = async <T>(
   }
 
   return responseBody as T
+}
+
+/**
+ * 指定したNetlify Functionを認証付きで呼び出す。
+ * 成功レスポンスは呼び出し元の型へ返し、失敗時はHTTPとネットワークで例外型を分ける。
+ */
+export const apiRequest = async <T>(
+  functionName: string,
+  init: RequestInit = {},
+): Promise<T> => {
+  return requestFunction(functionName, init, await getAccessToken())
+}
+
+/** アカウントに属さない公開データ専用Functionを、認証ヘッダーなしで呼び出す。 */
+export const publicApiRequest = async <T>(
+  functionName: string,
+  init: RequestInit = {},
+): Promise<T> => {
+  return requestFunction(functionName, init, null)
 }

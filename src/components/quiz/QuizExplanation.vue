@@ -12,6 +12,7 @@ import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
 import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getDifficultyLabel, getThemeLabel } from '@/constants/quiz'
 import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
+import { useAuthStore } from '@/stores/authStore'
 import type { Question } from '@/types/question'
 import type { QuizAnswer } from '@/types/quiz'
 
@@ -28,6 +29,7 @@ const emit = defineEmits<{
   next: []
 }>()
 
+const authStore = useAuthStore()
 const questionId = computed(() => props.question.id)
 const { questionDiagram } = useQuestionDiagram(questionId)
 const isDiagramOpen = ref(false)
@@ -253,7 +255,12 @@ const handleDiagramError = (): void => {
 
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
-      <BookmarkButton :question-id="props.question.id" size="lg" class="hidden lg:inline-flex" />
+      <BookmarkButton
+        v-if="authStore.isAuthenticated"
+        :question-id="props.question.id"
+        size="lg"
+        class="hidden lg:inline-flex"
+      />
 
       <AppButton size="lg" class="w-full sm:w-auto sm:min-w-52" @click="emit('next')">
         {{ props.isLast ? '結果を見る' : '次の問題へ' }}
