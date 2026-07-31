@@ -64,8 +64,8 @@ const shuffle = <T>(items: T[]): T[] => {
   return copied
 }
 
-export const loadAllQuestions = async (): Promise<Question[]> => {
-  const questions = await questionRepository.loadAll()
+export const loadAllQuestions = async (isAuthenticated: boolean): Promise<Question[]> => {
+  const questions = await questionRepository.loadAll(isAuthenticated)
 
   // キャッシュ利用時もサーバー取得時も、Storeへ渡す前に全件を検証する。
   questions.forEach(validateQuestion)

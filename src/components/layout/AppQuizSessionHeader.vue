@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
+import AppLoginButton from '@/components/layout/AppLoginButton.vue'
 import { useQuizSessionExit } from '@/composables/useQuizSessionExit'
+import { useAuthStore } from '@/stores/authStore'
 import { useQuizStore } from '@/stores/quizStore'
 
+const authStore = useAuthStore()
 const quizStore = useQuizStore()
 const { exitQuiz } = useQuizSessionExit()
 </script>
@@ -26,10 +29,11 @@ const { exitQuiz } = useQuizSessionExit()
 
       <div class="justify-self-end">
         <BookmarkButton
-          v-if="quizStore.currentQuestion"
+          v-if="authStore.isAuthenticated && quizStore.currentQuestion"
           :question-id="quizStore.currentQuestion.id"
           icon-only
         />
+        <AppLoginButton v-else-if="!authStore.isAuthenticated" />
       </div>
     </div>
   </header>

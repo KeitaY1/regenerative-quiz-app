@@ -99,6 +99,16 @@ onMounted(() => {
       </AppButton>
     </form>
 
+    <div class="mt-4 text-center">
+      <RouterLink
+        :to="ROUTES.QUIZ_START"
+        replace
+        class="inline-flex items-center justify-center text-sm font-bold text-primary hover:text-primary-hover hover:underline"
+      >
+        ログインせずにクイズを始める
+      </RouterLink>
+    </div>
+
     <template #footer>
       <p class="text-center text-sm text-slate-600">
         アカウントをお持ちでない方は

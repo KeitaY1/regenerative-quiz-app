@@ -22,6 +22,7 @@ import type {
   QuizAnswer,
   QuizMode,
   QuizSession,
+  QuizSessionOwner,
   QuizStartConfig,
   QuizSummary,
 } from '@/types/quiz'
@@ -54,18 +55,48 @@ export const useQuizStore = defineStore('quiz', () => {
 
   const isSessionHistorySaved = ref(false)
 
+  const getCurrentSessionOwner = (): QuizSessionOwner => {
+    const userId = authStore.user?.id
+
+    return userId
+      ? {
+          type: 'authenticated',
+          userId,
+        }
+      : {
+          type: 'guest',
+        }
+  }
+
+  const isSessionOwnerCurrent = (owner: QuizSessionOwner): boolean => {
+    return owner.type === 'guest' || owner.userId === authStore.user?.id
+  }
+
+  const canPersistSession = computed(() => {
+    const owner = session.value?.owner
+
+    return (
+      owner?.type === 'authenticated' &&
+      owner.userId === authStore.user?.id
+    )
+  })
+
   // Store内部を丸ごと保存せず、同じ問題順とrevisionを再現する値だけを保存用型へ複製する。
   const createInProgressSnapshot = (): InProgressQuizSnapshot | null => {
     const currentSession = session.value
-    const userId = authStore.user?.id
 
-    if (!currentSession || currentSession.isCompleted || !userId) {
+    if (
+      !currentSession ||
+      currentSession.isCompleted ||
+      currentSession.owner.type !== 'authenticated' ||
+      currentSession.owner.userId !== authStore.user?.id
+    ) {
       return null
     }
 
     return {
       version: IN_PROGRESS_QUIZ_VERSION,
-      userId,
+      userId: currentSession.owner.userId,
       savedAt: new Date().toISOString(),
       screen: currentScreen.value,
       session: {
@@ -113,6 +144,14 @@ export const useQuizStore = defineStore('quiz', () => {
     currentScreen.value = 'question'
     isRecoveryPromptVisible.value = false
     isSessionHistorySaved.value = false
+
+    if (nextSession.owner.type === 'guest') {
+      // ゲスト開始時に以前の認証ユーザーの保存内容が残っていても、
+      // 後からログインしたアカウントの復元候補として扱わない。
+      recoverableQuiz.value = null
+      inProgressQuizRepository.remove()
+    }
+
     persistInProgressQuiz()
   }
 
@@ -132,7 +171,9 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   /** 問題が未読込の場合だけRepository経由でカタログを準備する。 */
-  const ensureQuestionsLoaded = async (): Promise<void> => {
+  const ensureQuestionsLoaded = async (
+    isAuthenticated = authStore.isAuthenticated,
+  ): Promise<void> => {
     if (allQuestions.value.length > 0) {
       return
     }
@@ -141,7 +182,7 @@ export const useQuizStore = defineStore('quiz', () => {
     errorMessage.value = ''
 
     try {
-      allQuestions.value = await loadAllQuestions()
+      allQuestions.value = await loadAllQuestions(isAuthenticated)
     } catch (error) {
       console.error('[quizStore] 問題データの読み込みに失敗しました。', error)
 
@@ -157,11 +198,19 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const startQuizWithoutRecoveryCheck = async (config: QuizStartConfig): Promise<boolean> => {
+    // 問題取得中にログインしても、ゲストとして行った開始操作の所有状態は変更しない。
+    const owner = getCurrentSessionOwner()
+
     errorMessage.value = ''
 
     try {
-      await ensureQuestionsLoaded()
+      await ensureQuestionsLoaded(owner.type === 'authenticated')
     } catch {
+      return false
+    }
+
+    if (!isSessionOwnerCurrent(owner)) {
+      errorMessage.value = '認証状態が変わったため、クイズを開始できませんでした。'
       return false
     }
 
@@ -180,6 +229,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     beginSession({
       id: createId('session'),
+      owner,
       mode: 'normal',
       startedAt: new Date().toISOString(),
       config,
@@ -197,11 +247,18 @@ export const useQuizStore = defineStore('quiz', () => {
     questionIds: number[],
     mode: QuizMode = 'review',
   ): Promise<boolean> => {
+    const owner = getCurrentSessionOwner()
+
     errorMessage.value = ''
 
     try {
-      await ensureQuestionsLoaded()
+      await ensureQuestionsLoaded(owner.type === 'authenticated')
     } catch {
+      return false
+    }
+
+    if (!isSessionOwnerCurrent(owner)) {
+      errorMessage.value = '認証状態が変わったため、クイズを開始できませんでした。'
       return false
     }
 
@@ -217,6 +274,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     beginSession({
       id: createId('session'),
+      owner,
       mode,
       startedAt: new Date().toISOString(),
       config: {
@@ -330,8 +388,8 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   /**
-   * 選択中の問題を採点し、解説画面の復元に必要な結果をStoreとsessionStorageへ確定する。
-   * 解説復元ではこの結果を再利用するため、回答処理を再実行しない。
+   * 選択中の問題を採点し、解説画面の復元に必要な結果をStoreへ確定する。
+   * 認証済み開始セッションだけはsessionStorageにも保存し、復元時に回答処理を再実行しない。
    */
   const answerCurrentQuestion = (): QuizAnswer | null => {
     if (
@@ -416,7 +474,16 @@ export const useQuizStore = defineStore('quiz', () => {
 
   const prepareInProgressQuiz = (userId: string | null): void => {
     // Repositoryのユーザー照合と検証を通過した候補だけを、モーダル表示可能な状態へ置く。
-    if (!userId || session.value?.isCompleted) {
+    if (!userId) {
+      recoverableQuiz.value = null
+      isRecoveryPromptVisible.value = false
+      inProgressQuizRepository.remove()
+      return
+    }
+
+    // ゲストとして開始したセッションを、途中のログイン後に
+    // アカウントの途中保存・復元対象へ切り替えない。
+    if (session.value) {
       recoverableQuiz.value = null
       isRecoveryPromptVisible.value = false
       return
@@ -451,6 +518,10 @@ export const useQuizStore = defineStore('quiz', () => {
 
     session.value = {
       ...snapshot.session,
+      owner: {
+        type: 'authenticated',
+        userId,
+      },
       config: { ...snapshot.session.config },
       questions: snapshot.session.questions.map((question) => ({
         ...question,
@@ -547,6 +618,7 @@ export const useQuizStore = defineStore('quiz', () => {
     recoverableQuiz,
     isRecoveryPromptVisible,
     isSessionHistorySaved,
+    canPersistSession,
     hasRecoverableQuiz,
     summary,
     ensureQuestionsLoaded,

@@ -2,7 +2,7 @@
  * 認証ユーザーのブックマーク一覧を画面間で共有するStore。
  * API通信と楽観的更新を管理し、配列操作はbookmarkServiceへ委譲する。
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { bookmarkApi } from '@/services/api/bookmarkApi'
 import {
@@ -159,6 +159,10 @@ export const useBookmarkStore = defineStore('bookmark', () => {
   }
 
   const toggle = (questionId: number): void => {
+    if (!getCurrentUserId()) {
+      return
+    }
+
     if (isBookmarked(questionId)) {
       remove(questionId)
       return
@@ -167,10 +171,19 @@ export const useBookmarkStore = defineStore('bookmark', () => {
     add(questionId)
   }
 
-  // Store生成時にも一覧を準備するが、失敗内容はStore状態へ残して未処理例外にはしない。
-  void reload().catch(() => {
-    // StoreのerrorMessageへ保存します。
+  watch(getCurrentUserId, (userId, previousUserId) => {
+    if (userId !== previousUserId) {
+      // 認証境界を越えたブックマーク状態を、次のユーザーへ一瞬でも表示しない。
+      clear()
+    }
   })
+
+  // 認証済みで生成された場合だけ一覧を準備し、ゲスト表示ではAPI取得自体を開始しない。
+  if (getCurrentUserId()) {
+    void reload().catch(() => {
+      // StoreのerrorMessageへ保存します。
+    })
+  }
 
   return {
     items,

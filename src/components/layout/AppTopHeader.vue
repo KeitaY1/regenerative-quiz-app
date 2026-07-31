@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router'
+import AppLoginButton from '@/components/layout/AppLoginButton.vue'
 import AppNavigationIcon from '@/components/layout/AppNavigationIcon.vue'
+import AppRestrictedNavigationItem from '@/components/layout/AppRestrictedNavigationItem.vue'
 import AppUserMenu from '@/components/layout/AppUserMenu.vue'
 import { isNavigationItemActive, navigationItems } from '@/components/layout/navigation'
 import { ROUTES } from '@/router/routes'
+import { useAuthStore } from '@/stores/authStore'
 
 const route = useRoute()
+const authStore = useAuthStore()
 </script>
 
 <template>
@@ -49,6 +53,7 @@ const route = useRoute()
         <ul class="flex h-full items-stretch justify-center gap-1 xl:gap-3">
           <li v-for="item in navigationItems" :key="item.path" class="flex">
             <RouterLink
+              v-if="!item.requiresAuth || authStore.isAuthenticated"
               :to="item.path"
               class="relative flex min-h-11 items-center gap-2 px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset xl:px-4 xl:text-base"
               :class="
@@ -61,12 +66,15 @@ const route = useRoute()
               <AppNavigationIcon :icon="item.icon" class="size-5 shrink-0" />
               <span>{{ item.label }}</span>
             </RouterLink>
+
+            <AppRestrictedNavigationItem v-else :item="item" placement="top" />
           </li>
         </ul>
       </nav>
 
       <div class="flex shrink-0 items-center">
-        <AppUserMenu />
+        <AppUserMenu v-if="authStore.isAuthenticated" />
+        <AppLoginButton v-else />
       </div>
     </div>
   </header>

@@ -5,12 +5,14 @@ import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 import { ROUTES } from '@/router/routes'
+import { useAuthStore } from '@/stores/authStore'
 import { useQuizStore } from '@/stores/quizStore'
 import type { QuizStartConfig } from '@/types/quiz'
 import PageHeader from '@/components/common/PageHeader.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
 
 const router = useRouter()
+const authStore = useAuthStore()
 const quizStore = useQuizStore()
 
 const handleStart = async (config: QuizStartConfig): Promise<void> => {
@@ -32,7 +34,7 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
       -->
       <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
-        <WeeklyAnswerCountCard class="w-full sm:w-auto" />
+        <WeeklyAnswerCountCard v-if="authStore.isAuthenticated" class="w-full sm:w-auto" />
       </header>
 
       <AppAlert v-if="quizStore.errorMessage" class="mb-4">

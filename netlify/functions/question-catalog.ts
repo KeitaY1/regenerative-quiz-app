@@ -6,7 +6,7 @@ import type { Handler } from '@netlify/functions'
 import { requireUserId } from './_shared/auth'
 import { handleFunctionError } from './_shared/errors'
 import { json, methodNotAllowed } from './_shared/http'
-import { prisma } from './_shared/prisma'
+import { getQuestionCatalog } from './_shared/questionCatalogService'
 
 const handler: Handler = async (event) => {
   try {
@@ -17,18 +17,7 @@ const handler: Handler = async (event) => {
     // 問題データと同様、カタログ情報も認証済みユーザーだけに公開する。
     await requireUserId(event)
 
-    // カタログ全体で1行だけ使うメタデータを、固定IDで取得する。
-    const catalog = await prisma.questionCatalogMeta.findUnique({
-      where: {
-        id: 1,
-      },
-    })
-
-    return json(200, {
-      // BigIntはJSON.stringifyできないため文字列化し、未作成時は初期値0として返す。
-      version: catalog?.version.toString() ?? '0',
-      updatedAt: catalog?.updatedAt.toISOString() ?? null,
-    })
+    return json(200, await getQuestionCatalog())
   } catch (error) {
     return handleFunctionError(error)
   }

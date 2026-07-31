@@ -2,7 +2,7 @@
  * 学習履歴一覧・詳細・週間回答数を共有し、保存と読込の画面状態を管理するStore。
  * APIモデルの集計はhistoryServiceへ委譲し、Routerガードには詳細取得結果を分類して返す。
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { ApiError, ApiNetworkError } from '@/services/api/apiClient'
 import { historyApi } from '@/services/api/historyApi'
@@ -145,7 +145,19 @@ export const useHistoryStore = defineStore('history', () => {
   const addSessionHistory = async (
     session: QuizSession,
     summary: QuizSummary,
-  ): Promise<void> => {
+  ): Promise<boolean> => {
+    const userId = getCurrentUserId()
+
+    // ゲストとして開始したセッションを、途中のログイン後に
+    // 誤ってアカウント履歴へ保存しないよう、開始時の所有状態を基準にする。
+    if (
+      !userId ||
+      session.owner.type !== 'authenticated' ||
+      session.owner.userId !== userId
+    ) {
+      return false
+    }
+
     const previous = histories.value
 
     // 結果画面を待たせず履歴へ反映するための、回答中Questionを含む仮履歴。
@@ -169,7 +181,8 @@ export const useHistoryStore = defineStore('history', () => {
       weeklyAnswerCount.value = weeklyResult.count
 
       isLoaded.value = true
-      loadedForUserId.value = getCurrentUserId()
+      loadedForUserId.value = userId
+      return true
     } catch (error) {
       // 保存に失敗した仮履歴を残さず、操作前の一覧へ戻す。
       histories.value = previous
@@ -321,9 +334,18 @@ export const useHistoryStore = defineStore('history', () => {
     return getLearningStreakDays(histories.value)
   })
 
-  void ensureLoaded().catch(() => {
-    // StoreのerrorMessageへ保存します。
+  watch(getCurrentUserId, (userId, previousUserId) => {
+    if (userId !== previousUserId) {
+      // ログアウト・ユーザー切替の瞬間に、前ユーザーの件数や履歴を画面へ残さない。
+      clear()
+    }
   })
+
+  if (getCurrentUserId()) {
+    void ensureLoaded().catch(() => {
+      // StoreのerrorMessageへ保存します。
+    })
+  }
 
   return {
     histories,

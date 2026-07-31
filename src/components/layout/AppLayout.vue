@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /*
- * PC・モバイルのナビゲーションを切り替え、保護画面共通の復元モーダルも配置する。
- * 各Viewが復元判定中で未描画でも、モーダルをルート横断で提示できる構成にする。
+ * PC・モバイルのナビゲーションを切り替え、認証済み画面では復元モーダルも配置する。
+ * 各Viewが復元判定中で未描画でも、ログイン済みならルート横断で提示できる構成にする。
  */
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
@@ -11,8 +11,10 @@ import AppQuizSessionHeader from '@/components/layout/AppQuizSessionHeader.vue'
 import AppTopHeader from '@/components/layout/AppTopHeader.vue'
 import QuizResumeModal from '@/components/quiz/QuizResumeModal.vue'
 import { ROUTES } from '@/router/routes'
+import { useAuthStore } from '@/stores/authStore'
 
 const route = useRoute()
+const authStore = useAuthStore()
 
 // 回答・解説中だけ通常のモバイルナビゲーションを隠し、学習操作だけを表示する。
 const isQuizSessionRoute = computed(() => {
@@ -35,6 +37,6 @@ const isQuizSessionRoute = computed(() => {
 
     <AppBottomNavigation v-if="!isQuizSessionRoute" />
 
-    <QuizResumeModal />
+    <QuizResumeModal v-if="authStore.isAuthenticated" />
   </div>
 </template>
