@@ -189,7 +189,7 @@ const handleDiagramError = (): void => {
 
       <section
         v-if="displayedDiagram || wrongChoiceItems.length > 0"
-        class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6"
+        class="px-5 py-5 sm:px-6 sm:py-6"
       >
         <div class="space-y-3">
           <AppAccordion
