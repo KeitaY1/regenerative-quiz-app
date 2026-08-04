@@ -4,7 +4,8 @@
  */
 import type { PersistedQuestion } from '@/types/persistence'
 
-const DATABASE_NAME = 'regenerative-quiz-question-cache'
+const DATABASE_NAME = 'cell-culture-quiz-question-cache'
+const LEGACY_DATABASE_NAME = 'regenerative-quiz-question-cache'
 
 // IndexedDB自体のschema version。問題カタログのversionとは別の値として管理する。
 const DATABASE_VERSION = 1
@@ -16,8 +17,29 @@ const META_STORE = 'meta'
 // meta store内で、問題一覧と対応するサーバーカタログversionを保存するキー。
 const CATALOG_VERSION_KEY = 'catalog-version'
 
+let legacyCleanupPromise: Promise<void> | null = null
+
+const discardLegacyDatabase = (): Promise<void> => {
+  if (legacyCleanupPromise) {
+    return legacyCleanupPromise
+  }
+
+  // DB名を分離したうえで旧DBも削除し、旧分類・廃止済み項目を含む問題を再利用しない。
+  legacyCleanupPromise = new Promise((resolve) => {
+    const request = indexedDB.deleteDatabase(LEGACY_DATABASE_NAME)
+
+    request.onsuccess = () => resolve()
+    request.onerror = () => resolve()
+    request.onblocked = () => resolve()
+  })
+
+  return legacyCleanupPromise
+}
+
 /** IndexedDBを開き、初回またはschema更新時に必要なobject storeを作成する。 */
-const openDatabase = (): Promise<IDBDatabase> => {
+const openDatabase = async (): Promise<IDBDatabase> => {
+  await discardLegacyDatabase()
+
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION)
 

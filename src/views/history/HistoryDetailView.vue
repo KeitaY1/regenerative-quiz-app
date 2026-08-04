@@ -1,29 +1,26 @@
 <script setup lang="ts">
 /*
  * Routerガードが取得した1件の履歴を、回答時点の問題内容とともに表示する画面。
- * スナップショットを最優先し、持たない旧履歴だけ現在カタログで安全に補完する。
+ * 回答時点のスナップショットだけを使い、現在版と混在させずに再現する。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
-import AppLoadingState from '@/components/common/AppLoadingState.vue'
 import AppMarkdown from '@/components/common/AppMarkdown.vue'
 import AppModal from '@/components/common/AppModal.vue'
 import { CHOICE_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
 import {
-  getHistoryDifficultyLabel,
+  getHistoryCategoryLabel,
   getHistoryModeLabel,
-  getHistoryThemeLabel,
   resolveHistoryQuestion,
 } from '@/services/history/historyService'
 import type { HistoryAnswer } from '@/types/history'
 import { useHistoryStore } from '@/stores/historyStore'
-import { useQuizStore } from '@/stores/quizStore'
 import type { Question } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
@@ -33,7 +30,7 @@ type QuestionFilter = 'all' | 'incorrect'
 type AvailableHistoryQuestionItem = {
   answer: HistoryAnswer
   question: Question
-  source: 'snapshot' | 'current'
+  source: 'snapshot'
   isCorrect: boolean
 }
 
@@ -53,7 +50,6 @@ const props = defineProps<{
 
 const router = useRouter()
 const historyStore = useHistoryStore()
-const quizStore = useQuizStore()
 
 const activeFilter = ref<QuestionFilter>('all')
 
@@ -82,25 +78,9 @@ const selectedWrongChoiceItems = computed(() => {
   })
 })
 
-const currentQuestionCatalogErrorMessage = ref('')
-
-const isLoadingCurrentQuestionCatalog = ref(false)
-
 // Routerガードが詳細APIからStoreへ登録した履歴を、historyIdで参照する。
 const history = computed(() => {
   return historyStore.getHistoryById(props.historyId)
-})
-
-// キーは問題ID、値は現在公開中の問題。スナップショットなし履歴の補完に限定して使う。
-const currentQuestionById = computed(() => {
-  return new Map<number, Question>(
-    quizStore.allQuestions.map((question) => [question.id, question]),
-  )
-})
-
-// 全回答にスナップショットがあれば、現在カタログのAPI・IndexedDB読込は不要となる。
-const needsCurrentQuestionCatalog = computed(() => {
-  return history.value?.answers.some((answer) => !answer.question) ?? false
 })
 
 /**
@@ -115,7 +95,7 @@ const questionItems = computed<HistoryQuestionItem[]>(() => {
   return [...history.value.answers]
     .sort((a, b) => a.order - b.order)
     .map((answer): HistoryQuestionItem => {
-      const resolution = resolveHistoryQuestion(answer, currentQuestionById.value)
+      const resolution = resolveHistoryQuestion(answer)
 
       if (resolution.source === 'unavailable') {
         // 本文を安全に再現できなくても、回答済み・回答順・保存済み正誤は表示へ残す。
@@ -146,20 +126,12 @@ const displayedQuestionItems = computed(() => {
   return questionItems.value
 })
 
-const themeLabel = computed(() => {
+const categoryLabel = computed(() => {
   if (!history.value) {
     return ''
   }
 
-  return getHistoryThemeLabel(history.value, currentQuestionById.value)
-})
-
-const difficultyLabel = computed(() => {
-  if (!history.value) {
-    return ''
-  }
-
-  return getHistoryDifficultyLabel(history.value, currentQuestionById.value)
+  return getHistoryCategoryLabel(history.value)
 })
 
 const incorrectCount = computed(() => {
@@ -199,28 +171,6 @@ const returnToList = async (): Promise<void> => {
   await router.push(ROUTES.HISTORY)
 }
 
-onMounted(async () => {
-  currentQuestionCatalogErrorMessage.value = ''
-
-  if (!needsCurrentQuestionCatalog.value) {
-    // 回答時点のスナップショットだけで再現できる履歴は、現在カタログに依存させない。
-    return
-  }
-
-  isLoadingCurrentQuestionCatalog.value = true
-
-  try {
-    // 互換履歴に不足する回答がある場合だけ、APIまたはIndexedDBから現在問題を補う。
-    await quizStore.ensureQuestionsLoaded()
-  } catch (error) {
-    console.error('[HistoryDetailView] 問題データの読み込みに失敗しました。', error)
-
-    currentQuestionCatalogErrorMessage.value = '問題データを読み込めませんでした。'
-    // 取得失敗後もスナップショット付き回答と、表示不能の回答行はそのまま描画する。
-  } finally {
-    isLoadingCurrentQuestionCatalog.value = false
-  }
-})
 </script>
 
 <template>
@@ -252,9 +202,7 @@ onMounted(async () => {
             </div>
 
             <div class="mt-4 flex flex-wrap gap-3">
-              <AppBadge tone="green"> テーマ：{{ themeLabel }} </AppBadge>
-
-              <AppBadge tone="orange"> 難易度：{{ difficultyLabel }} </AppBadge>
+              <AppBadge>学習カテゴリ：{{ categoryLabel }}</AppBadge>
             </div>
           </div>
 
@@ -322,18 +270,8 @@ onMounted(async () => {
           </button>
         </section>
 
-        <AppAlert v-if="currentQuestionCatalogErrorMessage" class="mt-5">
-          {{ currentQuestionCatalogErrorMessage }}
-        </AppAlert>
-
-        <AppLoadingState
-          v-if="isLoadingCurrentQuestionCatalog"
-          class="mt-5 min-h-64"
-          message="問題を読み込んでいます"
-        />
-
         <EmptyState
-          v-else-if="!currentQuestionCatalogErrorMessage && displayedQuestionItems.length === 0"
+          v-if="displayedQuestionItems.length === 0"
           class="mt-5"
           title="該当する問題はありません"
           description="この学習履歴には、条件に一致する問題がありません。"

@@ -5,7 +5,7 @@
 import { prisma } from './prisma'
 
 export const listPublishedQuestions = async () => {
-  // draft・archived・無効テーマ・current revision未設定の問題は配信対象から除く。
+  // draft・archived・無効カテゴリ・current revision未設定の問題は配信対象から除く。
   const questions = await prisma.question.findMany({
     where: {
       status: 'published',
@@ -14,7 +14,7 @@ export const listPublishedQuestions = async () => {
       },
       currentRevision: {
         is: {
-          theme: {
+          category: {
             isActive: true,
           },
         },
@@ -41,8 +41,7 @@ export const listPublishedQuestions = async () => {
       {
         id: question.id,
         revisionId: revision.id,
-        theme: revision.themeCode,
-        difficulty: revision.difficulty,
+        category: revision.categoryCode,
         question: revision.questionText,
         choices: revision.choices,
         answerIndex: revision.correctAnswerIndex,

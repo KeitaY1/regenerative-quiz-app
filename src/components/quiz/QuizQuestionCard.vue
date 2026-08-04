@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import AppBadge from '@/components/common/AppBadge.vue'
 import AppProgressBar from '@/components/common/AppProgressBar.vue'
-import { getDifficultyLabel, getThemeLabel } from '@/constants/quiz'
+import { getCategoryLabel } from '@/constants/quiz'
 import type { Question } from '@/types/question'
 
 const props = defineProps<{
@@ -38,11 +38,7 @@ const progressPercent = computed(() => {
 
       <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex flex-wrap gap-3">
-          <AppBadge tone="green"> テーマ：{{ getThemeLabel(props.question.theme) }} </AppBadge>
-
-          <AppBadge tone="orange">
-            難易度：{{ getDifficultyLabel(props.question.difficulty) }}
-          </AppBadge>
+          <AppBadge>{{ getCategoryLabel(props.question.category) }}</AppBadge>
         </div>
 
         <div class="hidden lg:block">

@@ -17,6 +17,13 @@ import { readJsonStorage, writeJsonStorage } from '@/utils/storage'
  * ---------------------------------------------------------------- */
 
 export const loadReviewItems = (): ReviewItem[] => {
+  // 旧分類を含む端末内データは、新しいカテゴリの習熟度として引き継がない。
+  try {
+    localStorage.removeItem(STORAGE_KEYS.LEGACY_REVIEW_ITEMS)
+  } catch {
+    // localStorageが無効でも復習画面本体は利用できるため、現在キーの読込へ進む。
+  }
+
   return readJsonStorage<ReviewItem[]>(STORAGE_KEYS.REVIEW_ITEMS, [])
 }
 
@@ -42,7 +49,7 @@ export const updateReviewItemByAnswer = (
 
     const newItem: ReviewItem = {
       questionId: input.questionId,
-      theme: input.theme,
+      category: input.category,
       masteryLevel: 0,
       status: 'weak',
       wrongCount: 1,

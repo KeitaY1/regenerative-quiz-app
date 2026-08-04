@@ -2,45 +2,50 @@
  * Repositoryから得た問題の実行時検証と、クイズ開始時の絞り込み・抽選を担うService。
  * API・IndexedDBの由来にかかわらず、同じ検証を通ったQuestionだけをStoreへ返す。
  */
-import { QUESTION_THEMES } from '@/data/questionFiles'
+import { QUESTION_CATEGORIES } from '@/constants/quiz'
 import { questionRepository } from '@/services/quiz/questionRepository'
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
-import type { DifficultyFilter } from '@/types/quiz'
+import type { Question, QuestionCategory } from '@/types/question'
 
-// 難易度UIの「中級・上級」を、Question側の2値へ展開して判定する。
-const isDifficultyIncluded = (
-  questionDifficulty: Difficulty,
-  filter: DifficultyFilter,
-): boolean => {
-  if (filter === 'all') {
-    return true
-  }
-
-  if (filter === 'beginner') {
-    return questionDifficulty === 'beginner'
-  }
-
-  return (
-    questionDifficulty === 'intermediate' || questionDifficulty === 'advanced'
-  )
-}
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** APIやIndexedDBから復元した問題が、クイズで扱える基本構造か確認する。 */
 const validateQuestion = (question: Question): void => {
-  if (!Number.isInteger(question.id)) {
+  const externalQuestion = question as unknown as Record<string, unknown>
+
+  if (!Number.isSafeInteger(question.id) || question.id <= 0) {
     throw new Error('問題IDが不正です。')
   }
 
-  if (!QUESTION_THEMES.includes(question.theme)) {
-    throw new Error(`問題ID ${question.id} のテーマが不正です。`)
+  if (typeof question.revisionId !== 'string' || !UUID_PATTERN.test(question.revisionId)) {
+    throw new Error(`問題ID ${question.id} のrevision IDが不正です。`)
   }
 
-  if (!['beginner', 'intermediate', 'advanced'].includes(question.difficulty)) {
-    throw new Error(`問題ID ${question.id} の難易度が不正です。`)
+  // 旧キャッシュを新形式と誤認しないよう、廃止済みフィールドは存在自体を拒否する。
+  if (
+    Object.prototype.hasOwnProperty.call(externalQuestion, 'theme')
+    || Object.prototype.hasOwnProperty.call(externalQuestion, 'difficulty')
+  ) {
+    throw new Error(`問題ID ${question.id} は旧形式のため利用できません。`)
+  }
+
+  if (!QUESTION_CATEGORIES.includes(question.category)) {
+    throw new Error(`問題ID ${question.id} のカテゴリが不正です。`)
   }
 
   if (!Array.isArray(question.choices) || question.choices.length !== 4) {
     throw new Error(`問題ID ${question.id} の選択肢数が不正です。`)
+  }
+
+  if (!question.choices.every((choice) => typeof choice === 'string' && choice.trim())) {
+    throw new Error(`問題ID ${question.id} の選択肢が不正です。`)
+  }
+
+  if (typeof question.question !== 'string' || !question.question.trim()) {
+    throw new Error(`問題ID ${question.id} の問題文が不正です。`)
+  }
+
+  if (typeof question.explanation !== 'string' || !question.explanation.trim()) {
+    throw new Error(`問題ID ${question.id} の解説が不正です。`)
   }
 
   if (
@@ -75,19 +80,11 @@ export const loadAllQuestions = async (isAuthenticated: boolean): Promise<Questi
 
 export const filterQuestions = (
   questions: Question[],
-  theme: QuizTheme | 'all',
-  difficulty: DifficultyFilter,
+  category: QuestionCategory | 'all',
 ): Question[] => {
-  return questions.filter((question) => {
-    const matchesTheme = theme === 'all' || question.theme === theme
-
-    const matchesDifficulty = isDifficultyIncluded(
-      question.difficulty,
-      difficulty,
-    )
-
-    return matchesTheme && matchesDifficulty
-  })
+  return questions.filter(
+    (question) => category === 'all' || question.category === category,
+  )
 }
 
 // 抽選は絞り込み後に行い、同じ条件の候補から指定件数だけを返す。

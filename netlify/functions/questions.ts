@@ -1,6 +1,6 @@
 /*
  * クイズに利用可能な現在版の問題カタログを返すNetlify Function。
- * 公開中かつ有効テーマに属するcurrent revisionだけをAPI用のQuestionへ変換する。
+ * 公開中かつ有効カテゴリに属するcurrent revisionだけをAPI用のQuestionへ変換する。
  */
 import type { Handler } from '@netlify/functions'
 import { requireUserId } from './_shared/auth'

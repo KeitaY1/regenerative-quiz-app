@@ -24,13 +24,13 @@ export const useReviewStore = defineStore('review', () => {
   /** 複数回答を順番に適用し、最後に一度だけlocalStorageへ永続化する。 */
   const applyAnswers = (answers: QuizAnswer[], questions: Question[]): void => {
     let next = [...items.value]
-    // キーは問題ID。回答へテーマを補うため、同じセッションの問題一覧から対応を探す。
+    // キーは問題ID。回答へカテゴリを補うため、同じセッションの問題一覧から対応を探す。
     answers.forEach((answer) => {
       const question = questions.find((item) => item.id === answer.questionId)
       if (!question) return
       next = updateReviewItemByAnswer(next, {
         questionId: answer.questionId,
-        theme: question.theme,
+        category: question.category,
         isCorrect: answer.isCorrect,
         answeredAt: answer.answeredAt,
       })
@@ -43,7 +43,7 @@ export const useReviewStore = defineStore('review', () => {
   const addManually = (question: Question): void => {
     items.value = updateReviewItemByAnswer(items.value, {
       questionId: question.id,
-      theme: question.theme,
+      category: question.category,
       isCorrect: false,
       answeredAt: new Date().toISOString(),
     })

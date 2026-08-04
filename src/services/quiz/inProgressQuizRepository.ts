@@ -2,16 +2,15 @@
  * タブ単位の進行中クイズをsessionStorageへ保存し、unknownから検証して復元する。
  * 問題スナップショットも保持し、再読み込み後に再抽選や別revisionへの置換を行わない。
  */
-import { CHOICE_LABELS } from '@/constants/quiz'
+import { CHOICE_LABELS, QUESTION_CATEGORIES } from '@/constants/quiz'
 import { STORAGE_KEYS } from '@/constants/storageKeys'
-import { QUESTION_THEMES } from '@/data/questionFiles'
 import {
   IN_PROGRESS_QUIZ_VERSION,
   type InProgressQuizSnapshot,
   type QuizSessionScreen,
 } from '@/types/inProgressQuiz'
-import type { Difficulty, Question, QuizTheme, WrongChoiceExplanation } from '@/types/question'
-import type { DifficultyFilter, QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
+import type { Question, QuestionCategory, WrongChoiceExplanation } from '@/types/question'
+import type { QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_SESSION_ID_LENGTH = 100
@@ -29,16 +28,11 @@ const isValidDateText = (value: unknown): value is string => {
   return isNonEmptyString(value) && !Number.isNaN(new Date(value).getTime())
 }
 
-const isQuizTheme = (value: unknown): value is QuizTheme => {
-  return typeof value === 'string' && QUESTION_THEMES.some((theme) => theme === value)
-}
-
-const isDifficulty = (value: unknown): value is Difficulty => {
-  return value === 'beginner' || value === 'intermediate' || value === 'advanced'
-}
-
-const isDifficultyFilter = (value: unknown): value is DifficultyFilter => {
-  return value === 'all' || value === 'beginner' || value === 'intermediate_or_advanced'
+const isQuestionCategory = (value: unknown): value is QuestionCategory => {
+  return (
+    typeof value === 'string'
+    && QUESTION_CATEGORIES.some((category) => category === value)
+  )
 }
 
 const isQuizMode = (value: unknown): value is QuizMode => {
@@ -85,8 +79,7 @@ const parseQuestion = (value: unknown): Question | null => {
   const {
     id,
     revisionId,
-    theme,
-    difficulty,
+    category,
     question,
     choices,
     answerIndex,
@@ -100,10 +93,11 @@ const parseQuestion = (value: unknown): Question | null => {
     typeof id !== 'number' ||
     !Number.isSafeInteger(id) ||
     id <= 0 ||
-    (revisionId !== undefined &&
-      (!isNonEmptyString(revisionId) || !UUID_PATTERN.test(revisionId))) ||
-    !isQuizTheme(theme) ||
-    !isDifficulty(difficulty) ||
+    !isNonEmptyString(revisionId) ||
+    !UUID_PATTERN.test(revisionId) ||
+    !isQuestionCategory(category) ||
+    Object.prototype.hasOwnProperty.call(value, 'theme') ||
+    Object.prototype.hasOwnProperty.call(value, 'difficulty') ||
     !isNonEmptyString(question) ||
     !Array.isArray(choices) ||
     choices.length !== CHOICE_LABELS.length ||
@@ -120,9 +114,8 @@ const parseQuestion = (value: unknown): Question | null => {
 
   return {
     id,
-    ...(revisionId === undefined ? {} : { revisionId }),
-    theme,
-    difficulty,
+    revisionId,
+    category,
     question,
     choices,
     answerIndex,
@@ -138,11 +131,12 @@ const parseConfig = (value: unknown): QuizStartConfig | null => {
     return null
   }
 
-  const { theme, difficulty, questionCount } = value
+  const { category, questionCount } = value
 
   if (
-    !(theme === 'all' || isQuizTheme(theme)) ||
-    !isDifficultyFilter(difficulty) ||
+    !(category === 'all' || isQuestionCategory(category)) ||
+    Object.prototype.hasOwnProperty.call(value, 'theme') ||
+    Object.prototype.hasOwnProperty.call(value, 'difficulty') ||
     typeof questionCount !== 'number' ||
     !Number.isInteger(questionCount) ||
     questionCount <= 0 ||
@@ -152,8 +146,7 @@ const parseConfig = (value: unknown): QuizStartConfig | null => {
   }
 
   return {
-    theme,
-    difficulty,
+    category,
     questionCount,
   }
 }
@@ -332,6 +325,7 @@ const getSessionStorage = (): Storage | null => {
 
 const removeStoredSnapshot = (storage: Storage): void => {
   storage.removeItem(STORAGE_KEYS.IN_PROGRESS_QUIZ)
+  storage.removeItem(STORAGE_KEYS.LEGACY_IN_PROGRESS_QUIZ)
 }
 
 const removeInProgressQuiz = (): void => {
@@ -358,6 +352,9 @@ export const inProgressQuizRepository = {
       if (!storage) {
         return null
       }
+
+      // 旧保存形式は現在キーへ変換せず破棄し、廃止済み条件の復元を防ぐ。
+      storage.removeItem(STORAGE_KEYS.LEGACY_IN_PROGRESS_QUIZ)
 
       const serializedSnapshot = storage.getItem(STORAGE_KEYS.IN_PROGRESS_QUIZ)
 
@@ -395,6 +392,7 @@ export const inProgressQuizRepository = {
       }
 
       // 保存不能でも回答操作は継続できるよう、例外ではなく成否だけをStoreへ返す。
+      storage.removeItem(STORAGE_KEYS.LEGACY_IN_PROGRESS_QUIZ)
       storage.setItem(STORAGE_KEYS.IN_PROGRESS_QUIZ, JSON.stringify(snapshot))
       return true
     } catch (error) {

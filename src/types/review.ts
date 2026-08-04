@@ -1,4 +1,4 @@
-import type { Question, QuizTheme } from '@/types/question'
+import type { Question, QuestionCategory } from '@/types/question'
 
 /**
  * 既存の復習スケジュール機能で使用する型です。
@@ -12,7 +12,7 @@ export type ReviewStatus = 'weak' | 'reviewing' | 'learned'
 
 export type ReviewItem = {
   questionId: number
-  theme: QuizTheme
+  category: QuestionCategory
   masteryLevel: MasteryLevel
   status: ReviewStatus
   wrongCount: number
@@ -25,7 +25,7 @@ export type ReviewItem = {
 
 export type ReviewAnswerInput = {
   questionId: number
-  theme: QuizTheme
+  category: QuestionCategory
   isCorrect: boolean
   answeredAt: string
 }
@@ -38,7 +38,7 @@ export type ReviewQueueTab = 'today' | 'weak'
 /**
  * 学習履歴から集計した、問題ごとの復習情報です。
  *
- * 問題文や難易度などはQuestionから取得するため、
+ * 問題文やカテゴリなどはQuestionから取得するため、
  * ここでは回答履歴に由来する情報だけを持ちます。
  */
 export type ReviewQuestionStat = {

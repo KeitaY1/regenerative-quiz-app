@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { THEME_OPTIONS } from '@/constants/quiz'
-import type { QuizTheme } from '@/types/question'
+import { CATEGORY_OPTIONS } from '@/constants/quiz'
+import type { QuestionCategory } from '@/types/question'
 
-const model = defineModel<QuizTheme | 'all'>({ required: true })
+const model = defineModel<QuestionCategory | 'all'>({ required: true })
 </script>
 
 <template>
   <fieldset>
-    <legend class="text-lg font-black text-slate-900">学習テーマ</legend>
+    <legend class="text-lg font-black text-slate-900">学習カテゴリ</legend>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <button
-        v-for="option in THEME_OPTIONS"
+        v-for="option in CATEGORY_OPTIONS"
         :key="option.value"
         type="button"
         class="rounded-xl border bg-app-surface p-4 text-left transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

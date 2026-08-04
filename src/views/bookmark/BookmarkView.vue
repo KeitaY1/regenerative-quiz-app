@@ -11,17 +11,16 @@ import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
-import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
+import { CATEGORY_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
 import type { BookmarkItem } from '@/types/bookmark'
 import { useBookmarkStore } from '@/stores/bookmarkStore'
 import { useQuizStore } from '@/stores/quizStore'
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
+import type { Question, QuestionCategory } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
-type ThemeFilter = QuizTheme | 'all'
-type DifficultyFilter = Difficulty | 'all'
+type CategoryFilter = QuestionCategory | 'all'
 
 type BookmarkDisplayItem = BookmarkItem & {
   question: Question
@@ -34,36 +33,21 @@ const router = useRouter()
 const bookmarkStore = useBookmarkStore()
 const quizStore = useQuizStore()
 
-const selectedTheme = ref<ThemeFilter>('all')
-const selectedDifficulty = ref<DifficultyFilter>('all')
+const selectedCategory = ref<CategoryFilter>('all')
 const currentPage = ref(1)
 const isStartingQuiz = ref(false)
 const errorMessage = ref('')
 
-const themeOptions: Array<{
-  value: ThemeFilter
+const categoryOptions: Array<{
+  value: CategoryFilter
   label: string
 }> = [
   {
     value: 'all',
-    label: 'すべて',
+    label: '全カテゴリ',
   },
-  ...Object.entries(THEME_LABELS).map(([value, label]) => ({
-    value: value as QuizTheme,
-    label,
-  })),
-]
-
-const difficultyOptions: Array<{
-  value: DifficultyFilter
-  label: string
-}> = [
-  {
-    value: 'all',
-    label: 'すべて',
-  },
-  ...Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({
-    value: value as Difficulty,
+  ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
+    value: value as QuestionCategory,
     label,
   })),
 ]
@@ -103,13 +87,10 @@ const bookmarkItems = computed<BookmarkDisplayItem[]>(() => {
 // フィルター後の配列を唯一の基準にし、件数・ページング・一括出題を一致させる。
 const filteredItems = computed(() => {
   return bookmarkItems.value.filter((item) => {
-    const matchesTheme =
-      selectedTheme.value === 'all' || item.question.theme === selectedTheme.value
-
-    const matchesDifficulty =
-      selectedDifficulty.value === 'all' || item.question.difficulty === selectedDifficulty.value
-
-    return matchesTheme && matchesDifficulty
+    return (
+      selectedCategory.value === 'all'
+      || item.question.category === selectedCategory.value
+    )
   })
 })
 
@@ -222,7 +203,7 @@ const goToNextPage = (): void => {
 /**
  * 絞り込み条件を変えたら先頭ページへ戻します。
  */
-watch([selectedTheme, selectedDifficulty], () => {
+watch(selectedCategory, () => {
   currentPage.value = 1
   errorMessage.value = ''
 })
@@ -251,15 +232,6 @@ onMounted(async () => {
   }
 })
 
-const selectedThemeLabel = computed(() => {
-  return themeOptions.find((option) => option.value === selectedTheme.value)?.label ?? 'すべて'
-})
-
-const selectedDifficultyLabel = computed(() => {
-  return (
-    difficultyOptions.find((option) => option.value === selectedDifficulty.value)?.label ?? 'すべて'
-  )
-})
 </script>
 
 <template>
@@ -277,44 +249,14 @@ const selectedDifficultyLabel = computed(() => {
         <div
           class="grid gap-5 border-b border-slate-200 p-5 md:p-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end"
         >
-          <div class="grid gap-4 sm:grid-cols-2">
-            <!-- テーマ -->
+          <div class="max-w-md">
+            <!-- カテゴリ -->
             <label class="block">
-              <span class="mb-2 block text-sm font-bold text-slate-800"> テーマ </span>
+              <span class="mb-2 block text-sm font-bold text-slate-800"> 学習カテゴリ </span>
 
               <div class="relative">
-                <select v-model="selectedTheme" class="app-select min-h-13 font-medium">
-                  <option v-for="option in themeOptions" :key="option.value" :value="option.value">
-                    {{ option.label }}
-                  </option>
-                </select>
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-slate-600"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </div>
-            </label>
-
-            <!-- 難易度 -->
-            <label class="block">
-              <span class="mb-2 block text-sm font-bold text-slate-800"> 難易度 </span>
-
-              <div class="relative">
-                <select v-model="selectedDifficulty" class="app-select min-h-13 font-medium">
-                  <option
-                    v-for="option in difficultyOptions"
-                    :key="option.value"
-                    :value="option.value"
-                  >
+                <select v-model="selectedCategory" class="app-select min-h-13 font-medium">
+                  <option v-for="option in categoryOptions" :key="option.value" :value="option.value">
                     {{ option.label }}
                   </option>
                 </select>
@@ -392,7 +334,7 @@ const selectedDifficultyLabel = computed(() => {
           v-else-if="!pageErrorMessage && filteredItems.length === 0"
           class="m-5 md:m-6"
           title="条件に一致する問題はありません"
-          description="テーマまたは難易度を変更してください。"
+          description="カテゴリを変更してください。"
         />
 
         <!-- ブックマーク一覧 -->
@@ -404,10 +346,7 @@ const selectedDifficultyLabel = computed(() => {
           >
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-3">
-                <AppBadge tone="green"> テーマ：{{ THEME_LABELS[item.question.theme] }} </AppBadge>
-                <AppBadge tone="orange">
-                  難易度：{{ DIFFICULTY_LABELS[item.question.difficulty] }}
-                </AppBadge>
+                <AppBadge>{{ CATEGORY_LABELS[item.question.category] }}</AppBadge>
               </div>
 
               <h2 class="mt-3 text-sm font-black leading-7 text-slate-950 md:text-base">

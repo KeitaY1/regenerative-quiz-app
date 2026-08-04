@@ -19,9 +19,13 @@ export type QuizSessionWithAnswers = Prisma.QuizSessionGetPayload<{
 // 回答時点の問題内容を再現するため、QuizAnswer.questionSnapshotへ保存する構造。
 type QuestionSnapshot = {
   id: number
-  revisionId?: string
-  theme: 'basic' | 'stem_cell' | 'ips' | 'immune' | 'cell_culture'
-  difficulty: 'beginner' | 'intermediate' | 'advanced'
+  revisionId: string
+  category:
+    | 'cell_basics'
+    | 'culture_environment'
+    | 'basic_operations'
+    | 'state_evaluation'
+    | 'troubleshooting'
   question: string
   choices: string[]
   answerIndex: number
@@ -29,14 +33,13 @@ type QuestionSnapshot = {
   wrongChoiceExplanation?: Record<string, string>
 }
 
-const QUESTION_THEMES: QuestionSnapshot['theme'][] = [
-  'basic',
-  'stem_cell',
-  'ips',
-  'immune',
-  'cell_culture',
+const QUESTION_CATEGORIES: QuestionSnapshot['category'][] = [
+  'cell_basics',
+  'culture_environment',
+  'basic_operations',
+  'state_evaluation',
+  'troubleshooting',
 ]
-const DIFFICULTIES: QuestionSnapshot['difficulty'][] = ['beginner', 'intermediate', 'advanced']
 
 const isStringRecord = (value: unknown): value is Record<string, string> => {
   return isRecord(value) && Object.values(value).every((entry) => typeof entry === 'string')
@@ -53,9 +56,8 @@ const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
 
   return (
     isPositiveInt32(value.id) &&
-    (value.revisionId === undefined || isNonEmptyString(value.revisionId)) &&
-    QUESTION_THEMES.some((theme) => theme === value.theme) &&
-    DIFFICULTIES.some((difficulty) => difficulty === value.difficulty) &&
+    isNonEmptyString(value.revisionId) &&
+    QUESTION_CATEGORIES.some((category) => category === value.category) &&
     isNonEmptyString(value.question) &&
     Array.isArray(choices) &&
     choices.length > 0 &&
@@ -72,7 +74,7 @@ const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
 /** セッションと回答行を、日付・集計値・検証済みスナップショットを含む履歴へ変換する。 */
 export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
   const answers = session.answers.map((answer) => {
-    // 旧履歴や破損したJSONではスナップショットだけを省略し、回答行自体は残す。
+    // 破損したJSONではスナップショットだけを省略し、回答行自体は残す。
     const snapshot = isQuestionSnapshot(answer.questionSnapshot)
       ? answer.questionSnapshot
       : undefined
@@ -88,9 +90,9 @@ export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
     }
   })
 
-  // テーマは検証を通過した回答時点のスナップショットから重複なく復元する。
-  const themes = [
-    ...new Set(answers.flatMap((answer) => (answer.question ? [answer.question.theme] : []))),
+  // カテゴリは検証を通過した回答時点のスナップショットから重複なく復元する。
+  const categories = [
+    ...new Set(answers.flatMap((answer) => (answer.question ? [answer.question.category] : []))),
   ]
 
   // 保存済み件数を基準にし、回答行の欠損があってもセッション集計との整合を保つ。
@@ -104,8 +106,7 @@ export const mapQuizSessionToHistory = (session: QuizSessionWithAnswers) => {
     sessionId: session.id,
     mode: session.mode,
     completedAt: session.completedAt.toISOString(),
-    themes,
-    difficulty: session.difficultyFilter,
+    categories,
     questionCount: session.questionCount,
     correctCount: session.correctCount,
     correctRate,

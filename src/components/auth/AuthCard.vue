@@ -32,7 +32,7 @@ defineProps<{
             </svg>
           </div>
 
-          <p class="text-xl font-black text-app-text">再生医療クイズ</p>
+          <p class="text-xl font-black text-app-text">細胞培養クイズ</p>
         </div>
       </div>
 

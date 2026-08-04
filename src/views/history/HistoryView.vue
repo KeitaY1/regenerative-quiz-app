@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * 学習履歴を期間・テーマ・難易度で絞り込み、一覧と集計値を表示する画面。
+ * 学習履歴を期間・カテゴリで絞り込み、一覧と集計値を表示する画面。
  * 履歴はHistory Store、スナップショットの解決と集計はhistoryServiceへ委譲する。
  */
 import { computed, onMounted, ref, watch } from 'vue'
@@ -10,19 +10,17 @@ import AppAlert from '@/components/common/AppAlert.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
-import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
+import { CATEGORY_LABELS } from '@/constants/quiz'
 import { buildHistoryDetailPath } from '@/router/routes'
 import {
   filterHistories,
-  getHistoryThemeLabel,
+  getHistoryCategoryLabel,
   getTotalAnswerCount,
-  HistoryDifficultyFilter,
+  HistoryCategoryFilter,
   HistoryPeriodFilter,
-  HistoryThemeFilter,
 } from '@/services/history/historyService'
 import { useHistoryStore } from '@/stores/historyStore'
-import { useQuizStore } from '@/stores/quizStore'
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
+import type { QuestionCategory } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
@@ -31,16 +29,12 @@ const PAGE_SIZE = 10
 
 const router = useRouter()
 const historyStore = useHistoryStore()
-const quizStore = useQuizStore()
 
 const selectedPeriod = ref<HistoryPeriodFilter>('30days')
 
-const selectedTheme = ref<HistoryThemeFilter>('all')
-
-const selectedDifficulty = ref<HistoryDifficultyFilter>('all')
+const selectedCategory = ref<HistoryCategoryFilter>('all')
 
 const currentPage = ref(1)
-const errorMessage = ref('')
 
 const periodOptions: Array<{
   value: HistoryPeriodFilter
@@ -60,40 +54,19 @@ const periodOptions: Array<{
   },
 ]
 
-const themeOptions: Array<{
-  value: HistoryThemeFilter
+const categoryOptions: Array<{
+  value: HistoryCategoryFilter
   label: string
 }> = [
   {
     value: 'all',
-    label: 'すべて',
+    label: '全カテゴリ',
   },
-  ...Object.entries(THEME_LABELS).map(([value, label]) => ({
-    value: value as QuizTheme,
+  ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
+    value: value as QuestionCategory,
     label,
   })),
 ]
-
-const difficultyOptions: Array<{
-  value: HistoryDifficultyFilter
-  label: string
-}> = [
-  {
-    value: 'all',
-    label: 'すべて',
-  },
-  ...Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({
-    value: value as Difficulty,
-    label,
-  })),
-]
-
-// キーは問題ID、値は現在公開中の問題。スナップショットのない互換履歴の補完にだけ使う。
-const questionMap = computed(() => {
-  return new Map<number, Question>(
-    quizStore.allQuestions.map((question) => [question.id, question]),
-  )
-})
 
 // 保存済みスナップショットを優先して解決した問題情報で、表示条件をまとめて適用する。
 const filteredHistories = computed(() => {
@@ -101,10 +74,8 @@ const filteredHistories = computed(() => {
     historyStore.histories,
     {
       period: selectedPeriod.value,
-      theme: selectedTheme.value,
-      difficulty: selectedDifficulty.value,
+      category: selectedCategory.value,
     },
-    questionMap.value,
   )
 })
 
@@ -126,13 +97,12 @@ const paginatedHistories = computed(() => {
   return filteredHistories.value.slice(start, start + PAGE_SIZE)
 })
 
-// 履歴本体と互換履歴の補完用カタログが揃うまで、一覧の空状態を確定させない。
 const isPageLoading = computed(() => {
-  return historyStore.isLoading || quizStore.isLoading
+  return historyStore.isLoading
 })
 
 const pageErrorMessage = computed(() => {
-  return errorMessage.value || historyStore.errorMessage
+  return historyStore.errorMessage
 })
 
 const formatHistoryDateTime = (input: string): string => {
@@ -153,8 +123,7 @@ const formatHistoryDateTime = (input: string): string => {
 
 const resetFilters = (): void => {
   selectedPeriod.value = '30days'
-  selectedTheme.value = 'all'
-  selectedDifficulty.value = 'all'
+  selectedCategory.value = 'all'
 }
 
 const openDetail = async (historyId: string): Promise<void> => {
@@ -179,7 +148,7 @@ const goToNextPage = (): void => {
 }
 
 // フィルター変更後に範囲外のページを表示しないよう、常に先頭へ戻す。
-watch([selectedPeriod, selectedTheme, selectedDifficulty], () => {
+watch([selectedPeriod, selectedCategory], () => {
   currentPage.value = 1
 })
 
@@ -190,21 +159,9 @@ watch(totalPages, (newTotalPages) => {
 })
 
 onMounted(async () => {
-  // 履歴一覧と現在問題は互いに依存しないため、同時に準備して画面全体の待ち時間を短縮する。
-  errorMessage.value = ''
-
-  const [, questionLoadResult] = await Promise.allSettled([
-    historyStore.reload(),
-    quizStore.ensureQuestionsLoaded(),
-  ])
-
-  if (questionLoadResult.status === 'rejected') {
-    console.error(
-      '[HistoryView] 問題データの読み込みに失敗しました。',
-      questionLoadResult.reason,
-    )
-    errorMessage.value = '問題データを読み込めませんでした。'
-  }
+  await historyStore.reload().catch(() => {
+    // 利用者向けメッセージはHistory StoreのerrorMessageへ保持する。
+  })
 })
 </script>
 
@@ -220,7 +177,7 @@ onMounted(async () => {
       <section class="app-card overflow-hidden">
         <!-- フィルター -->
         <div
-          class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end md:p-6"
+          class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end md:p-6"
         >
           <label class="block">
             <span class="mb-2 block text-sm font-bold text-slate-800"> 期間 </span>
@@ -246,38 +203,11 @@ onMounted(async () => {
           </label>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-bold text-slate-800"> テーマ </span>
+            <span class="mb-2 block text-sm font-bold text-slate-800"> 学習カテゴリ </span>
 
             <div class="relative">
-              <select v-model="selectedTheme" class="app-select font-medium">
-                <option v-for="option in themeOptions" :key="option.value" :value="option.value">
-                  {{ option.label }}
-                </option>
-              </select>
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-slate-600"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
-          </label>
-
-          <label class="block">
-            <span class="mb-2 block text-sm font-bold text-slate-800"> 難易度 </span>
-
-            <div class="relative">
-              <select v-model="selectedDifficulty" class="app-select font-medium">
-                <option
-                  v-for="option in difficultyOptions"
-                  :key="option.value"
-                  :value="option.value"
-                >
+              <select v-model="selectedCategory" class="app-select font-medium">
+                <option v-for="option in categoryOptions" :key="option.value" :value="option.value">
                   {{ option.label }}
                 </option>
               </select>
@@ -358,7 +288,7 @@ onMounted(async () => {
           :description="
             historyStore.histories.length === 0
               ? ''
-              : '期間、テーマ、難易度の条件を変更してください。'
+              : '期間またはカテゴリの条件を変更してください。'
           "
         />
 
@@ -372,7 +302,7 @@ onMounted(async () => {
               <tr class="border-b border-slate-200 bg-slate-50">
                 <th class="px-3 py-3 text-left text-sm font-black text-slate-700">日時 ↓</th>
 
-                <th class="px-3 py-3 text-left text-sm font-black text-slate-700">テーマ</th>
+                <th class="px-3 py-3 text-left text-sm font-black text-slate-700">カテゴリ</th>
 
                 <th class="px-3 py-3 text-center text-sm font-black text-slate-700">出題数</th>
 
@@ -393,7 +323,7 @@ onMounted(async () => {
                 </td>
 
                 <td class="px-3 py-4 font-medium text-slate-800">
-                  {{ getHistoryThemeLabel(history, questionMap) }}
+                  {{ getHistoryCategoryLabel(history) }}
                 </td>
 
                 <td class="px-3 py-4 text-center font-medium text-slate-800">
@@ -425,7 +355,7 @@ onMounted(async () => {
             class="rounded-xl border border-slate-300 p-4"
           >
             <h2 class="font-black leading-7 text-slate-900">
-              {{ getHistoryThemeLabel(history, questionMap) }}
+              {{ getHistoryCategoryLabel(history) }}
             </h2>
 
             <p class="mt-1 text-sm font-medium text-app-muted">

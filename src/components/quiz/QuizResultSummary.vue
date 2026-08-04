@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getThemeLabel } from '@/constants/quiz'
+import { getCategoryLabel } from '@/constants/quiz'
 import type { QuizSummary } from '@/types/quiz'
 
 const props = defineProps<{
   summary: QuizSummary
 }>()
 
-const themeText = computed(() => {
-  return props.summary.themes.length === 1 ? getThemeLabel(props.summary.themes[0]) : 'すべて'
+const categoryText = computed(() => {
+  return props.summary.categories.length === 1
+    ? getCategoryLabel(props.summary.categories[0])
+    : '全カテゴリ'
 })
 </script>
 
@@ -76,15 +78,11 @@ const themeText = computed(() => {
     </div>
 
     <div class="border-t border-app-border px-5 py-5 sm:px-6 md:px-8">
-      <h2 class="text-lg font-black text-slate-900">今回の学習テーマ</h2>
-      <div class="mt-4 grid gap-3 text-base font-bold text-slate-700 sm:grid-cols-2">
+      <h2 class="text-lg font-black text-slate-900">今回の学習カテゴリ</h2>
+      <div class="mt-4 text-base font-bold text-slate-700">
         <p class="flex items-start gap-2 rounded-lg bg-slate-50 px-4 py-3">
           <span aria-hidden="true">▤</span>
-          <span class="min-w-0 wrap-break-word">{{ themeText }}</span>
-        </p>
-        <p class="rounded-lg bg-slate-50 px-4 py-3">
-          <span aria-hidden="true">▥</span>
-          難易度：<span class="text-app-text">{{ summary.difficultyLabel }}</span>
+          <span class="min-w-0 wrap-break-word">{{ categoryText }}</span>
         </p>
       </div>
     </div>
