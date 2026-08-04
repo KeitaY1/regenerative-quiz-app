@@ -10,6 +10,8 @@ const props = withDefaults(
     size?: Size
     type?: 'button' | 'submit' | 'reset'
     disabled?: boolean
+    loading?: boolean
+    loadingLabel?: string
     fullWidth?: boolean
   }>(),
   {
@@ -17,12 +19,16 @@ const props = withDefaults(
     size: 'md',
     type: 'button',
     disabled: false,
+    loading: false,
+    loadingLabel: '処理中...',
     fullWidth: false,
   },
 )
 
+const isDisabled = computed(() => props.disabled || props.loading)
+
 const variantClasses = computed(() => {
-  if (props.disabled) {
+  if (isDisabled.value) {
     return 'cursor-not-allowed border-app-border bg-slate-100 text-app-muted shadow-none'
   }
 
@@ -50,10 +56,17 @@ const sizeClasses = computed(() => {
 <template>
   <button
     :type="props.type"
-    :disabled="props.disabled"
-    class="inline-flex items-center justify-center gap-2 rounded-xl border text-center font-bold leading-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
+    :disabled="isDisabled"
+    :aria-busy="props.loading || undefined"
+    class="relative inline-flex items-center justify-center gap-2 rounded-xl border text-center font-bold leading-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:translate-y-px"
     :class="[variantClasses, sizeClasses, props.fullWidth ? 'w-full' : '']"
   >
-    <slot />
+    <span
+      v-if="props.loading"
+      class="absolute left-4 size-5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+      aria-hidden="true"
+    />
+    <span v-if="props.loading">{{ props.loadingLabel }}</span>
+    <slot v-else />
   </button>
 </template>

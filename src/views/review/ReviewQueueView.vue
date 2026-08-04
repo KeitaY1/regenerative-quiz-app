@@ -283,12 +283,17 @@ watch(totalPages, (newTotalPages) => {
 onMounted(async () => {
   pageError.value = ''
 
-  try {
-    // 履歴統計へ問題文・テーマ・難易度を付与するため、現在カタログを準備する。
-    await quizStore.ensureQuestionsLoaded()
-  } catch (error) {
-    console.error('[ReviewQueueView] 問題の読み込みに失敗しました。', error)
+  // 復習統計の履歴と表示用カタログは独立しているため、両方の通信を同時に開始する。
+  const [, questionLoadResult] = await Promise.allSettled([
+    historyStore.ensureLoaded(),
+    quizStore.ensureQuestionsLoaded(),
+  ])
 
+  if (questionLoadResult.status === 'rejected') {
+    console.error(
+      '[ReviewQueueView] 問題の読み込みに失敗しました。',
+      questionLoadResult.reason,
+    )
     pageError.value = '問題データを読み込めませんでした。'
   }
 })

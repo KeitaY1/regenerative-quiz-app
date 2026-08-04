@@ -8,12 +8,27 @@ import { json, methodNotAllowed } from './_shared/http'
 import { listPublishedQuestions } from './_shared/questionCatalogService'
 
 const handler: Handler = async (event) => {
+  const startedAt = performance.now()
+
   try {
     if (event.httpMethod !== 'GET') {
       return methodNotAllowed(['GET'])
     }
 
-    return json(200, await listPublishedQuestions())
+    const dbStartedAt = performance.now()
+    const questions = await listPublishedQuestions()
+
+    return json(200, questions, {
+      serverTiming: {
+        startedAt,
+        metrics: [
+          {
+            name: 'db',
+            duration: performance.now() - dbStartedAt,
+          },
+        ],
+      },
+    })
   } catch (error) {
     return handleFunctionError(error)
   }

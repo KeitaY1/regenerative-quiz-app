@@ -76,6 +76,40 @@ const waitForTransaction = (transaction: IDBTransaction): Promise<void> => {
 }
 
 export const questionCacheService = {
+  /** versionと問題一覧を1回のDB接続・transactionで読み出す。 */
+  async getSnapshot(): Promise<{
+    catalogVersion: string | null
+    questions: PersistedQuestion[]
+  }> {
+    const database = await openDatabase()
+
+    try {
+      const transaction = database.transaction(
+        [QUESTION_STORE, META_STORE],
+        'readonly',
+      )
+      const catalogVersionRequest = transaction
+        .objectStore(META_STORE)
+        .get(CATALOG_VERSION_KEY)
+      const questionsRequest = transaction
+        .objectStore(QUESTION_STORE)
+        .getAll()
+      const [catalogVersion, questions] = await Promise.all([
+        requestToPromise(catalogVersionRequest),
+        requestToPromise(questionsRequest),
+      ])
+
+      return {
+        catalogVersion:
+          typeof catalogVersion === 'string' ? catalogVersion : null,
+        // IndexedDBは外部入力なので、取得後の問題構造はquestionServiceでも検証する。
+        questions: questions as PersistedQuestion[],
+      }
+    } finally {
+      database.close()
+    }
+  },
+
   // nullは未保存・型不一致を表し、Repositoryにサーバー取得を判断させる。
   async getCatalogVersion(): Promise<string | null> {
     const database = await openDatabase()
