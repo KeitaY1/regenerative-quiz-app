@@ -38,6 +38,8 @@ const getWeekStartUtc = (timezoneOffsetMinutes: number): Date => {
 }
 
 const handler: Handler = async (event) => {
+  const startedAt = performance.now()
+
   try {
     if (event.httpMethod !== 'GET') {
       return methodNotAllowed(['GET'])
@@ -59,6 +61,7 @@ const handler: Handler = async (event) => {
     }
 
     // sessionの所有者条件を通じて、認証ユーザーの回答だけを週初以降で数える。
+    const dbStartedAt = performance.now()
     const count = await prisma.quizAnswer.count({
       where: {
         session: {
@@ -69,10 +72,25 @@ const handler: Handler = async (event) => {
         },
       },
     })
+    const dbDuration = performance.now() - dbStartedAt
 
-    return json(200, {
-      count,
-    })
+    return json(
+      200,
+      {
+        count,
+      },
+      {
+        serverTiming: {
+          startedAt,
+          metrics: [
+            {
+              name: 'db',
+              duration: dbDuration,
+            },
+          ],
+        },
+      },
+    )
   } catch (error) {
     return handleFunctionError(error)
   }

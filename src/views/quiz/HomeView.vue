@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /* クイズ条件を受け取り、Quiz Storeでセッションを作成して回答画面へ遷移する開始画面。 */
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
@@ -10,19 +11,39 @@ import { useQuizStore } from '@/stores/quizStore'
 import type { QuizStartConfig } from '@/types/quiz'
 import PageHeader from '@/components/common/PageHeader.vue'
 import AppAlert from '@/components/common/AppAlert.vue'
+import { measureAsync } from '@/utils/performance'
 
 const router = useRouter()
 const authStore = useAuthStore()
 const quizStore = useQuizStore()
+const isStartingQuiz = ref(false)
 
 const handleStart = async (config: QuizStartConfig): Promise<void> => {
-  // 問題カタログの取得・条件一致件数の検証はStoreへ委ねる。
-  const started = await quizStore.startQuiz(config)
+  if (isStartingQuiz.value) {
+    return
+  }
 
-  if (started) {
-    await router.push(ROUTES.QUIZ)
+  isStartingQuiz.value = true
+
+  try {
+    await measureAsync('quiz-start.total', async () => {
+      // 問題カタログの取得・条件一致件数の検証はStoreへ委ねる。
+      const started = await quizStore.startQuiz(config)
+
+      if (started) {
+        await router.push(ROUTES.QUIZ)
+      }
+    })
+  } finally {
+    // 取得・選択・遷移のどこで失敗しても、開始操作を再実行できる状態へ戻す。
+    isStartingQuiz.value = false
   }
 }
+
+onMounted(() => {
+  // 条件を選んでいる時間に問題準備を進め、開始画面の初期描画自体は待たせない。
+  void quizStore.prefetchQuestions()
+})
 </script>
 
 <template>
@@ -41,7 +62,7 @@ const handleStart = async (config: QuizStartConfig): Promise<void> => {
         {{ quizStore.errorMessage }}
       </AppAlert>
 
-      <QuizStartForm @start="handleStart" />
+      <QuizStartForm :is-starting="isStartingQuiz" @start="handleStart" />
     </div>
   </AppLayout>
 </template>

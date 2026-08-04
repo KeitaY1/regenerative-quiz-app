@@ -9,6 +9,8 @@ import { json, methodNotAllowed } from './_shared/http'
 import { listPublishedQuestions } from './_shared/questionCatalogService'
 
 const handler: Handler = async (event) => {
+  const startedAt = performance.now()
+
   try {
     if (event.httpMethod !== 'GET') {
       return methodNotAllowed(['GET'])
@@ -17,7 +19,20 @@ const handler: Handler = async (event) => {
     // 問題本文や正解を含むため、取得前にアクセストークンを検証する。
     await requireUserId(event)
 
-    return json(200, await listPublishedQuestions())
+    const dbStartedAt = performance.now()
+    const questions = await listPublishedQuestions()
+
+    return json(200, questions, {
+      serverTiming: {
+        startedAt,
+        metrics: [
+          {
+            name: 'db',
+            duration: performance.now() - dbStartedAt,
+          },
+        ],
+      },
+    })
   } catch (error) {
     return handleFunctionError(error)
   }
