@@ -27,6 +27,7 @@ import type {
   QuizSummary,
 } from '@/types/quiz'
 import { createId } from '@/utils/id'
+import { measureSync } from '@/utils/performance'
 
 const DEFAULT_CONFIG: QuizStartConfig = {
   theme: 'all',
@@ -54,6 +55,13 @@ export const useQuizStore = defineStore('quiz', () => {
   const isRecoveryPromptVisible = ref(false)
 
   const isSessionHistorySaved = ref(false)
+
+  let questionLoadRequest: {
+    isAuthenticated: boolean
+    promise: Promise<void>
+  } | null = null
+
+  let startOperationPromise: Promise<boolean> | null = null
 
   const getCurrentSessionOwner = (): QuizSessionOwner => {
     const userId = authStore.user?.id
@@ -170,19 +178,49 @@ export const useQuizStore = defineStore('quiz', () => {
     return true
   }
 
+  const loadQuestions = (isAuthenticated: boolean): Promise<void> => {
+    if (allQuestions.value.length > 0) {
+      return Promise.resolve()
+    }
+
+    if (
+      questionLoadRequest?.isAuthenticated === isAuthenticated
+    ) {
+      // 複数画面や事前取得と開始操作が重なっても、同じAPI・IndexedDB処理を1回に集約する。
+      return questionLoadRequest.promise
+    }
+
+    isLoading.value = true
+
+    const request = {
+      isAuthenticated,
+      promise: loadAllQuestions(isAuthenticated).then((questions) => {
+        allQuestions.value = questions
+      }),
+    }
+
+    questionLoadRequest = request
+
+    void request.promise.finally(() => {
+      if (questionLoadRequest === request) {
+        questionLoadRequest = null
+        isLoading.value = false
+      }
+    }).catch(() => {
+      // 呼び出し元のawaitへ失敗を返し、finallyから未処理Promiseだけを発生させない。
+    })
+
+    return request.promise
+  }
+
   /** 問題が未読込の場合だけRepository経由でカタログを準備する。 */
   const ensureQuestionsLoaded = async (
     isAuthenticated = authStore.isAuthenticated,
   ): Promise<void> => {
-    if (allQuestions.value.length > 0) {
-      return
-    }
-
-    isLoading.value = true
     errorMessage.value = ''
 
     try {
-      allQuestions.value = await loadAllQuestions(isAuthenticated)
+      await loadQuestions(isAuthenticated)
     } catch (error) {
       console.error('[quizStore] 問題データの読み込みに失敗しました。', error)
 
@@ -192,8 +230,15 @@ export const useQuizStore = defineStore('quiz', () => {
           : '問題データを読み込めませんでした。'
 
       throw error
-    } finally {
-      isLoading.value = false
+    }
+  }
+
+  /** 選択中に準備を進め、失敗時は開始ボタンから同じ経路を再試行できる状態を維持する。 */
+  const prefetchQuestions = async (): Promise<void> => {
+    try {
+      await loadQuestions(authStore.isAuthenticated)
+    } catch {
+      // 事前取得だけの失敗では画面をエラーにせず、明示的な開始操作時に再試行する。
     }
   }
 
@@ -214,15 +259,25 @@ export const useQuizStore = defineStore('quiz', () => {
       return false
     }
 
-    const candidates = filterQuestions(
-      allQuestions.value,
-      config.theme,
-      config.difficulty,
-    )
+    const selection = measureSync('question-selection', () => {
+      const candidates = filterQuestions(
+        allQuestions.value,
+        config.theme,
+        config.difficulty,
+      )
+
+      return {
+        candidateCount: candidates.length,
+        questions:
+          candidates.length >= config.questionCount
+            ? pickQuestions(candidates, config.questionCount)
+            : [],
+      }
+    })
 
     // 指定件数を満たせない条件では、不完全なセッションを作らない。
-    if (candidates.length < config.questionCount) {
-      errorMessage.value = `条件に一致する問題が ${candidates.length} 問しかありません。条件を変更してください。`
+    if (selection.candidateCount < config.questionCount) {
+      errorMessage.value = `条件に一致する問題が ${selection.candidateCount} 問しかありません。条件を変更してください。`
 
       return false
     }
@@ -233,7 +288,7 @@ export const useQuizStore = defineStore('quiz', () => {
       mode: 'normal',
       startedAt: new Date().toISOString(),
       config,
-      questions: pickQuestions(candidates, config.questionCount),
+      questions: selection.questions,
       answers: [],
       currentIndex: 0,
       selectedAnswerIndex: null,
@@ -262,9 +317,13 @@ export const useQuizStore = defineStore('quiz', () => {
       return false
     }
 
-    const questions = allQuestions.value.filter((question) =>
-      questionIds.includes(question.id),
-    )
+    const questions = measureSync('question-selection', () => {
+      const requestedQuestionIds = new Set(questionIds)
+
+      return allQuestions.value.filter((question) =>
+        requestedQuestionIds.has(question.id),
+      )
+    })
 
     if (questions.length === 0) {
       errorMessage.value = '復習対象の問題がありません。'
@@ -291,13 +350,36 @@ export const useQuizStore = defineStore('quiz', () => {
     return true
   }
 
-  /** 選択条件で候補を絞り、指定件数をランダムに選んで通常クイズを開始する。 */
-  const startQuiz = async (config: QuizStartConfig): Promise<boolean> => {
-    if (shouldRequestRecoveryBeforeStarting()) {
-      return false
+  const runStartOperation = async (
+    operation: () => Promise<boolean>,
+  ): Promise<boolean> => {
+    if (startOperationPromise) {
+      // クリック・Enter・別コンポーネントの開始要求が重なっても、セッションを二重生成しない。
+      return startOperationPromise
     }
 
-    return startQuizWithoutRecoveryCheck(config)
+    const request = operation()
+
+    startOperationPromise = request
+
+    try {
+      return await request
+    } finally {
+      if (startOperationPromise === request) {
+        startOperationPromise = null
+      }
+    }
+  }
+
+  /** 選択条件で候補を絞り、指定件数をランダムに選んで通常クイズを開始する。 */
+  const startQuiz = async (config: QuizStartConfig): Promise<boolean> => {
+    return runStartOperation(async () => {
+      if (shouldRequestRecoveryBeforeStarting()) {
+        return false
+      }
+
+      return startQuizWithoutRecoveryCheck(config)
+    })
   }
 
   /** 履歴・ブックマーク等が指定した問題IDだけで復習セッションを開始する。 */
@@ -305,11 +387,13 @@ export const useQuizStore = defineStore('quiz', () => {
     questionIds: number[],
     mode: QuizMode = 'review',
   ): Promise<boolean> => {
-    if (shouldRequestRecoveryBeforeStarting()) {
-      return false
-    }
+    return runStartOperation(async () => {
+      if (shouldRequestRecoveryBeforeStarting()) {
+        return false
+      }
 
-    return startReviewQuizWithoutRecoveryCheck(questionIds, mode)
+      return startReviewQuizWithoutRecoveryCheck(questionIds, mode)
+    })
   }
 
   // currentIndexを唯一の基準として、クイズ画面と解説画面へ同じ問題を公開する。
@@ -622,6 +706,7 @@ export const useQuizStore = defineStore('quiz', () => {
     hasRecoverableQuiz,
     summary,
     ensureQuestionsLoaded,
+    prefetchQuestions,
     startQuiz,
     startReviewQuiz,
     selectAnswer,

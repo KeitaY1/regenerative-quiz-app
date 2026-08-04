@@ -19,9 +19,9 @@ import { createSaveHistoryRequest } from '@/types/persistence'
 import type { History } from '@/types/history'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { useAuthStore } from '@/stores/authStore'
+import { measureAsync } from '@/utils/performance'
 
-// 一覧と週間回答数を複数画面から要求されても、同じ読込Promiseへ合流させる。
-let loadPromise: Promise<void> | null = null
+export type AsyncOperationStatus = 'idle' | 'loading' | 'success' | 'error'
 
 // Routerが404・未認証・一時障害を同じ「履歴なし」と扱わないための結果型。
 export type HistoryDetailLoadResult =
@@ -45,7 +45,12 @@ export type HistoryDetailLoadResult =
 export const useHistoryStore = defineStore('history', () => {
   const histories = ref<History[]>([])
 
-  const weeklyAnswerCount = ref(0)
+  // 未取得を0件として表示しないよう、確定前はnullと明示的な状態で表す。
+  const weeklyAnswerCount = ref<number | null>(null)
+
+  const weeklyAnswerCountStatus = ref<AsyncOperationStatus>('idle')
+
+  const weeklyAnswerCountErrorMessage = ref('')
 
   const isLoading = ref(false)
 
@@ -59,6 +64,33 @@ export const useHistoryStore = defineStore('history', () => {
   // Store内の履歴がどの認証ユーザーから取得されたかを示す。
   const loadedForUserId = ref<string | null>(null)
 
+  const weeklyAnswerCountLoadedForUserId = ref<string | null>(null)
+
+  const historySaveStatus = ref<AsyncOperationStatus>('idle')
+
+  const historySaveSessionId = ref<string | null>(null)
+
+  const historySaveUserId = ref<string | null>(null)
+
+  const historySaveErrorMessage = ref('')
+
+  let historyLoadRequest: {
+    userId: string
+    promise: Promise<void>
+  } | null = null
+
+  let weeklyAnswerCountLoadRequest: {
+    userId: string
+    isRevalidation: boolean
+    promise: Promise<void>
+  } | null = null
+
+  let historySaveRequest: {
+    userId: string
+    sessionId: string
+    promise: Promise<boolean>
+  } | null = null
+
   const getCurrentUserId = (): string | null => {
     const authStore = useAuthStore()
 
@@ -67,14 +99,21 @@ export const useHistoryStore = defineStore('history', () => {
 
   const clear = (): void => {
     histories.value = []
-    weeklyAnswerCount.value = 0
+    weeklyAnswerCount.value = null
+    weeklyAnswerCountStatus.value = 'idle'
+    weeklyAnswerCountErrorMessage.value = ''
     isLoaded.value = false
     loadedForUserId.value = null
+    weeklyAnswerCountLoadedForUserId.value = null
     errorMessage.value = ''
     detailErrorMessage.value = ''
+    historySaveStatus.value = 'idle'
+    historySaveSessionId.value = null
+    historySaveUserId.value = null
+    historySaveErrorMessage.value = ''
   }
 
-  /** 履歴一覧と週間回答数を並行取得し、同じユーザーのStoreへまとめて反映する。 */
+  /** 履歴一覧だけを取得し、週間カード表示のための不要な全件取得を発生させない。 */
   const reload = async (force = false): Promise<void> => {
     const userId = getCurrentUserId()
 
@@ -88,59 +127,150 @@ export const useHistoryStore = defineStore('history', () => {
       return
     }
 
-    if (loadPromise) {
-      await loadPromise
+    if (historyLoadRequest?.userId === userId) {
+      await historyLoadRequest.promise
       return
     }
 
     isLoading.value = true
     errorMessage.value = ''
 
-    loadPromise = (async () => {
-      try {
-        const [remoteHistories, weeklyResult] = await Promise.all([
-          historyApi.list(),
-          historyApi.getWeeklyAnswerCount(),
-        ])
+    const request = {
+      userId,
+      promise: (async () => {
+        try {
+          const remoteHistories = await historyApi.list()
 
-        if (getCurrentUserId() !== userId) {
-          // 取得中に認証ユーザーが変わった結果は、現在のStoreへ混在させない。
-          return
+          if (getCurrentUserId() !== userId) {
+            // 取得中に認証ユーザーが変わった結果は、現在のStoreへ混在させない。
+            return
+          }
+
+          // 一覧取得中に結果保存が完了しても、新しいセッションを古い一覧レスポンスで消さない。
+          histories.value = sortHistoriesByNewest(
+            remoteHistories.reduce(
+              (mergedHistories, remoteHistory) =>
+                upsertHistory(mergedHistories, remoteHistory),
+              histories.value,
+            ),
+          )
+
+          loadedForUserId.value = userId
+
+          isLoaded.value = true
+        } catch (error) {
+          if (getCurrentUserId() === userId) {
+            console.error('[historyStore] 学習履歴の取得に失敗しました。', error)
+
+            errorMessage.value =
+              error instanceof Error
+                ? error.message
+                : '学習履歴を取得できませんでした。'
+          }
+
+          throw error
         }
+      })(),
+    }
 
-        histories.value = sortHistoriesByNewest(remoteHistories)
+    historyLoadRequest = request
 
-        weeklyAnswerCount.value = weeklyResult.count
-
-        loadedForUserId.value = userId
-
-        isLoaded.value = true
-      } catch (error) {
-        console.error('[historyStore] 学習履歴の取得に失敗しました。', error)
-
-        errorMessage.value =
-          error instanceof Error
-            ? error.message
-            : '学習履歴を取得できませんでした。'
-
-        throw error
-      } finally {
+    try {
+      await request.promise
+    } finally {
+      if (historyLoadRequest === request) {
+        historyLoadRequest = null
         isLoading.value = false
-
-        loadPromise = null
       }
-    })()
-
-    await loadPromise
+    }
   }
 
   const ensureLoaded = async (): Promise<void> => {
     await reload(false)
   }
 
+  /** 週間件数だけを取得し、同一ユーザーの進行中リクエストと成功済み値を再利用する。 */
+  const reloadWeeklyAnswerCount = async (force = false): Promise<void> => {
+    const userId = getCurrentUserId()
+
+    if (!userId) {
+      clear()
+      return
+    }
+
+    const hasCachedCount =
+      weeklyAnswerCountStatus.value === 'success'
+      && weeklyAnswerCount.value !== null
+      && weeklyAnswerCountLoadedForUserId.value === userId
+
+    if (!force && hasCachedCount) {
+      return
+    }
+
+    const activeWeeklyRequest = weeklyAnswerCountLoadRequest
+
+    if (activeWeeklyRequest?.userId === userId) {
+      await activeWeeklyRequest.promise
+
+      if (force && !activeWeeklyRequest.isRevalidation) {
+        // 保存と初回取得が重なった場合は、保存成立後の件数をもう一度確認する。
+        await reloadWeeklyAnswerCount(true)
+      }
+
+      return
+    }
+
+    // 有効な件数がある再検証では値を残し、画面遷移ごとのスケルトン再表示を避ける。
+    if (!hasCachedCount) {
+      weeklyAnswerCount.value = null
+      weeklyAnswerCountStatus.value = 'loading'
+    }
+    weeklyAnswerCountErrorMessage.value = ''
+
+    const request = {
+      userId,
+      isRevalidation: force,
+      promise: measureAsync('weekly-answer-count.load', async () => {
+        try {
+          const weeklyResult = await historyApi.getWeeklyAnswerCount()
+
+          if (getCurrentUserId() !== userId) {
+            return
+          }
+
+          weeklyAnswerCount.value = weeklyResult.count
+          weeklyAnswerCountLoadedForUserId.value = userId
+          weeklyAnswerCountStatus.value = 'success'
+        } catch (error) {
+          if (getCurrentUserId() === userId && !hasCachedCount) {
+            weeklyAnswerCount.value = null
+            weeklyAnswerCountStatus.value = 'error'
+            weeklyAnswerCountErrorMessage.value = '取得できませんでした'
+          }
+
+          throw error
+        }
+      }),
+    }
+
+    weeklyAnswerCountLoadRequest = request
+
+    try {
+      await request.promise
+    } finally {
+      if (weeklyAnswerCountLoadRequest === request) {
+        weeklyAnswerCountLoadRequest = null
+      }
+    }
+  }
+
+  const ensureWeeklyAnswerCountLoaded = async (): Promise<void> => {
+    await reloadWeeklyAnswerCount(false)
+  }
+
   /**
    * 完了したクイズを即座に一覧へ反映し、Netlify Functionへ永続化する。
-   * 保存成功後はサーバーのスナップショット付き履歴と週間回答数で置き換える。
+   * 保存Promiseと結果をStoreへ保持し、結果画面を離れた後や再マウント時も二重送信しない。
    */
   const addSessionHistory = async (
     session: QuizSession,
@@ -158,7 +288,26 @@ export const useHistoryStore = defineStore('history', () => {
       return false
     }
 
+    if (
+      historySaveStatus.value === 'success'
+      && historySaveSessionId.value === session.id
+      && historySaveUserId.value === userId
+    ) {
+      return true
+    }
+
+    if (
+      historySaveRequest?.userId === userId
+      && historySaveRequest.sessionId === session.id
+    ) {
+      // ResultViewの再マウントや再試行が重なっても、同じ保存完了を待つ。
+      return historySaveRequest.promise
+    }
+
     const previous = histories.value
+    const previousHistoryForSession = previous.find(
+      (history) => history.sessionId === session.id,
+    )
 
     // 結果画面を待たせず履歴へ反映するための、回答中Questionを含む仮履歴。
     const optimisticHistory = createHistoryFromSession(session, summary)
@@ -167,29 +316,85 @@ export const useHistoryStore = defineStore('history', () => {
       upsertHistory(histories.value, optimisticHistory),
     )
 
+    historySaveStatus.value = 'loading'
+    historySaveSessionId.value = session.id
+    historySaveUserId.value = userId
+    historySaveErrorMessage.value = ''
+
+    const request = {
+      userId,
+      sessionId: session.id,
+      promise: measureAsync('history-save.total', async () => {
+        try {
+          const savedHistory = await historyApi.save(
+            createSaveHistoryRequest(session),
+          )
+
+          if (getCurrentUserId() !== userId) {
+            // ログアウト後に完了したレスポンスで、前ユーザーの履歴を復元しない。
+            return false
+          }
+
+          histories.value = sortHistoriesByNewest(
+            upsertHistory(histories.value, savedHistory),
+          )
+          loadedForUserId.value = userId
+
+          if (
+            historySaveSessionId.value === session.id
+            && historySaveUserId.value === userId
+          ) {
+            historySaveStatus.value = 'success'
+          }
+
+          // 週間件数の再検証は保存成立の条件ではないため、結果画面の操作を待たせない。
+          void reloadWeeklyAnswerCount(true).catch(() => {
+            // 初回取得失敗だけは週間カード自身の状態で案内する。
+          })
+
+          return true
+        } catch (error) {
+          if (getCurrentUserId() === userId) {
+            // このセッションの仮履歴だけを戻し、並行して追加された別履歴は維持する。
+            const historiesWithoutFailedSession = histories.value.filter(
+              (history) => history.sessionId !== session.id,
+            )
+            histories.value = previousHistoryForSession
+              ? sortHistoriesByNewest(
+                  upsertHistory(
+                    historiesWithoutFailedSession,
+                    previousHistoryForSession,
+                  ),
+                )
+              : historiesWithoutFailedSession
+
+            if (
+              historySaveSessionId.value === session.id
+              && historySaveUserId.value === userId
+            ) {
+              historySaveStatus.value = 'error'
+              historySaveErrorMessage.value =
+                error instanceof Error
+                  ? error.message
+                  : '学習結果を保存できませんでした。'
+            }
+
+            console.error('[historyStore] 学習結果の保存に失敗しました。', error)
+          }
+
+          throw error
+        }
+      }),
+    }
+
+    historySaveRequest = request
+
     try {
-      const savedHistory = await historyApi.save(
-        createSaveHistoryRequest(session),
-      )
-
-      histories.value = sortHistoriesByNewest(
-        upsertHistory(histories.value, savedHistory),
-      )
-
-      const weeklyResult = await historyApi.getWeeklyAnswerCount()
-
-      weeklyAnswerCount.value = weeklyResult.count
-
-      isLoaded.value = true
-      loadedForUserId.value = userId
-      return true
-    } catch (error) {
-      // 保存に失敗した仮履歴を残さず、操作前の一覧へ戻す。
-      histories.value = previous
-
-      console.error('[historyStore] 学習結果の保存に失敗しました。', error)
-
-      throw error
+      return await request.promise
+    } finally {
+      if (historySaveRequest === request) {
+        historySaveRequest = null
+      }
     }
   }
 
@@ -323,7 +528,7 @@ export const useHistoryStore = defineStore('history', () => {
   })
 
   const weeklyAnswerDelta = computed(() => {
-    return weeklyAnswerCount.value - previousWeeklyAnswerCount.value
+    return (weeklyAnswerCount.value ?? 0) - previousWeeklyAnswerCount.value
   })
 
   const weakThemes = computed(() => {
@@ -341,15 +546,11 @@ export const useHistoryStore = defineStore('history', () => {
     }
   })
 
-  if (getCurrentUserId()) {
-    void ensureLoaded().catch(() => {
-      // StoreのerrorMessageへ保存します。
-    })
-  }
-
   return {
     histories,
     weeklyAnswerCount,
+    weeklyAnswerCountStatus,
+    weeklyAnswerCountErrorMessage,
     isLoading,
     isLoaded,
     errorMessage,
@@ -359,11 +560,16 @@ export const useHistoryStore = defineStore('history', () => {
     weeklyAnswerDelta,
     weakThemes,
     learningStreakDays,
+    historySaveStatus,
+    historySaveSessionId,
+    historySaveErrorMessage,
     addSessionHistory,
     getHistoryById,
     loadHistoryById,
     reload,
     ensureLoaded,
+    reloadWeeklyAnswerCount,
+    ensureWeeklyAnswerCountLoaded,
     clear,
   }
 })

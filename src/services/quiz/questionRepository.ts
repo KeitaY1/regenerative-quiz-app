@@ -3,20 +3,24 @@
  * カタログversionが一致する場合はキャッシュを使い、通信失敗時にも既存問題をフォールバックする。
  */
 import { questionApi } from '@/services/api/questionApi'
+import { measureAsync } from '@/utils/performance'
 import { questionCacheService } from './questionCacheService'
 import type { PersistedQuestion } from '@/types/persistence'
 
 export const questionRepository = {
   async loadAll(isAuthenticated: boolean): Promise<PersistedQuestion[]> {
-    // versionと問題一覧は同じIndexedDBから並行取得し、後続の更新要否判定に使う。
+    // versionと問題一覧を同じIndexedDB transactionで取得し、DBを二重に開かない。
     let cachedVersion: string | null = null
     let cachedQuestions: PersistedQuestion[] = []
 
     try {
-      ;[cachedVersion, cachedQuestions] = await Promise.all([
-        questionCacheService.getCatalogVersion(),
-        questionCacheService.getQuestions(),
-      ])
+      const cacheSnapshot = await measureAsync(
+        'question-cache.read',
+        () => questionCacheService.getSnapshot(),
+      )
+
+      cachedVersion = cacheSnapshot.catalogVersion
+      cachedQuestions = cacheSnapshot.questions
     } catch (error) {
       // IndexedDBが無効な環境でも、サーバーAPIだけで問題取得を続行する。
       console.warn(
@@ -26,18 +30,27 @@ export const questionRepository = {
     }
 
     try {
-      const catalog = await questionApi.getCatalog(isAuthenticated)
+      const catalog = await measureAsync(
+        'question-catalog.fetch',
+        () => questionApi.getCatalog(isAuthenticated),
+      )
 
       // version一致かつ実データがある場合だけ、全件APIを省略する。
       if (cachedVersion === catalog.version && cachedQuestions.length > 0) {
         return cachedQuestions
       }
 
-      const questions = await questionApi.list(isAuthenticated)
+      const questions = await measureAsync(
+        'questions.fetch',
+        () => questionApi.list(isAuthenticated),
+      )
 
       try {
         // キャッシュ保存失敗は問題表示の失敗にせず、取得済みのサーバーデータを返す。
-        await questionCacheService.replaceQuestions(questions, catalog.version)
+        await measureAsync(
+          'question-cache.write',
+          () => questionCacheService.replaceQuestions(questions, catalog.version),
+        )
       } catch (error) {
         console.warn(
           '[questionRepository] 問題データを取得しましたが、IndexedDBへ保存できませんでした。',

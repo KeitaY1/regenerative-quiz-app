@@ -10,6 +10,8 @@ import { listQuizHistories, saveQuizHistory } from './_shared/historyService'
 import { json, methodNotAllowed, parseJsonBody } from './_shared/http'
 
 const handler: Handler = async (event) => {
+  const startedAt = performance.now()
+
   try {
     // 保存先・取得対象のユーザーは、検証済みトークンだけから特定する。
     const userId = await requireUserId(event)
@@ -25,9 +27,20 @@ const handler: Handler = async (event) => {
 
     // unknownのJSONを検証・正規化してから、revision解決とスナップショット保存へ進む。
     const input = parseSaveHistoryRequest(parseJsonBody(event))
+    const dbStartedAt = performance.now()
     const savedHistory = await saveQuizHistory(userId, input)
 
-    return json(savedHistory.statusCode, savedHistory.history)
+    return json(savedHistory.statusCode, savedHistory.history, {
+      serverTiming: {
+        startedAt,
+        metrics: [
+          {
+            name: 'db',
+            duration: performance.now() - dbStartedAt,
+          },
+        ],
+      },
+    })
   } catch (error) {
     return handleFunctionError(error)
   }

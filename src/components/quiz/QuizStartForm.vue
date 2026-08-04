@@ -7,6 +7,10 @@ import QuestionCountSelector from './QuestionCountSelector.vue'
 import DifficultySelector from './DifficultySelector.vue'
 import type { QuizStartConfig } from '@/types/quiz'
 
+defineProps<{
+  isStarting: boolean
+}>()
+
 const emit = defineEmits<{
   start: [config: QuizStartConfig]
 }>()
@@ -29,7 +33,13 @@ const form = reactive<QuizStartConfig>({
     </div>
 
     <div class="flex justify-end border-t border-app-border pt-6">
-      <AppButton size="lg" class="w-full sm:w-auto sm:min-w-64" @click="emit('start', { ...form })">
+      <AppButton
+        size="lg"
+        class="w-full sm:w-auto sm:min-w-72"
+        :loading="isStarting"
+        loading-label="問題を準備しています..."
+        @click="emit('start', { ...form })"
+      >
         クイズを開始する
       </AppButton>
     </div>

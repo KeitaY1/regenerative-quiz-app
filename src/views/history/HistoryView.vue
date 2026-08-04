@@ -190,16 +190,19 @@ watch(totalPages, (newTotalPages) => {
 })
 
 onMounted(async () => {
-  // 履歴一覧はStoreへ取得を依頼し、現在問題は互換履歴のラベル・絞り込み用に準備する。
-  historyStore.reload()
+  // 履歴一覧と現在問題は互いに依存しないため、同時に準備して画面全体の待ち時間を短縮する。
   errorMessage.value = ''
 
-  try {
-    // 現在カタログが取得できなくても、スナップショット付き履歴はStore内に保持される。
-    await quizStore.ensureQuestionsLoaded()
-  } catch (error) {
-    console.error('[HistoryView] 問題データの読み込みに失敗しました。', error)
+  const [, questionLoadResult] = await Promise.allSettled([
+    historyStore.reload(),
+    quizStore.ensureQuestionsLoaded(),
+  ])
 
+  if (questionLoadResult.status === 'rejected') {
+    console.error(
+      '[HistoryView] 問題データの読み込みに失敗しました。',
+      questionLoadResult.reason,
+    )
     errorMessage.value = '問題データを読み込めませんでした。'
   }
 })
