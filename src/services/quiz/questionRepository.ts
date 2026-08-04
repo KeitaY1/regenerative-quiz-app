@@ -35,8 +35,8 @@ export const questionRepository = {
         () => questionApi.getCatalog(isAuthenticated),
       )
 
-      // version一致かつ実データがある場合だけ、全件APIを省略する。
-      if (cachedVersion === catalog.version && cachedQuestions.length > 0) {
+      // 0件も有効なカタログ状態なので、version一致時は空配列を含めて再利用する。
+      if (cachedVersion === catalog.version) {
         return cachedQuestions
       }
 

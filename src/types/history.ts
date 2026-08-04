@@ -1,5 +1,5 @@
-import type { DifficultyFilter, QuizAnswer, QuizMode } from '@/types/quiz'
-import type { Question, QuizTheme } from '@/types/question'
+import type { QuizAnswer, QuizMode } from '@/types/quiz'
+import type { Question, QuestionCategory } from '@/types/question'
 
 export type HistoryAnswer = QuizAnswer & {
   order: number
@@ -15,16 +15,15 @@ export type History = {
   sessionId: string
   mode: QuizMode
   completedAt: string
-  themes: QuizTheme[]
-  difficulty: DifficultyFilter
+  categories: QuestionCategory[]
   questionCount: number
   correctCount: number
   correctRate: number
   answers: HistoryAnswer[]
 }
 
-export type WeakTheme = {
-  theme: QuizTheme
+export type WeakCategory = {
+  category: QuestionCategory
   label: string
   answerCount: number
   correctCount: number
@@ -34,7 +33,7 @@ export type WeakTheme = {
 export type RecentHistoryListItem = {
   id: string
   completedAt: string
-  themeLabel: string
+  categoryLabel: string
   questionCount: number
   correctRate: number
   resultLabel: '良好' | '要復習' | '復習推奨'

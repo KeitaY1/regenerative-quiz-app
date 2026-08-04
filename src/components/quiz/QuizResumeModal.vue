@@ -8,7 +8,7 @@ import { useRouter } from 'vue-router'
 import AppAlert from '@/components/common/AppAlert.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppModal from '@/components/common/AppModal.vue'
-import { getDifficultyFilterLabel, getThemeLabel } from '@/constants/quiz'
+import { getCategoryLabel } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
 import { useQuizStore } from '@/stores/quizStore'
 
@@ -19,12 +19,8 @@ const isProcessing = ref(false)
 
 const snapshot = computed(() => quizStore.recoverableQuiz)
 
-const themeLabel = computed(() => {
-  return snapshot.value ? getThemeLabel(snapshot.value.session.config.theme) : ''
-})
-
-const difficultyLabel = computed(() => {
-  return snapshot.value ? getDifficultyFilterLabel(snapshot.value.session.config.difficulty) : ''
+const categoryLabel = computed(() => {
+  return snapshot.value ? getCategoryLabel(snapshot.value.session.config.category) : ''
 })
 
 const resumeQuiz = async (): Promise<void> => {
@@ -110,16 +106,9 @@ const returnToQuizList = async (): Promise<void> => {
 
       <dl class="divide-y divide-slate-200 rounded-xl border border-slate-300">
         <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 px-4 py-3">
-          <dt class="text-sm font-semibold text-slate-700">テーマ</dt>
+          <dt class="text-sm font-semibold text-slate-700">カテゴリ</dt>
           <dd class="min-w-0 wrap-break-word text-sm text-app-text">
-            {{ themeLabel }}
-          </dd>
-        </div>
-
-        <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 px-4 py-3">
-          <dt class="text-sm font-semibold text-slate-700">難易度</dt>
-          <dd class="min-w-0 wrap-break-word text-sm text-app-text">
-            {{ difficultyLabel }}
+            {{ categoryLabel }}
           </dd>
         </div>
 

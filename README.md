@@ -1,6 +1,8 @@
-# 再生医療クイズアプリ
+# 細胞培養クイズアプリ
 
-Vue 3 + TypeScript + Vite + Vue Router + Pinia + Tailwind CSS で実装した、再生医療を学ぶ4択クイズアプリのMVPです。
+Vue 3、TypeScript、Vite、Vue Router、Pinia、Tailwind CSS、Netlify Functions、Prismaを使用した、細胞培養を体系的に学べる4択クイズアプリです。
+
+細胞の基礎から、培養環境・基本操作・状態評価・トラブル対応までをカテゴリ別に学べます。
 
 ## セットアップ
 
@@ -11,31 +13,26 @@ npm run dev
 
 ## 主な機能
 
-- 学習テーマ選択
-- 出題数選択
-- questions.json からの問題読み込み
-- 4択回答
-- 正誤判定
-- 解説表示
-- 結果表示
-- 間違えた問題の復習
-- Tailwind CSS によるレスポンシブUI
+- 学習カテゴリと出題数の選択
+- 4択回答、正誤判定、解説表示
+- 学習履歴、復習、ブックマーク
+- IndexedDBによる問題カタログのキャッシュ
+- Supabase Authによる認証
 
 ## 問題データ
 
-問題データは以下に配置しています。
+問題JSONの仕様と配置方法は、[`public/data/questions/README.md`](public/data/questions/README.md)を参照してください。
 
-```text
-public/data/questions.json
+問題インポートは実DBを更新します。接続先と入力内容を確認できる運用担当者だけが実行してください。
+
+```bash
+npm run questions:import
 ```
 
-MVP段階では静的JSONを利用します。将来的にAPI化する場合は `src/services/questionService.ts` を差し替える想定です。
+## クイズデータのリセット
 
-## Commit例
+認証ユーザーと`profiles`を維持したままクイズ関連データだけを初期化する管理CLIがあります。デフォルト実行は件数確認だけで、削除には`--execute`と確認用環境変数の両方が必要です。
 
-git commit -m "chore: Supabase Authの依存関係と環境変数を追加"
-git commit -m "feat: 認証サービスと認証ストアを実装"
-git commit -m "feat: ログインと新規登録画面を実装"
-git commit -m "feat: 認証が必要なルートにガードを追加"
-git commit -m "ui: 認証画面を既存デザインに統一"
-git commit -m "fix: ログイン後に元のページへ戻れない問題を修正"
+```bash
+npm run db:reset-quiz-data
+```

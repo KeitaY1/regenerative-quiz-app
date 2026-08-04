@@ -1,6 +1,6 @@
 /* フロントエンドのセッションモデルと、Netlify Functionsの入出力モデルを接続する型・変換処理。 */
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
-import type { DifficultyFilter, QuizMode, QuizSession } from '@/types/quiz'
+import type { Question, QuestionCategory } from '@/types/question'
+import type { QuizMode, QuizSession } from '@/types/quiz'
 import type { History } from '@/types/history'
 import type { BookmarkItem } from '@/types/bookmark'
 
@@ -10,13 +10,12 @@ export type SaveHistoryRequest = {
   startedAt: string
   completedAt: string
   config: {
-    theme: QuizTheme | 'all'
-    difficulty: DifficultyFilter
+    category: QuestionCategory | 'all'
     questionCount: number
   }
   answers: Array<{
     questionId: number
-    revisionId?: string
+    revisionId: string
     selectedAnswerIndex: number
     answeredAt: string
     order: number
@@ -30,8 +29,7 @@ export type QuestionCatalog = {
 
 export type PersistedQuestion = Question & {
   revisionId: string
-  theme: QuizTheme
-  difficulty: Difficulty
+  category: QuestionCategory
 }
 
 export type HistoryResponse = History
@@ -58,16 +56,19 @@ export const createSaveHistoryRequest = (
     startedAt: session.startedAt,
     completedAt: session.completedAt,
     config: {
-      theme: session.config.theme,
-      difficulty: session.config.difficulty,
+      category: session.config.category,
       questionCount: session.questions.length,
     },
     answers: session.answers.map((answer, index) => {
       const question = questionMap.get(answer.questionId)
 
+      if (!question) {
+        throw new Error(`問題ID ${answer.questionId} のrevisionを確認できません。`)
+      }
+
       return {
         questionId: answer.questionId,
-        revisionId: question?.revisionId,
+        revisionId: question.revisionId,
         selectedAnswerIndex: answer.selectedAnswerIndex,
         answeredAt: answer.answeredAt,
         order: index + 1,

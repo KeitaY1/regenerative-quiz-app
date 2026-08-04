@@ -11,18 +11,17 @@ import AppBadge from '@/components/common/AppBadge.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import AppLoadingState from '@/components/common/AppLoadingState.vue'
-import { DIFFICULTY_LABELS, THEME_LABELS } from '@/constants/quiz'
+import { CATEGORY_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
 import { getTodayMistakeStats, getWeakQuestionStats } from '@/services/review/reviewService'
 import type { ReviewQueueDisplayItem, ReviewQueueTab, ReviewQuestionStat } from '@/types/review'
 import { useHistoryStore } from '@/stores/historyStore'
 import { useQuizStore } from '@/stores/quizStore'
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
+import type { Question, QuestionCategory } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 
-type ThemeFilter = QuizTheme | 'all'
-type DifficultyFilter = Difficulty | 'all'
+type CategoryFilter = QuestionCategory | 'all'
 
 // タブ・フィルター適用後の問題を10件ずつ表示する。
 const PAGE_SIZE = 10
@@ -32,36 +31,21 @@ const historyStore = useHistoryStore()
 const quizStore = useQuizStore()
 
 const activeTab = ref<ReviewQueueTab>('today')
-const selectedTheme = ref<ThemeFilter>('all')
-const selectedDifficulty = ref<DifficultyFilter>('all')
+const selectedCategory = ref<CategoryFilter>('all')
 const currentPage = ref(1)
 const isStartingQuiz = ref(false)
 const pageError = ref('')
 
-const themeOptions: {
-  value: ThemeFilter
+const categoryOptions: {
+  value: CategoryFilter
   label: string
 }[] = [
   {
     value: 'all',
-    label: 'すべて',
+    label: '全カテゴリ',
   },
-  ...Object.entries(THEME_LABELS).map(([value, label]) => ({
-    value: value as QuizTheme,
-    label,
-  })),
-]
-
-const difficultyOptions: {
-  value: DifficultyFilter
-  label: string
-}[] = [
-  {
-    value: 'all',
-    label: 'すべて',
-  },
-  ...Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({
-    value: value as Difficulty,
+  ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
+    value: value as QuestionCategory,
     label,
   })),
 ]
@@ -70,7 +54,7 @@ const difficultyOptions: {
  * 問題IDをキーにしたMapです。
  *
  * 復習情報は学習履歴から取得し、
- * 問題文・テーマ・難易度は現在の問題カタログから取得します。
+ * 問題文・カテゴリは現在の問題カタログから取得します。
  */
 const questionMap = computed(() => {
   return new Map<number, Question>(
@@ -128,13 +112,10 @@ const activeItems = computed(() => {
 
 const filteredItems = computed(() => {
   return activeItems.value.filter((item) => {
-    const matchesTheme =
-      selectedTheme.value === 'all' || item.question.theme === selectedTheme.value
-
-    const matchesDifficulty =
-      selectedDifficulty.value === 'all' || item.question.difficulty === selectedDifficulty.value
-
-    return matchesTheme && matchesDifficulty
+    return (
+      selectedCategory.value === 'all'
+      || item.question.category === selectedCategory.value
+    )
   })
 })
 
@@ -175,7 +156,7 @@ const emptyTitle = computed(() => {
 
 const emptyDescription = computed(() => {
   if (activeItems.value.length > 0) {
-    return 'テーマまたは難易度の絞り込み条件を変更してください。'
+    return 'カテゴリの絞り込み条件を変更してください。'
   }
 
   if (activeTab.value === 'today') {
@@ -269,7 +250,7 @@ const goToNextPage = (): void => {
  * タブやフィルターが変わった場合は、
  * 先頭ページへ戻します。
  */
-watch([activeTab, selectedTheme, selectedDifficulty], () => {
+watch([activeTab, selectedCategory], () => {
   currentPage.value = 1
   pageError.value = ''
 })
@@ -398,43 +379,15 @@ onMounted(async () => {
 
           <!-- フィルターと一括復習 -->
           <div class="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
-            <div class="grid gap-4 sm:grid-cols-2">
-              <!-- テーマフィルター -->
+            <div class="max-w-md">
+              <!-- カテゴリフィルター -->
               <label class="block">
-                <span class="mb-2 block text-sm font-bold text-slate-700"> テーマ </span>
+                <span class="mb-2 block text-sm font-bold text-slate-700"> 学習カテゴリ </span>
 
                 <div class="relative">
-                  <select v-model="selectedTheme" class="app-select min-h-13 font-medium">
+                  <select v-model="selectedCategory" class="app-select min-h-13 font-medium">
                     <option
-                      v-for="option in themeOptions"
-                      :key="option.value"
-                      :value="option.value"
-                    >
-                      {{ option.label }}
-                    </option>
-                  </select>
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-slate-500"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </div>
-              </label>
-
-              <!-- 難易度フィルター -->
-              <label class="block">
-                <span class="mb-2 block text-sm font-bold text-slate-700"> 難易度 </span>
-
-                <div class="relative">
-                  <select v-model="selectedDifficulty" class="app-select min-h-13 font-medium">
-                    <option
-                      v-for="option in difficultyOptions"
+                      v-for="option in categoryOptions"
                       :key="option.value"
                       :value="option.value"
                     >
@@ -518,11 +471,7 @@ onMounted(async () => {
             >
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <AppBadge tone="green"> {{ THEME_LABELS[item.question.theme] }} </AppBadge>
-
-                  <AppBadge tone="slate">
-                    {{ DIFFICULTY_LABELS[item.question.difficulty] }}
-                  </AppBadge>
+                  <AppBadge>{{ CATEGORY_LABELS[item.question.category] }}</AppBadge>
                 </div>
 
                 <h2 class="mt-2 text-sm font-bold leading-6 text-slate-900 md:text-base">

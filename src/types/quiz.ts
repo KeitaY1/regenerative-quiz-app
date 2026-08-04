@@ -1,6 +1,4 @@
-import type { Question, QuizTheme } from './question'
-
-export type DifficultyFilter = 'all' | 'beginner' | 'intermediate_or_advanced'
+import type { Question, QuestionCategory } from './question'
 
 export type QuizMode = 'normal' | 'review' | 'mistake_review'
 
@@ -14,8 +12,7 @@ export type QuizSessionOwner =
     }
 
 export type QuizStartConfig = {
-  theme: QuizTheme | 'all'
-  difficulty: DifficultyFilter
+  category: QuestionCategory | 'all'
   questionCount: number
 }
 
@@ -50,8 +47,7 @@ export type QuizSummary = {
   correct: number
   incorrect: number
   correctRate: number
-  themes: QuizTheme[]
-  difficultyLabel: string
+  categories: QuestionCategory[]
   answers: QuizAnswer[]
 }
 

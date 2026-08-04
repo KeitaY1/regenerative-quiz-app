@@ -11,7 +11,7 @@ import {
   getLearningStreakDays,
   getPreviousWeeklyAnswerCount,
   getRecentHistoryItems,
-  getWeakThemes,
+  getWeakCategories,
   sortHistoriesByNewest,
   upsertHistory,
 } from '@/services/history/historyService'
@@ -531,8 +531,8 @@ export const useHistoryStore = defineStore('history', () => {
     return (weeklyAnswerCount.value ?? 0) - previousWeeklyAnswerCount.value
   })
 
-  const weakThemes = computed(() => {
-    return getWeakThemes(histories.value, 3)
+  const weakCategories = computed(() => {
+    return getWeakCategories(histories.value, 3)
   })
 
   const learningStreakDays = computed(() => {
@@ -558,7 +558,7 @@ export const useHistoryStore = defineStore('history', () => {
     recentHistories,
     previousWeeklyAnswerCount,
     weeklyAnswerDelta,
-    weakThemes,
+    weakCategories,
     learningStreakDays,
     historySaveStatus,
     historySaveSessionId,

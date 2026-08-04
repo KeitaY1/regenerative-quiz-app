@@ -16,12 +16,11 @@ const authStore = useAuthStore()
   <header
     class="sticky top-0 z-40 hidden border-b border-app-border bg-app-surface/95 backdrop-blur lg:block"
   >
-    <meta name="robots" content="noindex, nofollow">
     <div class="mx-auto flex h-16 w-full max-w-7xl items-stretch gap-6 px-8">
       <RouterLink
         :to="ROUTES.QUIZ_START"
         class="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-        aria-label="再生医療クイズのクイズ開始画面へ移動"
+        aria-label="細胞培養クイズのクイズ開始画面へ移動"
       >
         <span
           class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-white"
@@ -46,7 +45,7 @@ const authStore = useAuthStore()
         </span>
 
         <span class="hidden whitespace-nowrap text-lg font-black text-app-text xl:inline">
-          再生医療クイズ
+          細胞培養クイズ
         </span>
       </RouterLink>
 

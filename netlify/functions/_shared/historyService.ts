@@ -11,8 +11,7 @@ import { prisma } from './prisma'
 type RevisionForAnswer = {
   id: string
   questionId: number
-  themeCode: string
-  difficulty: 'beginner' | 'intermediate' | 'advanced'
+  categoryCode: string
   questionText: string
   choices: Prisma.JsonValue
   correctAnswerIndex: number
@@ -44,57 +43,27 @@ const toInputJsonValue = (value: Prisma.JsonValue): Prisma.InputJsonValue | null
   return Object.fromEntries(inputEntries)
 }
 
-/** 各回答で指定されたrevision、または互換入力向けの現在revisionを問題IDごとに解決する。 */
+/** 各回答で指定されたrevisionを問題IDごとに解決する。 */
 const getRevisionsByQuestionId = async (
   input: SaveHistoryInput,
 ): Promise<Map<number, RevisionForAnswer>> => {
-  const revisionIds = input.answers.flatMap((answer) =>
-    answer.revisionId ? [answer.revisionId] : [],
-  )
+  const revisionIds = input.answers.map((answer) => answer.revisionId)
 
   // revisionIdがある回答は、回答時に表示した版をそのままスナップショット化する。
-  const providedRevisions =
-    revisionIds.length > 0
-      ? await prisma.questionRevision.findMany({
-          where: {
-            id: {
-              in: revisionIds,
-            },
-          },
-        })
-      : []
+  const providedRevisions = await prisma.questionRevision.findMany({
+    where: {
+      id: {
+        in: revisionIds,
+      },
+    },
+  })
 
   const revisionsById = new Map(providedRevisions.map((revision) => [revision.id, revision]))
-  const questionIdsWithoutRevision = input.answers.flatMap((answer) =>
-    answer.revisionId ? [] : [answer.questionId],
-  )
-
-  // revisionIdを持たない旧クライアントの入力だけ、現在公開中のrevisionで補完する。
-  const currentQuestions =
-    questionIdsWithoutRevision.length > 0
-      ? await prisma.question.findMany({
-          where: {
-            id: {
-              in: questionIdsWithoutRevision,
-            },
-            status: 'published',
-          },
-          include: {
-            currentRevision: true,
-          },
-        })
-      : []
-
-  const currentRevisionsByQuestionId = new Map(
-    currentQuestions.map((question) => [question.id, question.currentRevision]),
-  )
   // キーは問題ID、値はその回答と一緒に保存するrevision。
   const revisionsByQuestionId = new Map<number, RevisionForAnswer>()
 
   for (const answer of input.answers) {
-    const revision = answer.revisionId
-      ? revisionsById.get(answer.revisionId)
-      : currentRevisionsByQuestionId.get(answer.questionId)
+    const revision = revisionsById.get(answer.revisionId)
 
     // 別問題のrevision IDを指定した入力も、問題IDとの対応確認で拒否する。
     if (!revision || revision.questionId !== answer.questionId) {
@@ -169,8 +138,7 @@ export const saveQuizHistory = async (userId: string, input: SaveHistoryInput) =
     const snapshot: Prisma.InputJsonObject = {
       id: revision.questionId,
       revisionId: revision.id,
-      theme: revision.themeCode,
-      difficulty: revision.difficulty,
+      category: revision.categoryCode,
       question: revision.questionText,
       choices: toInputJsonValue(revision.choices),
       answerIndex: revision.correctAnswerIndex,
@@ -199,8 +167,7 @@ export const saveQuizHistory = async (userId: string, input: SaveHistoryInput) =
         id: input.sessionId,
         userId,
         mode: input.mode,
-        themeFilter: input.config.theme,
-        difficultyFilter: input.config.difficulty,
+        categoryFilter: input.config.category,
         questionCount: input.answers.length,
         correctCount: answerRows.filter((answer) => answer.isCorrect).length,
         startedAt: input.startedAt,

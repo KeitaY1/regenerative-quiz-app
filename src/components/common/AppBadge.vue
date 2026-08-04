@@ -21,7 +21,7 @@ const toneClass = computed(() => {
     return 'border-red-200 bg-error-light text-error'
   }
 
-  return 'border-app-border bg-slate-50 text-slate-700'
+  return 'border-slate-300 bg-white text-slate-800'
 })
 </script>
 

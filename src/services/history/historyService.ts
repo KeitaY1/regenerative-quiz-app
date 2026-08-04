@@ -2,14 +2,14 @@
  * 学習セッション・API履歴を、一覧・詳細・集計画面で使う表示データへ変換するService。
  * 回答時点のスナップショット解決やフィルターをViewから分離し、副作用を持たずに処理する。
  */
-import { THEME_LABELS, getDifficultyFilterLabel } from '@/constants/quiz'
+import { CATEGORY_LABELS } from '@/constants/quiz'
 import type {
   History,
   HistoryAnswer,
   RecentHistoryListItem,
-  WeakTheme,
+  WeakCategory,
 } from '@/types/history'
-import type { Difficulty, Question, QuizTheme } from '@/types/question'
+import type { Question, QuestionCategory } from '@/types/question'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { calculateRate } from '@/utils/number'
 import {
@@ -27,20 +27,17 @@ const RESULT_LABELS = {
 
 export type HistoryPeriodFilter = 'all' | '7days' | '30days'
 
-export type HistoryThemeFilter = QuizTheme | 'all'
-
-export type HistoryDifficultyFilter = Difficulty | 'all'
+export type HistoryCategoryFilter = QuestionCategory | 'all'
 
 export type HistoryFilterCondition = {
   period: HistoryPeriodFilter
-  theme: HistoryThemeFilter
-  difficulty: HistoryDifficultyFilter
+  category: HistoryCategoryFilter
 }
 
-// 履歴詳細が「回答当時」「互換用の現在版」「表示不能」を明示的に分岐するための結果型。
+// 履歴詳細が「回答当時」と「表示不能」を明示的に分岐するための結果型。
 export type HistoryQuestionResolution =
   | {
-      source: 'snapshot' | 'current'
+      source: 'snapshot'
       question: Question
     }
   | {
@@ -63,8 +60,7 @@ export const createHistoryFromSession = (
     sessionId: session.id,
     mode: session.mode,
     completedAt: summary.completedAt,
-    themes: summary.themes,
-    difficulty: session.config.difficulty,
+    categories: summary.categories,
     questionCount: summary.total,
     correctCount: summary.correct,
     correctRate: summary.correctRate,
@@ -121,11 +117,10 @@ const isAnswerConsistentWithQuestion = (
 
 /**
  * 1回答に表示するQuestionを解決する。
- * 保存済みスナップショットを最優先し、存在しない旧履歴だけ現在カタログを検討する。
+ * 保存済みスナップショットだけを利用し、別revisionの現在問題へ置き換えない。
  */
 export const resolveHistoryQuestion = (
   answer: HistoryAnswer,
-  currentQuestionById: ReadonlyMap<number, Question>,
 ): HistoryQuestionResolution => {
   if (answer.question) {
     // スナップショットがあっても回答indexと矛盾する場合は、誤った本文を表示しない。
@@ -140,33 +135,18 @@ export const resolveHistoryQuestion = (
         }
   }
 
-  // スナップショットがない互換履歴だけ現在版で補完する。
-  // indexや正誤が一致しない場合は、別revisionの選択肢本文を回答へ結び付けない。
-  const currentQuestion = currentQuestionById.get(answer.questionId)
-
-  if (
-    !currentQuestion ||
-    !isAnswerConsistentWithQuestion(answer, currentQuestion)
-  ) {
-    return {
-      source: 'unavailable',
-      question: null,
-    }
-  }
-
   return {
-    source: 'current',
-    question: currentQuestion,
+    source: 'unavailable',
+    question: null,
   }
 }
 
-// 表示可能なQuestionだけを抽出し、履歴一覧のテーマ・難易度フィルターに利用する。
+// 表示可能なQuestionだけを抽出し、履歴一覧のカテゴリフィルターに利用する。
 export const getQuestionsForHistory = (
   history: History,
-  questionMap: Map<number, Question>,
 ): Question[] => {
   return history.answers.flatMap((answer) => {
-    const { question } = resolveHistoryQuestion(answer, questionMap)
+    const { question } = resolveHistoryQuestion(answer)
 
     return question ? [question] : []
   })
@@ -202,11 +182,10 @@ const matchesPeriod = (
   return target >= start && target <= end
 }
 
-/** 期間・テーマ・難易度を順に適用し、表示順を完了日時の降順へ統一する。 */
+/** 期間・カテゴリを順に適用し、表示順を完了日時の降順へ統一する。 */
 export const filterHistories = (
   histories: History[],
   condition: HistoryFilterCondition,
-  questionMap: Map<number, Question>,
   baseDate = new Date(),
 ): History[] => {
   // 期間はローカル日付の開始・終了を含む範囲として判定する。
@@ -216,19 +195,12 @@ export const filterHistories = (
         return false
       }
 
-      const questions = getQuestionsForHistory(history, questionMap)
+      const questions = getQuestionsForHistory(history)
 
-      const matchesTheme =
-        condition.theme === 'all' ||
-        questions.some((question) => question.theme === condition.theme)
-
-      const matchesDifficulty =
-        condition.difficulty === 'all' ||
-        questions.some(
-          (question) => question.difficulty === condition.difficulty,
-        )
-
-      return matchesTheme && matchesDifficulty
+      return (
+        condition.category === 'all'
+        || questions.some((question) => question.category === condition.category)
+      )
     }),
   )
 }
@@ -237,61 +209,31 @@ export const getTotalAnswerCount = (histories: History[]): number => {
   return histories.reduce((total, history) => total + history.questionCount, 0)
 }
 
-// 解決済みQuestionがない互換履歴では、保存済みセッション条件を表示用ラベルに使う。
-export const getHistoryThemeLabel = (
+// スナップショットを表示できない場合も、保存済みセッション条件からカテゴリ名を示す。
+export const getHistoryCategoryLabel = (
   history: History,
-  questionMap: Map<number, Question>,
 ): string => {
-  const themes = [
+  const categories = [
     ...new Set(
-      getQuestionsForHistory(history, questionMap).map(
-        (question) => question.theme,
+      getQuestionsForHistory(history).map(
+        (question) => question.category,
       ),
     ),
   ]
 
-  if (themes.length === 0) {
-    if (history.themes.length === 1) {
-      return THEME_LABELS[history.themes[0]]
+  if (categories.length === 0) {
+    if (history.categories.length === 1) {
+      return CATEGORY_LABELS[history.categories[0]]
     }
 
-    return 'すべて'
+    return '全カテゴリ'
   }
 
-  if (themes.length === 1) {
-    return THEME_LABELS[themes[0]]
+  if (categories.length === 1) {
+    return CATEGORY_LABELS[categories[0]]
   }
 
-  return 'すべて'
-}
-
-export const getHistoryDifficultyLabel = (
-  history: History,
-  questionMap: Map<number, Question>,
-): string => {
-  const difficulties = [
-    ...new Set(
-      getQuestionsForHistory(history, questionMap).map(
-        (question) => question.difficulty,
-      ),
-    ),
-  ]
-
-  if (difficulties.length === 1) {
-    const labels: Record<Difficulty, string> = {
-      beginner: '初級',
-      intermediate: '中級',
-      advanced: '上級',
-    }
-
-    return labels[difficulties[0]]
-  }
-
-  if (difficulties.length > 1) {
-    return '指定しない'
-  }
-
-  return getDifficultyFilterLabel(history.difficulty)
+  return '全カテゴリ'
 }
 
 export const getHistoryModeLabel = (history: History): string => {
@@ -345,10 +287,10 @@ export const getRecentHistoryItems = (
       return {
         id: history.id,
         completedAt: history.completedAt,
-        themeLabel:
-          history.themes.length === 1
-            ? THEME_LABELS[history.themes[0]]
-            : 'すべて',
+        categoryLabel:
+          history.categories.length === 1
+            ? CATEGORY_LABELS[history.categories[0]]
+            : '全カテゴリ',
         questionCount: history.questionCount,
         correctRate: history.correctRate,
         resultLabel,
@@ -356,13 +298,13 @@ export const getRecentHistoryItems = (
     })
 }
 
-export const getWeakThemes = (
+export const getWeakCategories = (
   histories: History[],
   minAnswers = 3,
-): WeakTheme[] => {
-  // キーはテーマ、値はそのテーマでの回答数と正解数。
+): WeakCategory[] => {
+  // キーはカテゴリ、値はそのカテゴリでの回答数と正解数。
   const map = new Map<
-    QuizTheme,
+    QuestionCategory,
     {
       answerCount: number
       correctCount: number
@@ -371,15 +313,15 @@ export const getWeakThemes = (
 
   histories.forEach((history) => {
     history.answers.forEach((answer) => {
-      const theme =
-        answer.question?.theme ??
-        (history.themes.length === 1 ? history.themes[0] : null)
+      const category =
+        answer.question?.category ??
+        (history.categories.length === 1 ? history.categories[0] : null)
 
-      if (!theme) {
+      if (!category) {
         return
       }
 
-      const current = map.get(theme) ?? {
+      const current = map.get(category) ?? {
         answerCount: 0,
         correctCount: 0,
       }
@@ -390,14 +332,14 @@ export const getWeakThemes = (
         current.correctCount += 1
       }
 
-      map.set(theme, current)
+      map.set(category, current)
     })
   })
 
   return [...map.entries()]
-    .map(([theme, value]) => ({
-      theme,
-      label: THEME_LABELS[theme],
+    .map(([category, value]) => ({
+      category,
+      label: CATEGORY_LABELS[category],
       answerCount: value.answerCount,
       correctCount: value.correctCount,
       correctRate: calculateRate(value.correctCount, value.answerCount),
@@ -444,8 +386,4 @@ export const getLearningStreakDays = (
   }
 
   return streak
-}
-
-export const getDifficultyLabelForHistory = (history: History): string => {
-  return getDifficultyFilterLabel(history.difficulty)
 }

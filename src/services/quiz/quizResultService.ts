@@ -1,5 +1,4 @@
 /* 完了したQuizSessionから、結果画面と履歴保存で共有する集計値を生成する。 */
-import { getDifficultyFilterLabel } from '@/constants/quiz'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { calculateRate } from '@/utils/number'
 
@@ -19,8 +18,7 @@ export const createQuizSummary = (session: QuizSession): QuizSummary => {
     correct,
     incorrect,
     correctRate: calculateRate(correct, total),
-    themes: [...new Set(session.questions.map((question) => question.theme))],
-    difficultyLabel: getDifficultyFilterLabel(session.config.difficulty),
+    categories: [...new Set(session.questions.map((question) => question.category))],
     answers: session.answers,
   }
 }

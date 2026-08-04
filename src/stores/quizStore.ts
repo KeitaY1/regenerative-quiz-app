@@ -30,8 +30,7 @@ import { createId } from '@/utils/id'
 import { measureSync } from '@/utils/performance'
 
 const DEFAULT_CONFIG: QuizStartConfig = {
-  theme: 'all',
-  difficulty: 'all',
+  category: 'all',
   questionCount: 10,
 }
 
@@ -40,6 +39,9 @@ export const useQuizStore = defineStore('quiz', () => {
 
   // APIまたはIndexedDBから取得した現在公開中の問題カタログ。
   const allQuestions = ref<Question[]>([])
+
+  // 成功した0件と未取得を分け、空カタログで通信を繰り返さない。
+  const areQuestionsLoaded = ref(false)
 
   // 開始条件、出題問題、回答、現在位置をまとめた画面横断の進行状態。
   const session = ref<QuizSession | null>(null)
@@ -179,7 +181,7 @@ export const useQuizStore = defineStore('quiz', () => {
   }
 
   const loadQuestions = (isAuthenticated: boolean): Promise<void> => {
-    if (allQuestions.value.length > 0) {
+    if (areQuestionsLoaded.value) {
       return Promise.resolve()
     }
 
@@ -196,6 +198,7 @@ export const useQuizStore = defineStore('quiz', () => {
       isAuthenticated,
       promise: loadAllQuestions(isAuthenticated).then((questions) => {
         allQuestions.value = questions
+        areQuestionsLoaded.value = true
       }),
     }
 
@@ -262,8 +265,7 @@ export const useQuizStore = defineStore('quiz', () => {
     const selection = measureSync('question-selection', () => {
       const candidates = filterQuestions(
         allQuestions.value,
-        config.theme,
-        config.difficulty,
+        config.category,
       )
 
       return {
@@ -277,7 +279,9 @@ export const useQuizStore = defineStore('quiz', () => {
 
     // 指定件数を満たせない条件では、不完全なセッションを作らない。
     if (selection.candidateCount < config.questionCount) {
-      errorMessage.value = `条件に一致する問題が ${selection.candidateCount} 問しかありません。条件を変更してください。`
+      errorMessage.value = selection.candidateCount === 0
+        ? '現在、このカテゴリの問題を準備中です。'
+        : `条件に一致する問題が ${selection.candidateCount} 問しかありません。出題数を変更してください。`
 
       return false
     }
@@ -686,6 +690,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
   return {
     allQuestions,
+    areQuestionsLoaded,
     session,
     isLoading,
     errorMessage,

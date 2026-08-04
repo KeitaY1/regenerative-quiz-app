@@ -18,25 +18,13 @@ enum QuizMode {
   mistake_review
 }
 
-enum QuizThemeFilter {
+enum QuizCategoryFilter {
   all
-  basic
-  stem_cell
-  ips
-  immune
-  cell_culture
-}
-
-enum DifficultyFilter {
-  all
-  beginner
-  intermediate_or_advanced
-}
-
-enum Difficulty {
-  beginner
-  intermediate
-  advanced
+  cell_basics
+  culture_environment
+  basic_operations
+  state_evaluation
+  troubleshooting
 }
 
 enum QuestionStatus {
@@ -58,16 +46,15 @@ model Profile {
 }
 
 model QuizSession {
-  id               String           @id @db.VarChar(100)
-  userId           String           @map("user_id") @db.Uuid
-  mode             QuizMode
-  themeFilter      QuizThemeFilter  @map("theme_filter")
-  difficultyFilter DifficultyFilter @map("difficulty_filter")
-  questionCount    Int              @map("question_count") @db.SmallInt
-  correctCount     Int              @map("correct_count") @db.SmallInt
-  startedAt        DateTime         @map("started_at") @db.Timestamptz(6)
-  completedAt      DateTime         @map("completed_at") @db.Timestamptz(6)
-  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  id             String             @id @db.VarChar(100)
+  userId         String             @map("user_id") @db.Uuid
+  mode           QuizMode
+  categoryFilter QuizCategoryFilter @map("category_filter")
+  questionCount  Int                @map("question_count") @db.SmallInt
+  correctCount   Int                @map("correct_count") @db.SmallInt
+  startedAt      DateTime           @map("started_at") @db.Timestamptz(6)
+  completedAt    DateTime           @map("completed_at") @db.Timestamptz(6)
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
 
   user    Profile      @relation(fields: [userId], references: [id], onDelete: Cascade)
   answers QuizAnswer[]
@@ -110,7 +97,7 @@ model Bookmark {
   @@map("bookmarks")
 }
 
-model QuestionTheme {
+model QuestionCategory {
   code        String   @id @db.VarChar(30)
   label       String   @db.VarChar(100)
   description String   @db.VarChar(255)
@@ -121,7 +108,7 @@ model QuestionTheme {
 
   revisions QuestionRevision[]
 
-  @@map("question_themes")
+  @@map("question_categories")
 }
 
 model Question {
@@ -144,8 +131,7 @@ model QuestionRevision {
   id                      String     @id @default(uuid()) @db.Uuid
   questionId              Int        @map("question_id")
   revisionNumber          Int        @map("revision_number")
-  themeCode               String     @map("theme_code") @db.VarChar(30)
-  difficulty              Difficulty
+  categoryCode            String     @map("category_code") @db.VarChar(30)
   questionText            String     @map("question_text") @db.Text
   choices                 Json
   correctAnswerIndex      Int        @map("correct_answer_index") @db.SmallInt
@@ -156,11 +142,11 @@ model QuestionRevision {
 
   question           Question      @relation("QuestionRevisions", fields: [questionId], references: [id], onDelete: Cascade)
   currentForQuestion Question?     @relation("CurrentQuestionRevision")
-  theme              QuestionTheme @relation(fields: [themeCode], references: [code])
+  category           QuestionCategory @relation(fields: [categoryCode], references: [code])
   answers            QuizAnswer[]
 
   @@unique([questionId, revisionNumber])
-  @@index([themeCode, difficulty])
+  @@index([categoryCode])
   @@map("question_revisions")
 }
 

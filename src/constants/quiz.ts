@@ -1,63 +1,44 @@
 import type { SelectOption } from '@/types/common'
-import type { Difficulty, QuizTheme } from '@/types/question'
-import type { DifficultyFilter } from '@/types/quiz'
+import type { QuestionCategory } from '@/types/question'
 
 export const CHOICE_LABELS = ['A', 'B', 'C', 'D'] as const
 
-export const THEME_LABELS: Record<QuizTheme, string> = {
-  basic: '再生医療の基礎',
-  cell_culture: '細胞培養',
-  stem_cell: '幹細胞',
-  ips: 'iPS細胞',
-  immune: '免疫・炎症',
-}
-
-export const THEME_DESCRIPTIONS: Record<QuizTheme, string> = {
-  basic: '再生医療の定義、目的、実用例を学びます。',
-  cell_culture: '培地、継代、コンタミ、培養条件を学びます。',
-  stem_cell: '幹細胞の性質、分化、自己複製を学びます。',
-  ips: 'iPS細胞の作製、特徴、安全性を学びます。',
-  immune: '免疫反応、炎症、サイトカインを学びます。',
-}
-
-export const THEME_OPTIONS: SelectOption<QuizTheme | 'all'>[] = [
-  { value: 'all', label: 'すべて', description: '全テーマから出題します。' },
-  ...Object.entries(THEME_LABELS).map(([value, label]) => ({
-    value: value as QuizTheme,
-    label,
-    description: THEME_DESCRIPTIONS[value as QuizTheme],
-  })),
+export const QUESTION_CATEGORIES: QuestionCategory[] = [
+  'cell_basics',
+  'culture_environment',
+  'basic_operations',
+  'state_evaluation',
+  'troubleshooting',
 ]
 
-export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  beginner: '初級',
-  intermediate: '中級',
-  advanced: '上級',
+export const CATEGORY_LABELS: Record<QuestionCategory, string> = {
+  cell_basics: '細胞の基礎',
+  culture_environment: '培養環境',
+  basic_operations: '基本操作',
+  state_evaluation: '状態評価',
+  troubleshooting: 'トラブル対応',
 }
 
-export const DIFFICULTY_FILTER_OPTIONS: SelectOption<DifficultyFilter>[] = [
-  { value: 'all', label: '指定しない', description: 'すべての難易度から出題されます。' },
-  { value: 'beginner', label: '初級', description: '基本概念を中心に出題します。' },
-  {
-    value: 'intermediate_or_advanced',
-    label: '中級・上級',
-    description: '理由や判断軸を問う問題を中心に出題します。',
-  },
+export const CATEGORY_DESCRIPTIONS: Record<QuestionCategory, string> = {
+  cell_basics: '細胞の種類、増殖、細胞死などの基礎を学びます。',
+  culture_environment: '培地、温度、pH、CO₂などの培養条件を学びます。',
+  basic_operations: '播種、継代、培地交換、凍結保存などを学びます。',
+  state_evaluation: '細胞密度、形態、生存率、増殖状態などを学びます。',
+  troubleshooting: '増殖不良、接着不良、コンタミなどの原因と対応を学びます。',
+}
+
+export const CATEGORY_OPTIONS: SelectOption<QuestionCategory | 'all'>[] = [
+  { value: 'all', label: '全カテゴリ', description: 'すべてのカテゴリから出題します。' },
+  ...QUESTION_CATEGORIES.map((category) => ({
+    value: category,
+    label: CATEGORY_LABELS[category],
+    description: CATEGORY_DESCRIPTIONS[category],
+  })),
 ]
 
 export const QUESTION_COUNT_OPTIONS = [5, 10, 15] as const
 
-export const getThemeLabel = (theme: QuizTheme | 'all'): string => {
-  if (theme === 'all') return 'すべて'
-  return THEME_LABELS[theme]
-}
-
-export const getDifficultyLabel = (difficulty: Difficulty): string => {
-  return DIFFICULTY_LABELS[difficulty]
-}
-
-export const getDifficultyFilterLabel = (difficulty: DifficultyFilter): string => {
-  return (
-    DIFFICULTY_FILTER_OPTIONS.find((option) => option.value === difficulty)?.label ?? '指定しない'
-  )
+export const getCategoryLabel = (category: QuestionCategory | 'all'): string => {
+  if (category === 'all') return '全カテゴリ'
+  return CATEGORY_LABELS[category]
 }

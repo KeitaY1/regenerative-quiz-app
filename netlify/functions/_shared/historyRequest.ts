@@ -3,12 +3,10 @@
  * HTTPボディはunknownから扱い、Prismaの制約を超える値や回答順の重複を保存前に拒否する。
  */
 import {
-  DifficultyFilter,
   QuizMode,
-  QuizThemeFilter,
-  type DifficultyFilter as DifficultyFilterValue,
+  QuizCategoryFilter,
   type QuizMode as QuizModeValue,
-  type QuizThemeFilter as QuizThemeFilterValue,
+  type QuizCategoryFilter as QuizCategoryFilterValue,
 } from '../../../generated/prisma/client'
 import { FunctionError } from './functionError'
 import { isNonEmptyString, isPositiveInt32, isPositiveInteger, isRecord } from './validation'
@@ -20,7 +18,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 
 type SaveHistoryAnswer = {
   questionId: number
-  revisionId?: string
+  revisionId: string
   selectedAnswerIndex: number
   answeredAt: Date
   order: number
@@ -32,8 +30,7 @@ export type SaveHistoryInput = {
   startedAt: Date
   completedAt: Date
   config: {
-    theme: QuizThemeFilterValue
-    difficulty: DifficultyFilterValue
+    category: QuizCategoryFilterValue
     questionCount: number
   }
   answers: SaveHistoryAnswer[]
@@ -64,16 +61,10 @@ const isQuizMode = (value: unknown): value is QuizModeValue => {
   return typeof value === 'string' && Object.values(QuizMode).some((mode) => mode === value)
 }
 
-const isQuizThemeFilter = (value: unknown): value is QuizThemeFilterValue => {
+const isQuizCategoryFilter = (value: unknown): value is QuizCategoryFilterValue => {
   return (
-    typeof value === 'string' && Object.values(QuizThemeFilter).some((theme) => theme === value)
-  )
-}
-
-const isDifficultyFilter = (value: unknown): value is DifficultyFilterValue => {
-  return (
-    typeof value === 'string' &&
-    Object.values(DifficultyFilter).some((difficulty) => difficulty === value)
+    typeof value === 'string'
+    && Object.values(QuizCategoryFilter).some((category) => category === value)
   )
 }
 
@@ -87,8 +78,8 @@ const parseAnswer = (value: unknown): SaveHistoryAnswer => {
 
   if (
     !isPositiveInt32(questionId) ||
-    (revisionId !== undefined &&
-      (!isNonEmptyString(revisionId) || !UUID_PATTERN.test(revisionId))) ||
+    !isNonEmptyString(revisionId) ||
+    !UUID_PATTERN.test(revisionId) ||
     typeof selectedAnswerIndex !== 'number' ||
     !Number.isInteger(selectedAnswerIndex) ||
     selectedAnswerIndex < 0 ||
@@ -101,7 +92,7 @@ const parseAnswer = (value: unknown): SaveHistoryAnswer => {
 
   return {
     questionId,
-    ...(revisionId === undefined ? {} : { revisionId }),
+    revisionId,
     selectedAnswerIndex,
     answeredAt: parseDate(answeredAt),
     order,
@@ -123,8 +114,10 @@ export const parseSaveHistoryRequest = (value: unknown): SaveHistoryInput => {
     !isNonEmptyString(sessionId) ||
     sessionId.length > MAX_SESSION_ID_LENGTH ||
     !isQuizMode(mode) ||
-    !isQuizThemeFilter(config.theme) ||
-    !isDifficultyFilter(config.difficulty) ||
+    // 廃止済み条件を併記した入力も受理せず、新しいAPI契約を曖昧にしない。
+    Object.prototype.hasOwnProperty.call(config, 'theme') ||
+    Object.prototype.hasOwnProperty.call(config, 'difficulty') ||
+    !isQuizCategoryFilter(config.category) ||
     !isPositiveInteger(config.questionCount) ||
     config.questionCount > MAX_SMALL_INT ||
     !Array.isArray(answers) ||
@@ -149,8 +142,7 @@ export const parseSaveHistoryRequest = (value: unknown): SaveHistoryInput => {
     startedAt: parseDate(startedAt),
     completedAt: parseDate(completedAt),
     config: {
-      theme: config.theme,
-      difficulty: config.difficulty,
+      category: config.category,
       questionCount: config.questionCount,
     },
     answers: parsedAnswers,

@@ -10,7 +10,7 @@ import AppButton from '@/components/common/AppButton.vue'
 import AppMarkdown from '@/components/common/AppMarkdown.vue'
 import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
 import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
-import { CHOICE_LABELS, getDifficultyLabel, getThemeLabel } from '@/constants/quiz'
+import { CHOICE_LABELS, getCategoryLabel } from '@/constants/quiz'
 import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
 import { useAuthStore } from '@/stores/authStore'
 import type { Question } from '@/types/question'
@@ -118,11 +118,7 @@ const handleDiagramError = (): void => {
       <!-- 問題文 -->
       <section class="px-5 py-5 sm:px-6 sm:py-6">
         <div class="flex flex-wrap gap-2">
-          <AppBadge tone="green"> テーマ：{{ getThemeLabel(props.question.theme) }} </AppBadge>
-
-          <AppBadge tone="orange">
-            難易度：{{ getDifficultyLabel(props.question.difficulty) }}
-          </AppBadge>
+          <AppBadge>{{ getCategoryLabel(props.question.category) }}</AppBadge>
         </div>
 
         <h3 class="mt-5 text-sm font-black text-app-muted">問題文</h3>

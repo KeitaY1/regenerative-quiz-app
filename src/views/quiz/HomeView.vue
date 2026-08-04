@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* クイズ条件を受け取り、Quiz Storeでセッションを作成して回答画面へ遷移する開始画面。 */
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
@@ -17,6 +17,9 @@ const router = useRouter()
 const authStore = useAuthStore()
 const quizStore = useQuizStore()
 const isStartingQuiz = ref(false)
+const hasNoQuestions = computed(() => {
+  return quizStore.areQuestionsLoaded && quizStore.allQuestions.length === 0
+})
 
 const handleStart = async (config: QuizStartConfig): Promise<void> => {
   if (isStartingQuiz.value) {
@@ -54,7 +57,7 @@ onMounted(() => {
         画面幅が狭い場合は縦並びにします。
       -->
       <header class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <PageHeader title="クイズ" description="学習テーマ・出題数・難易度を選んで開始します。" />
+        <PageHeader title="クイズ" description="学習カテゴリと出題数を選んで開始します。" />
         <WeeklyAnswerCountCard v-if="authStore.isAuthenticated" class="w-full sm:w-auto" />
       </header>
 
@@ -62,7 +65,15 @@ onMounted(() => {
         {{ quizStore.errorMessage }}
       </AppAlert>
 
-      <QuizStartForm :is-starting="isStartingQuiz" @start="handleStart" />
+      <AppAlert v-else-if="hasNoQuestions" tone="info" class="mb-4">
+        現在、このカテゴリの問題を準備中です。
+      </AppAlert>
+
+      <QuizStartForm
+        :is-starting="isStartingQuiz"
+        :is-disabled="hasNoQuestions"
+        @start="handleStart"
+      />
     </div>
   </AppLayout>
 </template>
