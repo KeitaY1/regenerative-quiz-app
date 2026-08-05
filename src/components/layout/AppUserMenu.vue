@@ -49,10 +49,7 @@ const handleFocusout = (event: FocusEvent): void => {
   const nextFocusedElement = event.relatedTarget
 
   // 先にDOMを閉じてclickを失わせないよう、メニュー内へのフォーカス移動は同期判定して無視する。
-  if (
-    nextFocusedElement instanceof Node &&
-    rootRef.value?.contains(nextFocusedElement)
-  ) {
+  if (nextFocusedElement instanceof Node && rootRef.value?.contains(nextFocusedElement)) {
     return
   }
 

@@ -34,12 +34,7 @@ export type HistoryDetailLoadResult =
     }
   | {
       status: 'failed'
-      reason:
-        | 'invalid-request'
-        | 'unauthorized'
-        | 'network'
-        | 'server'
-        | 'unknown'
+      reason: 'invalid-request' | 'unauthorized' | 'network' | 'server' | 'unknown'
     }
 
 export const useHistoryStore = defineStore('history', () => {
@@ -149,8 +144,7 @@ export const useHistoryStore = defineStore('history', () => {
           // 一覧取得中に結果保存が完了しても、新しいセッションを古い一覧レスポンスで消さない。
           histories.value = sortHistoriesByNewest(
             remoteHistories.reduce(
-              (mergedHistories, remoteHistory) =>
-                upsertHistory(mergedHistories, remoteHistory),
+              (mergedHistories, remoteHistory) => upsertHistory(mergedHistories, remoteHistory),
               histories.value,
             ),
           )
@@ -163,9 +157,7 @@ export const useHistoryStore = defineStore('history', () => {
             console.error('[historyStore] 学習履歴の取得に失敗しました。', error)
 
             errorMessage.value =
-              error instanceof Error
-                ? error.message
-                : '学習履歴を取得できませんでした。'
+              error instanceof Error ? error.message : '学習履歴を取得できませんでした。'
           }
 
           throw error
@@ -199,9 +191,9 @@ export const useHistoryStore = defineStore('history', () => {
     }
 
     const hasCachedCount =
-      weeklyAnswerCountStatus.value === 'success'
-      && weeklyAnswerCount.value !== null
-      && weeklyAnswerCountLoadedForUserId.value === userId
+      weeklyAnswerCountStatus.value === 'success' &&
+      weeklyAnswerCount.value !== null &&
+      weeklyAnswerCountLoadedForUserId.value === userId
 
     if (!force && hasCachedCount) {
       return
@@ -280,41 +272,30 @@ export const useHistoryStore = defineStore('history', () => {
 
     // ゲストとして開始したセッションを、途中のログイン後に
     // 誤ってアカウント履歴へ保存しないよう、開始時の所有状態を基準にする。
-    if (
-      !userId ||
-      session.owner.type !== 'authenticated' ||
-      session.owner.userId !== userId
-    ) {
+    if (!userId || session.owner.type !== 'authenticated' || session.owner.userId !== userId) {
       return false
     }
 
     if (
-      historySaveStatus.value === 'success'
-      && historySaveSessionId.value === session.id
-      && historySaveUserId.value === userId
+      historySaveStatus.value === 'success' &&
+      historySaveSessionId.value === session.id &&
+      historySaveUserId.value === userId
     ) {
       return true
     }
 
-    if (
-      historySaveRequest?.userId === userId
-      && historySaveRequest.sessionId === session.id
-    ) {
+    if (historySaveRequest?.userId === userId && historySaveRequest.sessionId === session.id) {
       // ResultViewの再マウントや再試行が重なっても、同じ保存完了を待つ。
       return historySaveRequest.promise
     }
 
     const previous = histories.value
-    const previousHistoryForSession = previous.find(
-      (history) => history.sessionId === session.id,
-    )
+    const previousHistoryForSession = previous.find((history) => history.sessionId === session.id)
 
     // 結果画面を待たせず履歴へ反映するための、回答中Questionを含む仮履歴。
     const optimisticHistory = createHistoryFromSession(session, summary)
 
-    histories.value = sortHistoriesByNewest(
-      upsertHistory(histories.value, optimisticHistory),
-    )
+    histories.value = sortHistoriesByNewest(upsertHistory(histories.value, optimisticHistory))
 
     historySaveStatus.value = 'loading'
     historySaveSessionId.value = session.id
@@ -326,24 +307,17 @@ export const useHistoryStore = defineStore('history', () => {
       sessionId: session.id,
       promise: measureAsync('history-save.total', async () => {
         try {
-          const savedHistory = await historyApi.save(
-            createSaveHistoryRequest(session),
-          )
+          const savedHistory = await historyApi.save(createSaveHistoryRequest(session))
 
           if (getCurrentUserId() !== userId) {
             // ログアウト後に完了したレスポンスで、前ユーザーの履歴を復元しない。
             return false
           }
 
-          histories.value = sortHistoriesByNewest(
-            upsertHistory(histories.value, savedHistory),
-          )
+          histories.value = sortHistoriesByNewest(upsertHistory(histories.value, savedHistory))
           loadedForUserId.value = userId
 
-          if (
-            historySaveSessionId.value === session.id
-            && historySaveUserId.value === userId
-          ) {
+          if (historySaveSessionId.value === session.id && historySaveUserId.value === userId) {
             historySaveStatus.value = 'success'
           }
 
@@ -361,22 +335,14 @@ export const useHistoryStore = defineStore('history', () => {
             )
             histories.value = previousHistoryForSession
               ? sortHistoriesByNewest(
-                  upsertHistory(
-                    historiesWithoutFailedSession,
-                    previousHistoryForSession,
-                  ),
+                  upsertHistory(historiesWithoutFailedSession, previousHistoryForSession),
                 )
               : historiesWithoutFailedSession
 
-            if (
-              historySaveSessionId.value === session.id
-              && historySaveUserId.value === userId
-            ) {
+            if (historySaveSessionId.value === session.id && historySaveUserId.value === userId) {
               historySaveStatus.value = 'error'
               historySaveErrorMessage.value =
-                error instanceof Error
-                  ? error.message
-                  : '学習結果を保存できませんでした。'
+                error instanceof Error ? error.message : '学習結果を保存できませんでした。'
             }
 
             console.error('[historyStore] 学習結果の保存に失敗しました。', error)
@@ -406,9 +372,7 @@ export const useHistoryStore = defineStore('history', () => {
    * 履歴詳細をStoreまたは詳細APIから解決する。
    * 404、認証、通信、サーバー障害を分類し、RouterとViewが別々に扱える形で返す。
    */
-  const loadHistoryById = async (
-    historyId: string,
-  ): Promise<HistoryDetailLoadResult> => {
+  const loadHistoryById = async (historyId: string): Promise<HistoryDetailLoadResult> => {
     const userId = getCurrentUserId()
 
     if (!userId) {
@@ -425,10 +389,7 @@ export const useHistoryStore = defineStore('history', () => {
     detailErrorMessage.value = ''
 
     // 一覧画面などで取得済みなら詳細APIを重ねて呼ばない。
-    const cachedHistory =
-      loadedForUserId.value === userId
-        ? getHistoryById(historyId)
-        : undefined
+    const cachedHistory = loadedForUserId.value === userId ? getHistoryById(historyId) : undefined
 
     if (cachedHistory) {
       return {
@@ -447,9 +408,7 @@ export const useHistoryStore = defineStore('history', () => {
         }
       }
 
-      histories.value = sortHistoriesByNewest(
-        upsertHistory(histories.value, history),
-      )
+      histories.value = sortHistoriesByNewest(upsertHistory(histories.value, history))
       loadedForUserId.value = userId
 
       return {
@@ -502,12 +461,9 @@ export const useHistoryStore = defineStore('history', () => {
         }
       }
 
-      console.error(
-        '[historyStore] 学習履歴詳細の取得中に予期しないエラーが発生しました。',
-        {
-          name: error instanceof Error ? error.name : typeof error,
-        },
-      )
+      console.error('[historyStore] 学習履歴詳細の取得中に予期しないエラーが発生しました。', {
+        name: error instanceof Error ? error.name : typeof error,
+      })
 
       detailErrorMessage.value = '学習履歴を取得できませんでした。'
 

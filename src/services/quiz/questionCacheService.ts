@@ -90,9 +90,7 @@ const waitForTransaction = (transaction: IDBTransaction): Promise<void> => {
     }
 
     transaction.onabort = () => {
-      reject(
-        transaction.error ?? new Error('IndexedDBの更新が中断されました。'),
-      )
+      reject(transaction.error ?? new Error('IndexedDBの更新が中断されました。'))
     }
   })
 }
@@ -106,24 +104,16 @@ export const questionCacheService = {
     const database = await openDatabase()
 
     try {
-      const transaction = database.transaction(
-        [QUESTION_STORE, META_STORE],
-        'readonly',
-      )
-      const catalogVersionRequest = transaction
-        .objectStore(META_STORE)
-        .get(CATALOG_VERSION_KEY)
-      const questionsRequest = transaction
-        .objectStore(QUESTION_STORE)
-        .getAll()
+      const transaction = database.transaction([QUESTION_STORE, META_STORE], 'readonly')
+      const catalogVersionRequest = transaction.objectStore(META_STORE).get(CATALOG_VERSION_KEY)
+      const questionsRequest = transaction.objectStore(QUESTION_STORE).getAll()
       const [catalogVersion, questions] = await Promise.all([
         requestToPromise(catalogVersionRequest),
         requestToPromise(questionsRequest),
       ])
 
       return {
-        catalogVersion:
-          typeof catalogVersion === 'string' ? catalogVersion : null,
+        catalogVersion: typeof catalogVersion === 'string' ? catalogVersion : null,
         // IndexedDBは外部入力なので、取得後の問題構造はquestionServiceでも検証する。
         questions: questions as PersistedQuestion[],
       }
@@ -155,9 +145,7 @@ export const questionCacheService = {
     try {
       const transaction = database.transaction(QUESTION_STORE, 'readonly')
 
-      const questions = await requestToPromise(
-        transaction.objectStore(QUESTION_STORE).getAll(),
-      )
+      const questions = await requestToPromise(transaction.objectStore(QUESTION_STORE).getAll())
 
       // IndexedDBは外部入力なので、取得後の問題構造はquestionServiceでも検証する。
       return questions as PersistedQuestion[]
@@ -167,17 +155,11 @@ export const questionCacheService = {
   },
 
   /** 問題一覧と対応versionを、1つのtransactionで丸ごと置き換える。 */
-  async replaceQuestions(
-    questions: PersistedQuestion[],
-    catalogVersion: string,
-  ): Promise<void> {
+  async replaceQuestions(questions: PersistedQuestion[], catalogVersion: string): Promise<void> {
     const database = await openDatabase()
 
     try {
-      const transaction = database.transaction(
-        [QUESTION_STORE, META_STORE],
-        'readwrite',
-      )
+      const transaction = database.transaction([QUESTION_STORE, META_STORE], 'readwrite')
 
       const questionStore = transaction.objectStore(QUESTION_STORE)
 
@@ -188,9 +170,7 @@ export const questionCacheService = {
         questionStore.put(question)
       })
 
-      transaction
-        .objectStore(META_STORE)
-        .put(catalogVersion, CATALOG_VERSION_KEY)
+      transaction.objectStore(META_STORE).put(catalogVersion, CATALOG_VERSION_KEY)
 
       // 問題とversionを同時に確定し、途中状態を次回起動時に再利用しない。
       await waitForTransaction(transaction)
@@ -204,10 +184,7 @@ export const questionCacheService = {
     const database = await openDatabase()
 
     try {
-      const transaction = database.transaction(
-        [QUESTION_STORE, META_STORE],
-        'readwrite',
-      )
+      const transaction = database.transaction([QUESTION_STORE, META_STORE], 'readwrite')
 
       transaction.objectStore(QUESTION_STORE).clear()
 

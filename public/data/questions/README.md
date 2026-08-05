@@ -6,13 +6,13 @@
 
 利用できるカテゴリコードは次の5つです。
 
-| category | 表示名 |
-| --- | --- |
-| `cell_basics` | 細胞の基礎 |
-| `culture_environment` | 培養環境 |
-| `basic_operations` | 基本操作 |
-| `state_evaluation` | 状態評価 |
-| `troubleshooting` | トラブル対応 |
+| category              | 表示名       |
+| --------------------- | ------------ |
+| `cell_basics`         | 細胞の基礎   |
+| `culture_environment` | 培養環境     |
+| `basic_operations`    | 基本操作     |
+| `state_evaluation`    | 状態評価     |
+| `troubleshooting`     | トラブル対応 |
 
 ## 必須項目
 

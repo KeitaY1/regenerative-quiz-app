@@ -170,7 +170,6 @@ const closeQuestionDetail = (): void => {
 const returnToList = async (): Promise<void> => {
   await router.push(ROUTES.HISTORY)
 }
-
 </script>
 
 <template>

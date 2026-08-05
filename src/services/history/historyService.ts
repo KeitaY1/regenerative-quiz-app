@@ -3,21 +3,11 @@
  * 回答時点のスナップショット解決やフィルターをViewから分離し、副作用を持たずに処理する。
  */
 import { CATEGORY_LABELS } from '@/constants/quiz'
-import type {
-  History,
-  HistoryAnswer,
-  RecentHistoryListItem,
-  WeakCategory,
-} from '@/types/history'
+import type { History, HistoryAnswer, RecentHistoryListItem, WeakCategory } from '@/types/history'
 import type { Question, QuestionCategory } from '@/types/question'
 import type { QuizSession, QuizSummary } from '@/types/quiz'
 import { calculateRate } from '@/utils/number'
-import {
-  daysBetweenDateOnly,
-  getWeekRange,
-  isWithin,
-  toDateOnly,
-} from '@/utils/date'
+import { daysBetweenDateOnly, getWeekRange, isWithin, toDateOnly } from '@/utils/date'
 
 const RESULT_LABELS = {
   good: '良好',
@@ -46,14 +36,9 @@ export type HistoryQuestionResolution =
     }
 
 /** 完了直後のセッションから、サーバー保存前に表示する履歴と問題スナップショットを作る。 */
-export const createHistoryFromSession = (
-  session: QuizSession,
-  summary: QuizSummary,
-): History => {
+export const createHistoryFromSession = (session: QuizSession, summary: QuizSummary): History => {
   // キーは問題ID、値は今回のセッションで回答時に表示したQuestion。
-  const questionMap = new Map(
-    session.questions.map((question) => [question.id, question]),
-  )
+  const questionMap = new Map(session.questions.map((question) => [question.id, question]))
 
   return {
     id: session.id,
@@ -73,30 +58,19 @@ export const createHistoryFromSession = (
 }
 
 // 同一sessionIdの仮履歴と保存済み履歴を二重表示せず、最新値へ置き換える。
-export const upsertHistory = (
-  histories: History[],
-  history: History,
-): History[] => {
-  const withoutSameSession = histories.filter(
-    (item) => item.sessionId !== history.sessionId,
-  )
+export const upsertHistory = (histories: History[], history: History): History[] => {
+  const withoutSameSession = histories.filter((item) => item.sessionId !== history.sessionId)
 
   return [history, ...withoutSameSession]
 }
 
 export const sortHistoriesByNewest = (histories: History[]): History[] => {
   return [...histories].sort((first, second) => {
-    return (
-      new Date(second.completedAt).getTime() -
-      new Date(first.completedAt).getTime()
-    )
+    return new Date(second.completedAt).getTime() - new Date(first.completedAt).getTime()
   })
 }
 
-const isAnswerConsistentWithQuestion = (
-  answer: HistoryAnswer,
-  question: Question,
-): boolean => {
+const isAnswerConsistentWithQuestion = (answer: HistoryAnswer, question: Question): boolean => {
   const selectedAnswerIndex = answer.selectedAnswerIndex
   const correctAnswerIndex = question.answerIndex
 
@@ -119,9 +93,7 @@ const isAnswerConsistentWithQuestion = (
  * 1回答に表示するQuestionを解決する。
  * 保存済みスナップショットだけを利用し、別revisionの現在問題へ置き換えない。
  */
-export const resolveHistoryQuestion = (
-  answer: HistoryAnswer,
-): HistoryQuestionResolution => {
+export const resolveHistoryQuestion = (answer: HistoryAnswer): HistoryQuestionResolution => {
   if (answer.question) {
     // スナップショットがあっても回答indexと矛盾する場合は、誤った本文を表示しない。
     return isAnswerConsistentWithQuestion(answer, answer.question)
@@ -142,9 +114,7 @@ export const resolveHistoryQuestion = (
 }
 
 // 表示可能なQuestionだけを抽出し、履歴一覧のカテゴリフィルターに利用する。
-export const getQuestionsForHistory = (
-  history: History,
-): Question[] => {
+export const getQuestionsForHistory = (history: History): Question[] => {
   return history.answers.flatMap((answer) => {
     const { question } = resolveHistoryQuestion(answer)
 
@@ -152,11 +122,7 @@ export const getQuestionsForHistory = (
   })
 }
 
-const matchesPeriod = (
-  history: History,
-  period: HistoryPeriodFilter,
-  baseDate: Date,
-): boolean => {
+const matchesPeriod = (history: History, period: HistoryPeriodFilter, baseDate: Date): boolean => {
   if (period === 'all') {
     return true
   }
@@ -198,8 +164,8 @@ export const filterHistories = (
       const questions = getQuestionsForHistory(history)
 
       return (
-        condition.category === 'all'
-        || questions.some((question) => question.category === condition.category)
+        condition.category === 'all' ||
+        questions.some((question) => question.category === condition.category)
       )
     }),
   )
@@ -210,15 +176,9 @@ export const getTotalAnswerCount = (histories: History[]): number => {
 }
 
 // スナップショットを表示できない場合も、保存済みセッション条件からカテゴリ名を示す。
-export const getHistoryCategoryLabel = (
-  history: History,
-): string => {
+export const getHistoryCategoryLabel = (history: History): string => {
   const categories = [
-    ...new Set(
-      getQuestionsForHistory(history).map(
-        (question) => question.category,
-      ),
-    ),
+    ...new Set(getQuestionsForHistory(history).map((question) => question.category)),
   ]
 
   if (categories.length === 0) {
@@ -246,10 +206,7 @@ export const getHistoryModeLabel = (history: History): string => {
   return labels[history.mode]
 }
 
-export const getWeeklyAnswerCount = (
-  histories: History[],
-  baseDate = new Date(),
-): number => {
+export const getWeeklyAnswerCount = (histories: History[], baseDate = new Date()): number => {
   const { start, end } = getWeekRange(baseDate)
 
   return histories
@@ -270,10 +227,7 @@ export const getPreviousWeeklyAnswerCount = (
   return getWeeklyAnswerCount(histories, previousBase)
 }
 
-export const getRecentHistoryItems = (
-  histories: History[],
-  limit = 5,
-): RecentHistoryListItem[] => {
+export const getRecentHistoryItems = (histories: History[], limit = 5): RecentHistoryListItem[] => {
   return sortHistoriesByNewest(histories)
     .slice(0, limit)
     .map((history) => {
@@ -288,9 +242,7 @@ export const getRecentHistoryItems = (
         id: history.id,
         completedAt: history.completedAt,
         categoryLabel:
-          history.categories.length === 1
-            ? CATEGORY_LABELS[history.categories[0]]
-            : '全カテゴリ',
+          history.categories.length === 1 ? CATEGORY_LABELS[history.categories[0]] : '全カテゴリ',
         questionCount: history.questionCount,
         correctRate: history.correctRate,
         resultLabel,
@@ -298,10 +250,7 @@ export const getRecentHistoryItems = (
     })
 }
 
-export const getWeakCategories = (
-  histories: History[],
-  minAnswers = 3,
-): WeakCategory[] => {
+export const getWeakCategories = (histories: History[], minAnswers = 3): WeakCategory[] => {
   // キーはカテゴリ、値はそのカテゴリでの回答数と正解数。
   const map = new Map<
     QuestionCategory,
@@ -355,9 +304,7 @@ export const getLearningStreakDays = (
 ): number => {
   // 日付を重複排除して降順に並べ、今日から途切れない日数だけを数える。
   const learnedDates = [
-    ...new Set(
-      histories.map((history) => toDateOnly(new Date(history.completedAt))),
-    ),
+    ...new Set(histories.map((history) => toDateOnly(new Date(history.completedAt)))),
   ]
     .sort()
     .reverse()

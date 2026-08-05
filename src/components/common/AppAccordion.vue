@@ -23,7 +23,7 @@ const triggerId = computed(() => `${props.controlId}-trigger`)
     <button
       :id="triggerId"
       type="button"
-      class="flex min-h-12 w-full items-center justify-between gap-4 px-4 py-3 text-left text-sm font-semibold text-app-text transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:text-base"
+      class="flex min-h-12 w-full items-center justify-between gap-4 px-4 py-3 text-left app-section-heading transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:text-base"
       :aria-expanded="isOpen"
       :aria-controls="props.controlId"
       @click="isOpen = !isOpen"

@@ -87,10 +87,7 @@ const bookmarkItems = computed<BookmarkDisplayItem[]>(() => {
 // フィルター後の配列を唯一の基準にし、件数・ページング・一括出題を一致させる。
 const filteredItems = computed(() => {
   return bookmarkItems.value.filter((item) => {
-    return (
-      selectedCategory.value === 'all'
-      || item.question.category === selectedCategory.value
-    )
+    return selectedCategory.value === 'all' || item.question.category === selectedCategory.value
   })
 })
 
@@ -231,7 +228,6 @@ onMounted(async () => {
     errorMessage.value = '問題データを読み込めませんでした。'
   }
 })
-
 </script>
 
 <template>
@@ -256,7 +252,11 @@ onMounted(async () => {
 
               <div class="relative">
                 <select v-model="selectedCategory" class="app-select min-h-13 font-medium">
-                  <option v-for="option in categoryOptions" :key="option.value" :value="option.value">
+                  <option
+                    v-for="option in categoryOptions"
+                    :key="option.value"
+                    :value="option.value"
+                  >
                     {{ option.label }}
                   </option>
                 </select>

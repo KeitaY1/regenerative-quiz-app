@@ -8,7 +8,7 @@
   --color-app-surface: #ffffff;
   --color-app-border: #cbd5e1;
   --color-app-heading: #0f172a;
-  --color-app-body: #334155;
+  --color-app-body: #0f172a;
   --color-app-muted: #64748b;
   --color-app-text: var(--color-app-heading);
   --color-success: #16a34a;
@@ -79,8 +79,12 @@
     @apply text-lg leading-7 font-semibold text-app-heading;
   }
 
+  .app-section-heading {
+    @apply text-base font-black text-slate-900;
+  }
+
   .app-body-text {
-    @apply leading-8 font-normal text-app-body;
+    @apply leading-8 font-medium text-app-body;
   }
 
   .app-caption {

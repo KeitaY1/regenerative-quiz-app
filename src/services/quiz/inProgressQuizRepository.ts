@@ -29,10 +29,7 @@ const isValidDateText = (value: unknown): value is string => {
 }
 
 const isQuestionCategory = (value: unknown): value is QuestionCategory => {
-  return (
-    typeof value === 'string'
-    && QUESTION_CATEGORIES.some((category) => category === value)
-  )
+  return typeof value === 'string' && QUESTION_CATEGORIES.some((category) => category === value)
 }
 
 const isQuizMode = (value: unknown): value is QuizMode => {

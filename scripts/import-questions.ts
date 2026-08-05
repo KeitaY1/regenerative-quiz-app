@@ -81,24 +81,22 @@ const validateQuestion = (value: unknown, sourcePath: string): SourceQuestion =>
 
   // 旧形式を黙って読み替えると分類条件が曖昧になるため、廃止済みキーは明示的に拒否する。
   if (Object.prototype.hasOwnProperty.call(value, 'theme')) {
-    throw new Error(`${sourcePath}: ${questionIdForError} に旧themeが含まれています。categoryを使用してください。`)
+    throw new Error(
+      `${sourcePath}: ${questionIdForError} に旧themeが含まれています。categoryを使用してください。`,
+    )
   }
 
   if (Object.prototype.hasOwnProperty.call(value, 'difficulty')) {
     throw new Error(`${sourcePath}: ${questionIdForError} に廃止済みdifficultyが含まれています。`)
   }
 
-  if (
-    !Number.isSafeInteger(value.id)
-    || Number(value.id) <= 0
-    || Number(value.id) > MAX_INT32
-  ) {
+  if (!Number.isSafeInteger(value.id) || Number(value.id) <= 0 || Number(value.id) > MAX_INT32) {
     throw new Error(`${sourcePath}: 問題IDが不正です。`)
   }
 
   if (
-    typeof value.category !== 'string'
-    || !Object.prototype.hasOwnProperty.call(CATEGORY_DEFINITIONS, value.category)
+    typeof value.category !== 'string' ||
+    !Object.prototype.hasOwnProperty.call(CATEGORY_DEFINITIONS, value.category)
   ) {
     throw new Error(`${sourcePath}: 問題ID ${value.id} のcategoryが不正です。`)
   }
@@ -108,17 +106,17 @@ const validateQuestion = (value: unknown, sourcePath: string): SourceQuestion =>
   }
 
   if (
-    !Array.isArray(value.choices)
-    || value.choices.length !== CHOICE_LABELS.length
-    || value.choices.some((choice) => typeof choice !== 'string' || !choice.trim())
+    !Array.isArray(value.choices) ||
+    value.choices.length !== CHOICE_LABELS.length ||
+    value.choices.some((choice) => typeof choice !== 'string' || !choice.trim())
   ) {
     throw new Error(`${sourcePath}: 問題ID ${value.id} の選択肢は空でない文字列4件が必要です。`)
   }
 
   if (
-    !Number.isInteger(value.answerIndex)
-    || Number(value.answerIndex) < 0
-    || Number(value.answerIndex) >= value.choices.length
+    !Number.isInteger(value.answerIndex) ||
+    Number(value.answerIndex) < 0 ||
+    Number(value.answerIndex) >= value.choices.length
   ) {
     throw new Error(`${sourcePath}: 問題ID ${value.id} のanswerIndexが不正です。`)
   }
@@ -137,8 +135,8 @@ const validateQuestion = (value: unknown, sourcePath: string): SourceQuestion =>
     const entries = Object.entries(value.wrongChoiceExplanation)
     const hasInvalidEntry = entries.some(([label, explanation]) => {
       return (
-        !CHOICE_LABELS.includes(label as (typeof CHOICE_LABELS)[number])
-        || typeof explanation !== 'string'
+        !CHOICE_LABELS.includes(label as (typeof CHOICE_LABELS)[number]) ||
+        typeof explanation !== 'string'
       )
     })
 
@@ -252,106 +250,112 @@ const splitIntoBatches = <T>(items: T[], batchSize: number): T[][] => {
 }
 
 const importCategories = async (prisma: PrismaClient): Promise<void> => {
-  await prisma.$transaction(async (tx) => {
-    const categoryEntries = Object.entries(CATEGORY_DEFINITIONS) as Array<
-      [QuestionCategory, (typeof CATEGORY_DEFINITIONS)[QuestionCategory]]
-    >
+  await prisma.$transaction(
+    async (tx) => {
+      const categoryEntries = Object.entries(CATEGORY_DEFINITIONS) as Array<
+        [QuestionCategory, (typeof CATEGORY_DEFINITIONS)[QuestionCategory]]
+      >
 
-    for (const [categoryCode, definition] of categoryEntries) {
-      await tx.questionCategory.upsert({
-        where: { code: categoryCode },
-        update: {
-          label: definition.label,
-          description: definition.description,
-          sortOrder: definition.sortOrder,
-          isActive: true,
-        },
-        create: {
-          code: categoryCode,
-          label: definition.label,
-          description: definition.description,
-          sortOrder: definition.sortOrder,
-          isActive: true,
-        },
-      })
-    }
-  }, { maxWait: 10_000, timeout: 30_000 })
+      for (const [categoryCode, definition] of categoryEntries) {
+        await tx.questionCategory.upsert({
+          where: { code: categoryCode },
+          update: {
+            label: definition.label,
+            description: definition.description,
+            sortOrder: definition.sortOrder,
+            isActive: true,
+          },
+          create: {
+            code: categoryCode,
+            label: definition.label,
+            description: definition.description,
+            sortOrder: definition.sortOrder,
+            isActive: true,
+          },
+        })
+      }
+    },
+    { maxWait: 10_000, timeout: 30_000 },
+  )
 }
 
 const importQuestionBatch = async (
   prisma: PrismaClient,
   questions: SourceQuestion[],
 ): Promise<number> => {
-  return prisma.$transaction(async (tx) => {
-    let batchChangedCount = 0
+  return prisma.$transaction(
+    async (tx) => {
+      let batchChangedCount = 0
 
-    for (const source of questions) {
-      const existing = await tx.question.findUnique({
-        where: { id: source.id },
-        include: { currentRevision: true },
-      })
-      const currentHash = existing?.currentRevision
-        ? createRevisionHash(existing.currentRevision)
-        : null
+      for (const source of questions) {
+        const existing = await tx.question.findUnique({
+          where: { id: source.id },
+          include: { currentRevision: true },
+        })
+        const currentHash = existing?.currentRevision
+          ? createRevisionHash(existing.currentRevision)
+          : null
 
-      // 内容が同じ場合はrevisionを増やさず、公開状態だけを必要に応じて戻す。
-      if (existing?.currentRevision && currentHash === createContentHash(source)) {
-        if (existing.status !== 'published') {
-          await tx.question.update({
-            where: { id: source.id },
-            data: { status: 'published' },
-          })
-          batchChangedCount += 1
+        // 内容が同じ場合はrevisionを増やさず、公開状態だけを必要に応じて戻す。
+        if (existing?.currentRevision && currentHash === createContentHash(source)) {
+          if (existing.status !== 'published') {
+            await tx.question.update({
+              where: { id: source.id },
+              data: { status: 'published' },
+            })
+            batchChangedCount += 1
+          }
+
+          continue
         }
 
-        continue
+        await tx.question.upsert({
+          where: { id: source.id },
+          update: {},
+          create: { id: source.id, status: 'draft' },
+        })
+
+        const latestRevision = await tx.questionRevision.findFirst({
+          where: { questionId: source.id },
+          orderBy: { revisionNumber: 'desc' },
+          select: { revisionNumber: true },
+        })
+        const revision = await tx.questionRevision.create({
+          data: {
+            questionId: source.id,
+            revisionNumber: (latestRevision?.revisionNumber ?? 0) + 1,
+            categoryCode: source.category,
+            questionText: source.question,
+            choices: source.choices,
+            correctAnswerIndex: source.answerIndex,
+            explanation: source.explanation,
+            wrongChoiceExplanations: normalizeWrongExplanations(source.wrongChoiceExplanation),
+          },
+        })
+
+        await tx.question.update({
+          where: { id: source.id },
+          data: {
+            status: 'published',
+            currentRevisionId: revision.id,
+          },
+        })
+        batchChangedCount += 1
       }
 
-      await tx.question.upsert({
-        where: { id: source.id },
-        update: {},
-        create: { id: source.id, status: 'draft' },
-      })
+      // 問題とversionを同じtransactionで確定し、IndexedDBとの不整合を防ぐ。
+      if (batchChangedCount > 0) {
+        await tx.questionCatalogMeta.upsert({
+          where: { id: 1 },
+          update: { version: { increment: 1 } },
+          create: { id: 1, version: 1 },
+        })
+      }
 
-      const latestRevision = await tx.questionRevision.findFirst({
-        where: { questionId: source.id },
-        orderBy: { revisionNumber: 'desc' },
-        select: { revisionNumber: true },
-      })
-      const revision = await tx.questionRevision.create({
-        data: {
-          questionId: source.id,
-          revisionNumber: (latestRevision?.revisionNumber ?? 0) + 1,
-          categoryCode: source.category,
-          questionText: source.question,
-          choices: source.choices,
-          correctAnswerIndex: source.answerIndex,
-          explanation: source.explanation,
-          wrongChoiceExplanations: normalizeWrongExplanations(source.wrongChoiceExplanation),
-        },
-      })
-
-      await tx.question.update({
-        where: { id: source.id },
-        data: {
-          status: 'published',
-          currentRevisionId: revision.id,
-        },
-      })
-      batchChangedCount += 1
-    }
-
-    // 問題とversionを同じtransactionで確定し、IndexedDBとの不整合を防ぐ。
-    if (batchChangedCount > 0) {
-      await tx.questionCatalogMeta.upsert({
-        where: { id: 1 },
-        update: { version: { increment: 1 } },
-        create: { id: 1, version: 1 },
-      })
-    }
-
-    return batchChangedCount
-  }, { maxWait: 10_000, timeout: 60_000 })
+      return batchChangedCount
+    },
+    { maxWait: 10_000, timeout: 60_000 },
+  )
 }
 
 const createPrismaClient = (): PrismaClient => {
@@ -405,8 +409,8 @@ const main = async (): Promise<void> => {
       const lastQuestionId = batch[batch.length - 1]?.id
 
       console.log(
-        `問題を登録しています: ${index + 1}/${batches.length} `
-        + `(${batch.length}件、ID ${firstQuestionId}～${lastQuestionId})`,
+        `問題を登録しています: ${index + 1}/${batches.length} ` +
+          `(${batch.length}件、ID ${firstQuestionId}～${lastQuestionId})`,
       )
       const batchChangedCount = await importQuestionBatch(prisma, batch)
       changedCount += batchChangedCount

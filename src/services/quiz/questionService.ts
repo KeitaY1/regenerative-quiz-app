@@ -22,8 +22,8 @@ const validateQuestion = (question: Question): void => {
 
   // 旧キャッシュを新形式と誤認しないよう、廃止済みフィールドは存在自体を拒否する。
   if (
-    Object.prototype.hasOwnProperty.call(externalQuestion, 'theme')
-    || Object.prototype.hasOwnProperty.call(externalQuestion, 'difficulty')
+    Object.prototype.hasOwnProperty.call(externalQuestion, 'theme') ||
+    Object.prototype.hasOwnProperty.call(externalQuestion, 'difficulty')
   ) {
     throw new Error(`問題ID ${question.id} は旧形式のため利用できません。`)
   }
@@ -48,10 +48,7 @@ const validateQuestion = (question: Question): void => {
     throw new Error(`問題ID ${question.id} の解説が不正です。`)
   }
 
-  if (
-    question.answerIndex < 0 ||
-    question.answerIndex >= question.choices.length
-  ) {
+  if (question.answerIndex < 0 || question.answerIndex >= question.choices.length) {
     throw new Error(`問題ID ${question.id} の正解番号が不正です。`)
   }
 }
@@ -82,15 +79,10 @@ export const filterQuestions = (
   questions: Question[],
   category: QuestionCategory | 'all',
 ): Question[] => {
-  return questions.filter(
-    (question) => category === 'all' || question.category === category,
-  )
+  return questions.filter((question) => category === 'all' || question.category === category)
 }
 
 // 抽選は絞り込み後に行い、同じ条件の候補から指定件数だけを返す。
-export const pickQuestions = (
-  questions: Question[],
-  count: number,
-): Question[] => {
+export const pickQuestions = (questions: Question[], count: number): Question[] => {
   return shuffle(questions).slice(0, count)
 }

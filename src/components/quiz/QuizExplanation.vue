@@ -121,7 +121,7 @@ const handleDiagramError = (): void => {
           <AppBadge>{{ getCategoryLabel(props.question.category) }}</AppBadge>
         </div>
 
-        <h3 class="mt-5 text-sm font-black text-app-muted">問題文</h3>
+        <h3 class="mt-5 app-section-heading">問題文</h3>
 
         <p class="mt-2 text-lg font-black leading-8 tracking-normal text-slate-900 sm:text-xl">
           {{ props.question.question }}
@@ -134,7 +134,7 @@ const handleDiagramError = (): void => {
         :class="props.answer.isCorrect ? '' : 'md:grid-cols-2'"
       >
         <section>
-          <h3 class="text-base font-black text-slate-900">あなたの回答</h3>
+          <h3 class="app-section-heading">あなたの回答</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border p-3 font-bold leading-7"
@@ -158,7 +158,7 @@ const handleDiagramError = (): void => {
         </section>
 
         <section v-if="!props.answer.isCorrect">
-          <h3 class="text-base font-black text-slate-900">正解の選択肢</h3>
+          <h3 class="app-section-heading">正解の選択肢</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border border-green-200 bg-success-light p-3 font-bold leading-7 text-green-900"
@@ -178,7 +178,7 @@ const handleDiagramError = (): void => {
 
       <!-- 解説 -->
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
-        <h3 class="app-section-title">解説</h3>
+        <h3 class="app-section-heading">解説</h3>
 
         <AppMarkdown class="mt-3" :content="props.question.explanation" />
       </section>
@@ -251,14 +251,11 @@ const handleDiagramError = (): void => {
 
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
-      <BookmarkButton
-        v-if="authStore.isAuthenticated"
-        :question-id="props.question.id"
-        size="lg"
-        class="hidden lg:inline-flex"
-      />
+      <div v-if="authStore.isAuthenticated" class="hidden lg:block">
+        <BookmarkButton :question-id="props.question.id" size="lg" class="h-14" />
+      </div>
 
-      <AppButton size="lg" class="w-full sm:w-auto sm:min-w-52" @click="emit('next')">
+      <AppButton size="lg" class="h-14 w-full sm:w-auto sm:min-w-52" @click="emit('next')">
         {{ props.isLast ? '結果を見る' : '次の問題へ' }}
         <span aria-hidden="true">→</span>
       </AppButton>

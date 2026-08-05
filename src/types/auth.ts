@@ -9,9 +9,7 @@ export type SignUpInput = {
   password: string
 }
 
-export type SignUpResult =
-  | 'signed-in'
-  | 'email-confirmation-required'
+export type SignUpResult = 'signed-in' | 'email-confirmation-required'
 
 export type PasswordResetInput = {
   email: string

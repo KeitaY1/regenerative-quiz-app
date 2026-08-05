@@ -70,13 +70,10 @@ const categoryOptions: Array<{
 
 // 保存済みスナップショットを優先して解決した問題情報で、表示条件をまとめて適用する。
 const filteredHistories = computed(() => {
-  return filterHistories(
-    historyStore.histories,
-    {
-      period: selectedPeriod.value,
-      category: selectedCategory.value,
-    },
-  )
+  return filterHistories(historyStore.histories, {
+    period: selectedPeriod.value,
+    category: selectedCategory.value,
+  })
 })
 
 const historyCount = computed(() => {

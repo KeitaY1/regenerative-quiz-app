@@ -112,10 +112,7 @@ const activeItems = computed(() => {
 
 const filteredItems = computed(() => {
   return activeItems.value.filter((item) => {
-    return (
-      selectedCategory.value === 'all'
-      || item.question.category === selectedCategory.value
-    )
+    return selectedCategory.value === 'all' || item.question.category === selectedCategory.value
   })
 })
 
@@ -271,10 +268,7 @@ onMounted(async () => {
   ])
 
   if (questionLoadResult.status === 'rejected') {
-    console.error(
-      '[ReviewQueueView] 問題の読み込みに失敗しました。',
-      questionLoadResult.reason,
-    )
+    console.error('[ReviewQueueView] 問題の読み込みに失敗しました。', questionLoadResult.reason)
     pageError.value = '問題データを読み込めませんでした。'
   }
 })
