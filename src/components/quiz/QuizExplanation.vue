@@ -252,7 +252,7 @@ const handleDiagramError = (): void => {
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
       <div v-if="authStore.isAuthenticated" class="hidden lg:block">
-        <BookmarkButton :question-id="props.question.id" size="lg" class="h-14" />
+        <BookmarkButton :question-id="props.question.id" size="lg" />
       </div>
 
       <AppButton size="lg" class="h-14 w-full sm:w-auto sm:min-w-52" @click="emit('next')">

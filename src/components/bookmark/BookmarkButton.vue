@@ -30,7 +30,7 @@ const sizeClass = computed(() => {
   return {
     sm: 'min-h-9 px-3 text-sm',
     md: 'min-h-11 px-4 text-sm md:text-base',
-    lg: 'min-h-12 px-5 text-base',
+    lg: 'min-h-14 px-5 text-base',
   }[props.size]
 })
 
