@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-020 desc-state_evaluation-020" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-020">マイコプラズマ陽性培養物</title>
+  <desc id="desc-state_evaluation-020">見た目に異常がなくても、マイコプラズマ陽性なら増殖、代謝、遺伝子発現への影響を考え、隔離と確認を行うことを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">外観が正常でも陽性なら影響を疑う</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><path d="M63 180 Q118 210 173 180 L164 223 Q118 245 72 223Z" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="4"/><path d="M80 205 Q118 222 156 205" fill="none" stroke="#F1F5F9" stroke-width="3"/><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F1F5F9">外観は正常</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M306 152 L348 229 H264Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="306" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">検査陽性</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><circle cx="469" cy="200" r="24" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><circle cx="516" cy="183" r="22" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><circle cx="519" cy="223" r="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">増殖・代謝へ</text>
+<text x="494" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">影響の可能性</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><polygon points="655,157 709,157 722,170 722,220 709,233 655,233 642,220 642,170" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="682" y="202" text-anchor="middle" font-size="18" font-weight="800" fill="#F59E0B">停止</text><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">隔離・関連確認</text>
+</svg>

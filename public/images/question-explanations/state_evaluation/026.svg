@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-026 desc-state_evaluation-026" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-026">技術的反復</title>
+  <desc id="desc-state_evaluation-026">一つの同じ細胞試料を複数ウェルまたは複数回測定し、操作上のばらつきを確認することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">同じ試料を繰り返すのが技術的反復</text>
+  <rect x="285" y="78" width="230" height="125" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M345 98 C333 122,315 143,315 159 A30 30 0 0 0 375 159 C375 143,357 122,345 98Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="450" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">同じ試料</text><line x1="400" y1="205" x2="165" y2="270" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="65" y="278" width="200" height="125" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M62 325 Q117 355 172 325 L163 368 Q117 390 71 368Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M79 350 Q117 367 155 350" fill="none" stroke="#0F766E" stroke-width="3"/><text x="199" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">ウェル1</text>
+<text x="199" y="351" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">測定</text>
+<line x1="400" y1="205" x2="400" y2="270" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="300" y="278" width="200" height="125" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M297 325 Q352 355 407 325 L398 368 Q352 390 306 368Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M314 350 Q352 367 390 350" fill="none" stroke="#0F766E" stroke-width="3"/><text x="434" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">ウェル2</text>
+<text x="434" y="351" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">測定</text>
+<line x1="400" y1="205" x2="635" y2="270" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="535" y="278" width="200" height="125" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M532 325 Q587 355 642 325 L633 368 Q587 390 541 368Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M549 350 Q587 367 625 350" fill="none" stroke="#0F766E" stroke-width="3"/><text x="669" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">ウェル3</text>
+<text x="669" y="351" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">測定</text>
+</svg>

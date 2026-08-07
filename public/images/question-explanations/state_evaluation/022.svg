@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-022 desc-state_evaluation-022" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-022">細胞評価に用いるマーカー</title>
+  <desc id="desc-state_evaluation-022">遺伝子、タンパク質、表面抗原などが細胞種や状態の識別に役立つ一方、単独では十分でないことを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">マーカーは細胞種や状態を知る手掛かり</text>
+  <rect x="250" y="105" width="300" height="240" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="400" cy="210" r="45.6" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="406" cy="207.6" r="15.6" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><text x="400" y="310" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">評価の手掛かり</text><rect x="30" y="75" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="120" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">遺伝子</text><line x1="214" y1="115" x2="250" y2="155" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="75" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="680" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">タンパク質</text><line x1="586" y1="115" x2="550" y2="155" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="30" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="120" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">表面抗原</text><line x1="214" y1="350" x2="250" y2="300" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="680" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">単独判断は</text>
+<text x="680" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">注意</text><line x1="586" y1="350" x2="550" y2="300" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

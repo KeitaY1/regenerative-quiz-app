@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="ts009-title ts009-desc" font-family="system-ui, sans-serif">
+  <title id="ts009-title">継代翌日の再接着不良を切り分ける</title>
+  <desc id="ts009-desc">継代翌日に浮遊細胞が多い場合、一つの原因と決めつけず、剥離時間、生存率、播種密度、培養面、培地、温度とCO₂を順に確認するトラブル切り分け図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="40" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">再接着不良は条件を一つずつ確認</text>
+
+  <rect x="185" y="67" width="430" height="58" rx="20" fill="#F59E0B"/>
+  <text x="400" y="104" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">翌日も浮遊細胞が多い !</text>
+  <path d="M400 126 V155" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M400 155 L390 140 H410 Z" fill="#334155"/>
+
+  <text x="400" y="181" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">操作記録と正常時を比較</text>
+
+  <g>
+    <rect x="54" y="203" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="86" cy="238" r="18" fill="#F59E0B"/>
+    <text x="86" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="172" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">剥離時間</text>
+
+    <rect x="295" y="203" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="327" cy="238" r="18" fill="#F59E0B"/>
+    <text x="327" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="413" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">生存率</text>
+
+    <rect x="536" y="203" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="568" cy="238" r="18" fill="#F59E0B"/>
+    <text x="568" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="654" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">播種密度</text>
+
+    <rect x="54" y="292" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="86" cy="327" r="18" fill="#F59E0B"/>
+    <text x="86" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="172" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">培養面</text>
+
+    <rect x="295" y="292" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="327" cy="327" r="18" fill="#F59E0B"/>
+    <text x="327" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">5</text>
+    <text x="413" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">培地</text>
+
+    <rect x="536" y="292" width="210" height="70" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="568" cy="327" r="18" fill="#F59E0B"/>
+    <text x="568" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">6</text>
+    <text x="654" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">温度・CO₂</text>
+  </g>
+
+  <path d="M159 273 V292 M400 273 V292 M641 273 V292" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>
+  <rect x="209" y="390" width="382" height="42" rx="21" fill="#0F766E"/>
+  <text x="400" y="418" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">候補を順に確認して原因を絞る ✓</text>
+</svg>

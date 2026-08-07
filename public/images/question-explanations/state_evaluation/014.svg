@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="se014-title se014-desc" font-family="system-ui, sans-serif">
+  <title id="se014-title">対数増殖期から倍加時間を求める</title>
+  <desc id="se014-desc">細胞数が指数関数的に増える対数増殖期の複数時点で生細胞数を測定し、細胞数が二倍になる時間を求めるグラフ。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">倍加時間は「対数増殖期」で測る</text>
+
+  <rect x="76" y="76" width="648" height="312" rx="22" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <g stroke="#FFFFFF" stroke-width="2">
+    <path d="M138 126 H688 M138 186 H688 M138 246 H688 M138 306 H688"/>
+    <path d="M238 105 V338 M338 105 V338 M438 105 V338 M538 105 V338 M638 105 V338"/>
+  </g>
+  <path d="M138 106 V338 H690" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 321 C225 318 275 304 323 277 C373 249 420 207 464 167 C506 129 552 115 630 112" fill="none" stroke="#0F766E" stroke-width="7" stroke-linecap="round"/>
+
+  <rect x="282" y="91" width="280" height="46" rx="18" fill="#0F766E"/>
+  <text x="422" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">対数増殖期 ✓</text>
+
+  <circle cx="338" cy="268" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="464" cy="167" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M338 268 V352 M464 167 V352" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="M348 361 H454" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M348 361 L362 352 V370 Z M454 361 L440 352 V370 Z" fill="#F59E0B"/>
+  <text x="401" y="384" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">倍加時間</text>
+
+  <path d="M138 268 H338 M138 167 H464" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="126" y="274" text-anchor="end" font-size="18" font-weight="700" fill="#334155">N</text>
+  <text x="126" y="173" text-anchor="end" font-size="18" font-weight="700" fill="#334155">2N</text>
+  <text x="64" y="226" text-anchor="middle" font-size="19" font-weight="700" fill="#334155" transform="rotate(-90 64 226)">生細胞数</text>
+  <text x="691" y="373" text-anchor="end" font-size="19" font-weight="700" fill="#334155">時間</text>
+  <text x="400" y="426" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">複数時点の生細胞数から増加率を算出</text>
+</svg>

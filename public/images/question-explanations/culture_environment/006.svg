@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-006 desc-culture_environment-006" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-006">培地色とpHの関係</title>
+  <desc id="desc-culture_environment-006">フェノールレッドを含む培地が酸性側で黄色寄り、アルカリ性側で赤紫色寄りになることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">フェノールレッドでpH変化を確認</text>
+  <rect x="75" y="90" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M145 113 C133 137,115 158,115 174 A30 30 0 0 0 175 174 C175 158,157 137,145 113Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="270" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">酸性側</text>
+<text x="270" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">黄色寄り</text>
+<rect x="420" y="90" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="490" cy="155" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M473 155 L486 169 L511 138" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="615" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">適正範囲</text>
+<text x="615" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">色を観察</text>
+<rect x="75" y="250" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M145 273 C133 297,115 318,115 334 A30 30 0 0 0 175 334 C175 318,157 297,145 273Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="270" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">アルカリ側</text>
+<text x="270" y="331" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">赤紫寄り</text>
+<rect x="420" y="250" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M490 272 L532 349 H448Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/><text x="490" y="335" text-anchor="middle" font-size="34" font-weight="800" fill="#F59E0B">!</text><text x="615" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">色だけで</text>
+<text x="615" y="331" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">原因断定しない</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-028 desc-state_evaluation-028" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-028">アッセイの対照設定</title>
+  <desc id="desc-state_evaluation-028">陽性対照、陰性対照、ブランク、試料を用意して測定系の成立と背景を確認することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">対照で試料信号と背景を区別する</text>
+  <rect x="75" y="90" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="145" cy="155" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M128 155 L141 169 L166 138" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="270" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">陽性対照</text>
+<text x="270" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">反応を確認</text>
+<rect x="420" y="90" width="305" height="130" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><polygon points="463,117 517,117 530,130 530,180 517,193 463,193 450,180 450,130" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="4"/><text x="490" y="162" text-anchor="middle" font-size="18" font-weight="800" fill="#F1F5F9">停止</text><text x="615" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">陰性対照</text>
+<text x="615" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">反応なし</text>
+<rect x="75" y="250" width="305" height="130" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><path d="M90 300 Q145 330 200 300 L191 343 Q145 365 99 343Z" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="4"/><path d="M107 325 Q145 342 183 325" fill="none" stroke="#F1F5F9" stroke-width="3"/><text x="270" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">ブランク</text>
+<text x="270" y="331" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">背景を確認</text>
+<rect x="420" y="250" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="473.75" cy="318.25" r="15.600000000000001" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="504.3" cy="307.2" r="14.3" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="506.25" cy="333.2" r="11.700000000000001" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="615" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">試料</text>
+<text x="615" y="331" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">信号を評価</text>
+</svg>

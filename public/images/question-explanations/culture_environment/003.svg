@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="ce003-title ce003-desc" font-family="system-ui, sans-serif">
+  <title id="ce003-title">CO₂と重炭酸によるpH維持</title>
+  <desc id="ce003-desc">適切なCO₂濃度と培地中の重炭酸の平衡がpHを安定させ、CO₂不足ではpHが上昇しやすいことを示す因果図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">重炭酸培地ではCO₂がpHを支える</text>
+
+  <rect x="42" y="86" width="716" height="178" rx="24" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <rect x="68" y="121" width="170" height="104" rx="18" fill="#0F766E"/>
+  <text x="153" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">適切なCO₂</text>
+  <text x="153" y="196" text-anchor="middle" font-size="19" fill="#FFFFFF">気相</text>
+
+  <path d="M253 173 H318" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M318 173 L302 163 V183 Z" fill="#334155"/>
+
+  <rect x="334" y="121" width="190" height="104" rx="18" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="429" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">重炭酸と</text>
+  <text x="429" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">平衡</text>
+  <path d="M374 205 H484" fill="none" stroke="#0F766E" stroke-width="3"/>
+  <path d="M484 205 L470 197 V213 Z" fill="#0F766E"/>
+  <path d="M484 215 H374" fill="none" stroke="#0F766E" stroke-width="3"/>
+  <path d="M374 215 L388 207 V223 Z" fill="#0F766E"/>
+
+  <path d="M539 173 H604" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M604 173 L588 163 V183 Z" fill="#334155"/>
+
+  <rect x="620" y="121" width="112" height="104" rx="18" fill="#0F766E"/>
+  <text x="676" y="162" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">pH</text>
+  <text x="676" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">安定 ✓</text>
+
+  <rect x="42" y="292" width="716" height="112" rx="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="69" y="319" width="170" height="58" rx="16" fill="#F59E0B"/>
+  <text x="154" y="356" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">CO₂不足 !</text>
+  <path d="M257 348 H351" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M351 348 L335 338 V358 Z" fill="#334155"/>
+  <text x="443" y="339" text-anchor="middle" font-size="20" font-weight="700" fill="#F59E0B">平衡が変化</text>
+  <text x="443" y="367" text-anchor="middle" font-size="18" fill="#334155">CO₂が抜ける</text>
+  <path d="M527 348 H604" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M604 348 L588 338 V358 Z" fill="#334155"/>
+  <rect x="620" y="319" width="112" height="58" rx="16" fill="#F59E0B"/>
+  <text x="676" y="356" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">pH上昇</text>
+  <text x="400" y="433" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">培地ごとに指定されたCO₂条件を使用する</text>
+</svg>

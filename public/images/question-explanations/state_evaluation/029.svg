@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-029 desc-state_evaluation-029" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-029">対照不成立時の対応</title>
+  <desc id="desc-state_evaluation-029">陽性・陰性対照が想定値を示さないとき、試薬、分注、反応条件、機器設定を確認してから再測定することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">対照が外れたら測定系を直して再測定</text>
+  <rect x="60" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="95" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#F59E0B">!</text><text x="183" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">試薬・保存</text>
+<rect x="295" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="330" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#F59E0B">!</text><text x="418" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">分注操作</text>
+<rect x="530" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="565" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#F59E0B">!</text><text x="653" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">反応時間</text>
+<rect x="60" y="220" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="95" y="277" text-anchor="middle" font-size="25" font-weight="800" fill="#F59E0B">!</text><text x="183" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">機器設定</text>
+<rect x="295" y="220" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="330" y="277" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="418" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">原因を修正</text>
+<rect x="530" y="220" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="565" y="277" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="653" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">対照を再確認</text><line x1="400" y1="325" x2="400" y2="365" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="365" width="260" height="72" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="394" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">試料を再測定</text>
+</svg>

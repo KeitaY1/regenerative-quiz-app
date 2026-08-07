@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-012 desc-troubleshooting-012" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-012">低密度播種による増殖不良</title>
+  <desc id="desc-troubleshooting-012">推奨より少ない細胞数で播種すると細胞間相互作用や自己分泌因子が不足し、回復と増殖が遅れることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">低すぎる播種密度では増殖シグナルが不足</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="118" cy="195" r="38" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="123" cy="193" r="13" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">播種密度が低い</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="281" cy="200" r="24" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="328" cy="183" r="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="331" cy="223" r="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">細胞間相互作用 ↓</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M494 153 C482 177,464 198,464 214 A30 30 0 0 0 524 214 C524 198,506 177,494 153Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">分泌因子 ↓</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M682 152 L724 229 H640Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="682" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">回復・増殖が遅い</text>
+</svg>

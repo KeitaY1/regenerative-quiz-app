@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-018 desc-basic_operations-018" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-018">播種直後のプレート操作</title>
+  <desc id="desc-basic_operations-018">播種直後にプレートを前後と左右へ穏やかに動かし、培養面へ細胞を均等に広げることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">前後・左右へ穏やかに動かして均等化</text>
+  <rect x="75" y="90" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M90 140 Q145 170 200 140 L191 183 Q145 205 99 183Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M107 165 Q145 182 183 165" fill="none" stroke="#0F766E" stroke-width="3"/><text x="270" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">前へ</text>
+<rect x="420" y="90" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M435 140 Q490 170 545 140 L536 183 Q490 205 444 183Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M452 165 Q490 182 528 165" fill="none" stroke="#0F766E" stroke-width="3"/><text x="615" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">後ろへ</text>
+<rect x="75" y="250" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M90 300 Q145 330 200 300 L191 343 Q145 365 99 343Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M107 325 Q145 342 183 325" fill="none" stroke="#0F766E" stroke-width="3"/><text x="270" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">左へ</text>
+<rect x="420" y="250" width="305" height="130" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M435 300 Q490 330 545 300 L536 343 Q490 365 444 343Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M452 325 Q490 342 528 325" fill="none" stroke="#0F766E" stroke-width="3"/><text x="615" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">右へ</text>
+</svg>

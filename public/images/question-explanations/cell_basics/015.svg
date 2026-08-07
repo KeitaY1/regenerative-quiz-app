@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-015 desc-cell_basics-015" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-015">コドン変化の影響</title>
+  <desc id="desc-cell_basics-015">コドンの変化がアミノ酸配列を変え、タンパク質の構造や機能へ影響し得る流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">コドン変化がタンパク質へ伝わる</text>
+  <rect x="45" y="105" width="190" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M95 195 C112 165,132 225,148 195 S172 165,185 195" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/><text x="140" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">コドン変化</text><line x1="243" y1="225" x2="297" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="305" y="105" width="190" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="364" cy="205" r="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="382" cy="185" r="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="400" cy="205" r="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="418" cy="185" r="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="436" cy="205" r="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">アミノ酸変化</text><line x1="503" y1="225" x2="557" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="565" y="105" width="190" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M660 152 L702 229 H618Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="660" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="660" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">構造・機能へ</text>
+<text x="660" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">影響の可能性</text>
+</svg>

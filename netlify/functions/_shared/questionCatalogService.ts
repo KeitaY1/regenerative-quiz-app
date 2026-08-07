@@ -40,12 +40,15 @@ export const listPublishedQuestions = async () => {
     return [
       {
         id: question.id,
+        sourceId: question.sourceId,
         revisionId: revision.id,
         category: revision.categoryCode,
+        questionType: revision.questionType,
         question: revision.questionText,
         choices: revision.choices,
         answerIndex: revision.correctAnswerIndex,
         explanation: revision.explanation,
+        keyTerms: revision.keyTerms,
         wrongChoiceExplanation: revision.wrongChoiceExplanations,
       },
     ]

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-014 desc-culture_environment-014" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-014">培養温度の選択</title>
+  <desc id="desc-culture_environment-014">一般的な温度へ一律に合わせず、製品情報で指定された28度付近を使う判断を示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">細胞固有の推奨温度に合わせる</text>
+  <line x1="95" y1="225" x2="705" y2="225" stroke="#334155" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/><circle cx="196.66666666666669" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="119.40000000000002" y="105" width="154.53333333333333" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="196.66666666666669" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">製品情報</text>
+<text x="196.66666666666669" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">確認</text><line x1="196.66666666666669" y1="190" x2="196.66666666666669" y2="213" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="400" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="322.73333333333335" y="275" width="154.53333333333333" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">指定温度</text>
+<text x="400" y="336" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">28℃</text><line x1="400" y1="275" x2="400" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="603.3333333333334" cy="225" r="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><rect x="526.0666666666667" y="105" width="154.53333333333333" height="85" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="603.3333333333334" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">一律37℃に</text>
+<text x="603.3333333333334" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">しない</text><line x1="603.3333333333334" y1="190" x2="603.3333333333334" y2="213" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+</svg>

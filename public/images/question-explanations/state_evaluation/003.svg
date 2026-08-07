@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-003 desc-state_evaluation-003" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-003">培養細胞の定期観察</title>
+  <desc id="desc-state_evaluation-003">正常像を記録し、同じ視点で定期観察して変化を比較し、異常を早期発見する流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">定期観察で異常を早期に見つける</text>
+  <line x1="95" y1="225" x2="705" y2="225" stroke="#334155" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/><circle cx="171.25" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="113.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="171.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">正常像を</text>
+<text x="171.25" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">記録</text><line x1="171.25" y1="190" x2="171.25" y2="213" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="323.75" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="265.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="323.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">定期観察</text><line x1="323.75" y1="275" x2="323.75" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="476.25" cy="225" r="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><rect x="418.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="476.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#F59E0B">変化を比較</text><line x1="476.25" y1="190" x2="476.25" y2="213" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="628.75" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="570.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="628.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">異常を</text>
+<text x="628.75" y="336" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">早期発見</text><line x1="628.75" y1="275" x2="628.75" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+</svg>

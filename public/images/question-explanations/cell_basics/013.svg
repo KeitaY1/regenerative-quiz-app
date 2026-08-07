@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-013 desc-cell_basics-013" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-013">mRNAによる遺伝情報の運搬</title>
+  <desc id="desc-cell_basics-013">核内DNAの情報を写したmRNAが核外へ移動し、細胞質のリボソームへ届くことを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">mRNAが核とリボソームをつなぐ</text>
+  <rect x="250" y="105" width="300" height="240" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="400" cy="210" r="50.4" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="400" cy="210" r="27.599999999999998" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><text x="400" y="218.4" text-anchor="middle" font-size="22.8" font-weight="700" fill="#0F766E">DNA</text><text x="400" y="310" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">mRNAが核外へ</text><rect x="30" y="75" width="180" height="80" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="120" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">核内DNA</text><line x1="214" y1="115" x2="250" y2="155" stroke="#F1F5F9" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="75" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="680" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">情報を転写</text><line x1="586" y1="115" x2="550" y2="155" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="30" y="310" width="180" height="80" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="120" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#F1F5F9">細胞質</text><line x1="214" y1="350" x2="250" y2="300" stroke="#F1F5F9" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="680" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">リボソームへ</text><line x1="586" y1="350" x2="550" y2="300" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

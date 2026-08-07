@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-021 desc-state_evaluation-021" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-021">免疫染色の仕組み</title>
+  <desc id="desc-state_evaluation-021">特定タンパク質へ結合する抗体を用い、細胞内や表面での有無と分布を可視化する流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">抗体で特定タンパク質を可視化する</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><circle cx="82" cy="205" r="11" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="100" cy="185" r="11" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="118" cy="205" r="11" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="136" cy="185" r="11" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="154" cy="205" r="11" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F1F5F9">特定タンパク質</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="306" cy="195" r="35" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><path d="M289 195 L302 209 L327 178" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">抗体が結合</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M474 147 L504 177 L490 191 L460 161Z M506 181 Q532 205 508 230 M464 232 H539" fill="none" stroke="#0F766E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">シグナルを可視化</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="682" cy="195" r="38" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="687" cy="193" r="13" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">有無・分布を評価</text>
+</svg>

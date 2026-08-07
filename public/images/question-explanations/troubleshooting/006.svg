@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-006 desc-troubleshooting-006" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-006">培養面コーティングの役割</title>
+  <desc id="desc-troubleshooting-006">コラーゲンやラミニンなどを培養面へ付与し、接着細胞が付着・伸展しやすい環境を作ることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">細胞外基質で培養面をコーティング</text>
+  <rect x="120" y="90" width="560" height="65" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="129" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">接着・伸展する細胞</text>
+<rect x="160" y="175" width="480" height="65" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="214" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">コラーゲン・ラミニン</text>
+<rect x="200" y="260" width="400" height="65" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="299" text-anchor="middle" font-size="19" font-weight="800" fill="#F59E0B">培養面へコーティング</text>
+<rect x="240" y="345" width="320" height="65" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="384" text-anchor="middle" font-size="19" font-weight="800" fill="#F59E0B">細胞に合う基質を選択</text>
+</svg>

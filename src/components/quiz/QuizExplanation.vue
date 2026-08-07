@@ -12,6 +12,7 @@ import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
 import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getCategoryLabel } from '@/constants/quiz'
 import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
+import { formatKeyTermLabel } from '@/services/quiz/questionKeyTermService'
 import { useAuthStore } from '@/stores/authStore'
 import type { Question } from '@/types/question'
 import type { QuizAnswer } from '@/types/quiz'
@@ -30,14 +31,20 @@ const emit = defineEmits<{
 }>()
 
 const authStore = useAuthStore()
-const questionId = computed(() => props.question.id)
-const { questionDiagram } = useQuestionDiagram(questionId)
+const diagramIdentity = computed(() => ({
+  category: props.question.category,
+  sourceId: props.question.sourceId,
+}))
+const diagramKey = computed(() => {
+  return `${props.question.category}:${props.question.sourceId}`
+})
+const { questionDiagram } = useQuestionDiagram(diagramIdentity)
 const isDiagramOpen = ref(false)
 const areWrongChoicesOpen = ref(false)
 const failedDiagramPath = ref<string | null>(null)
 
 // 同じViewインスタンスで問題だけが変わっても、前問の開閉・画像失敗状態を引き継がない。
-watch(questionId, () => {
+watch(diagramKey, () => {
   isDiagramOpen.value = false
   areWrongChoicesOpen.value = false
   failedDiagramPath.value = null
@@ -60,7 +67,7 @@ const wrongChoiceItems = computed(() => {
 })
 
 const diagramPanelId = computed(() => {
-  return `question-diagram-${props.question.id}`
+  return `question-diagram-${props.question.category}-${props.question.sourceId}`
 })
 
 const displayedDiagram = computed(() => {
@@ -121,7 +128,7 @@ const handleDiagramError = (): void => {
           <AppBadge>{{ getCategoryLabel(props.question.category) }}</AppBadge>
         </div>
 
-        <h3 class="mt-5 app-section-heading">問題文</h3>
+        <h3 class="mt-5 app-section-heading quiz-section-heading">問題文</h3>
 
         <p class="mt-2 text-lg font-black leading-8 tracking-normal text-slate-900 sm:text-xl">
           {{ props.question.question }}
@@ -134,7 +141,7 @@ const handleDiagramError = (): void => {
         :class="props.answer.isCorrect ? '' : 'md:grid-cols-2'"
       >
         <section>
-          <h3 class="app-section-heading">あなたの回答</h3>
+          <h3 class="app-section-heading quiz-section-heading">あなたの回答</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border p-3 font-bold leading-7"
@@ -158,7 +165,7 @@ const handleDiagramError = (): void => {
         </section>
 
         <section v-if="!props.answer.isCorrect">
-          <h3 class="app-section-heading">正解の選択肢</h3>
+          <h3 class="app-section-heading quiz-section-heading">正解の選択肢</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border border-green-200 bg-success-light p-3 font-bold leading-7 text-green-900"
@@ -178,15 +185,33 @@ const handleDiagramError = (): void => {
 
       <!-- 解説 -->
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
-        <h3 class="app-section-heading">解説</h3>
+        <h3 class="app-section-heading quiz-section-heading">解説</h3>
 
         <AppMarkdown class="mt-3" :content="props.question.explanation" />
       </section>
 
-      <section
-        v-if="displayedDiagram || wrongChoiceItems.length > 0"
-        class="px-5 py-5 sm:px-6 sm:py-6"
-      >
+      <!-- 初学者が解説と用語を続けて確認できるよう、補助教材は折りたたまず表示する。 -->
+      <section class="px-5 py-5">
+        <h3 class="app-section-heading quiz-section-heading">この問題のキーワード</h3>
+
+        <dl class="mt-3 divide-y divide-app-border rounded-xl border border-app-border px-4">
+          <div
+            v-for="keyTerm in props.question.keyTerms"
+            :key="keyTerm.term"
+            class="py-4 first:pt-3 last:pb-3"
+          >
+            <dt class="app-section-heading word-section-heading">
+              {{ formatKeyTermLabel(keyTerm) }}
+            </dt>
+
+            <dd class="app-body-text">
+              {{ keyTerm.description }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section v-if="displayedDiagram || wrongChoiceItems.length > 0" class="px-5 py-5">
         <div class="space-y-3">
           <AppAccordion
             v-if="displayedDiagram"

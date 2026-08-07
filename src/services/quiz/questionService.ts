@@ -3,10 +3,19 @@
  * API・IndexedDBの由来にかかわらず、同じ検証を通ったQuestionだけをStoreへ返す。
  */
 import { QUESTION_CATEGORIES } from '@/constants/quiz'
+import { assertValidQuestionKeyTerms } from '@/services/quiz/questionKeyTermService'
 import { questionRepository } from '@/services/quiz/questionRepository'
-import type { Question, QuestionCategory } from '@/types/question'
+import type { Question, QuestionCategory, QuestionType } from '@/types/question'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+const QUESTION_TYPES: readonly QuestionType[] = [
+  'term_identification',
+  'definition_selection',
+  'reason_understanding',
+  'condition_judgment',
+  'result_prediction',
+]
 
 /** APIやIndexedDBから復元した問題が、クイズで扱える基本構造か確認する。 */
 const validateQuestion = (question: Question): void => {
@@ -14,6 +23,11 @@ const validateQuestion = (question: Question): void => {
 
   if (!Number.isSafeInteger(question.id) || question.id <= 0) {
     throw new Error('問題IDが不正です。')
+  }
+
+  // DB主キーとは別に、JSONとSVGを対応付けるカテゴリ内IDも外部入力として検証する。
+  if (!Number.isSafeInteger(question.sourceId) || question.sourceId <= 0) {
+    throw new Error(`問題ID ${question.id} のsource IDが不正です。`)
   }
 
   if (typeof question.revisionId !== 'string' || !UUID_PATTERN.test(question.revisionId)) {
@@ -32,6 +46,10 @@ const validateQuestion = (question: Question): void => {
     throw new Error(`問題ID ${question.id} のカテゴリが不正です。`)
   }
 
+  if (!QUESTION_TYPES.includes(question.questionType)) {
+    throw new Error(`問題ID ${question.id} の問題形式が不正です。`)
+  }
+
   if (!Array.isArray(question.choices) || question.choices.length !== 4) {
     throw new Error(`問題ID ${question.id} の選択肢数が不正です。`)
   }
@@ -47,6 +65,8 @@ const validateQuestion = (question: Question): void => {
   if (typeof question.explanation !== 'string' || !question.explanation.trim()) {
     throw new Error(`問題ID ${question.id} の解説が不正です。`)
   }
+
+  assertValidQuestionKeyTerms(question.keyTerms, question.id)
 
   if (question.answerIndex < 0 || question.answerIndex >= question.choices.length) {
     throw new Error(`問題ID ${question.id} の正解番号が不正です。`)

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="bo024-title bo024-desc" font-family="system-ui, sans-serif">
+  <title id="bo024-title">接着細胞の適切な培地交換</title>
+  <desc id="bo024-desc">接着細胞の状態を観察し、細胞層に触れず古い培地を除き、適温の新鮮な培地を容器側面から穏やかに加える三段階の手順図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">細胞層を守る培地交換</text>
+
+  <rect x="30" y="88" width="220" height="292" rx="22" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="65" cy="122" r="22" fill="#0F766E"/>
+  <text x="65" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="140" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">観察</text>
+  <rect x="76" y="175" width="128" height="80" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <path d="M88 220 H192" fill="none" stroke="#0F766E" stroke-width="4"/>
+  <g fill="#0F766E">
+    <circle cx="102" cy="211" r="7"/><circle cx="125" cy="226" r="7"/><circle cx="149" cy="210" r="7"/><circle cx="174" cy="225" r="7"/>
+  </g>
+  <path d="M107 172 L139 143 L172 172" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="157" r="9" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="140" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">形態・汚染を確認 ✓</text>
+
+  <path d="M260 231 H286" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M286 231 L272 222 V240 Z" fill="#334155"/>
+
+  <rect x="296" y="88" width="208" height="292" rx="22" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="331" cy="122" r="22" fill="#F59E0B"/>
+  <text x="331" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="400" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">除去</text>
+  <rect x="334" y="216" width="132" height="69" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <path d="M346 260 H454" fill="none" stroke="#0F766E" stroke-width="4"/>
+  <g fill="#0F766E">
+    <circle cx="362" cy="252" r="7"/><circle cx="387" cy="267" r="7"/><circle cx="413" cy="251" r="7"/><circle cx="439" cy="266" r="7"/>
+  </g>
+  <path d="M424 154 L449 183 L435 217" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M435 217 V236" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <text x="400" y="319" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">細胞層に触れない !</text>
+
+  <path d="M514 231 H540" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M540 231 L526 222 V240 Z" fill="#334155"/>
+
+  <rect x="550" y="88" width="220" height="292" rx="22" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="585" cy="122" r="22" fill="#0F766E"/>
+  <text x="585" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="660" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">穏やかに加える</text>
+  <rect x="594" y="216" width="132" height="69" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <path d="M606 260 H714" fill="none" stroke="#0F766E" stroke-width="4"/>
+  <g fill="#0F766E">
+    <circle cx="621" cy="252" r="7"/><circle cx="646" cy="267" r="7"/><circle cx="672" cy="251" r="7"/><circle cx="698" cy="266" r="7"/>
+  </g>
+  <path d="M613 153 L592 184 L601 217" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M601 217 C604 196 616 188 632 185" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <text x="660" y="315" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">適温・新鮮な培地 ✓</text>
+
+  <rect x="158" y="400" width="484" height="36" rx="18" fill="#0F766E"/>
+  <text x="400" y="425" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">乾燥・接触・強い液流を避ける</text>
+</svg>

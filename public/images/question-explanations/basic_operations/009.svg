@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-009 desc-basic_operations-009" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-009">接着細胞の継代時期</title>
+  <desc id="desc-basic_operations-009">推奨コンフルエンシー、細胞形態、増殖状態を組み合わせて継代時期を判断することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">複数の状態から継代時期を決める</text>
+  <rect x="60" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="155" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">推奨</text>
+<text x="155" y="159" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">コンフルエンシー</text><line x1="155" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="305" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">細胞形態</text><line x1="400" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="550" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="645" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">増殖・培地状態</text><line x1="645" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="255" y="292" width="290" height="105" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="315" cy="344" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M298 344 L311 358 L336 327" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="445" y="335" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">過密前に</text>
+<text x="445" y="358" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">継代を判断</text>
+</svg>

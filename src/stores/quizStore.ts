@@ -110,6 +110,7 @@ export const useQuizStore = defineStore('quiz', () => {
         questions: currentSession.questions.map((question) => ({
           ...question,
           choices: [...question.choices],
+          keyTerms: question.keyTerms.map((keyTerm) => ({ ...keyTerm })),
           ...(question.wrongChoiceExplanation
             ? {
                 wrongChoiceExplanation: {
@@ -577,6 +578,7 @@ export const useQuizStore = defineStore('quiz', () => {
       questions: snapshot.session.questions.map((question) => ({
         ...question,
         choices: [...question.choices],
+        keyTerms: question.keyTerms.map((keyTerm) => ({ ...keyTerm })),
         ...(question.wrongChoiceExplanation
           ? {
               wrongChoiceExplanation: {

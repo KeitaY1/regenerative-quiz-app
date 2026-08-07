@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-018 desc-culture_environment-018" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-018">血清のロット差</title>
+  <desc id="desc-culture_environment-018">同じ種類の血清でもロットによって生物活性が異なり、増殖や形態への影響を事前評価することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">血清ロットごとに細胞への影響を確認</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#F59E0B">ロットA</text><circle cx="190" cy="225" r="24" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="237" cy="208" r="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="240" cy="248" r="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">成分・活性に差</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">増殖を確認</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#F59E0B">ロットB</text><path d="M565 172 L595 202 L581 216 L551 186Z M597 206 Q623 230 599 255 M555 257 H630" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">形態・性質を</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">事前確認</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-029 desc-troubleshooting-029" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-029">融解後生存率の共通異常</title>
+  <desc id="desc-troubleshooting-029">複数バイアルで生存率が同時に下がった場合、凍結液、冷却、保存温度、融解という共通工程を優先確認することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">複数バイアルの一斉低下は共通工程を確認</text>
+  <rect x="60" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="155" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">凍結液・冷却</text><line x1="155" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="305" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">保存温度履歴</text><line x1="400" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="550" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="645" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">融解手順</text><line x1="645" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="255" y="292" width="290" height="105" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M315 301 L357 378 H273Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="315" y="364" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="445" y="335" text-anchor="middle" font-size="19" font-weight="800" fill="#DC2626">共通工程の異常を</text>
+<text x="445" y="358" text-anchor="middle" font-size="19" font-weight="800" fill="#DC2626">優先確認</text>
+</svg>

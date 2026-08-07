@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="ce028-title ce028-desc" font-family="system-ui, sans-serif">
+  <title id="ce028-title">96ウェルプレートのエッジ効果</title>
+  <desc id="ce028-desc">プレート外周ウェルは内側より蒸発や温度の影響を受けやすく、培地量低下と溶質濃度上昇が起こりやすいことを位置関係で示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">外周ウェルは周囲環境の影響を受けやすい</text>
+
+  <rect x="45" y="83" width="430" height="306" rx="28" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+  <text x="260" y="117" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">96ウェルプレート模式図</text>
+  <g stroke-width="3">
+    <g fill="#FFFFFF" stroke="#F59E0B">
+      <circle cx="105" cy="161" r="22"/><circle cx="168" cy="161" r="22"/><circle cx="231" cy="161" r="22"/><circle cx="294" cy="161" r="22"/><circle cx="357" cy="161" r="22"/><circle cx="420" cy="161" r="22"/>
+      <circle cx="105" cy="224" r="22"/><circle cx="420" cy="224" r="22"/>
+      <circle cx="105" cy="287" r="22"/><circle cx="420" cy="287" r="22"/>
+      <circle cx="105" cy="350" r="22"/><circle cx="168" cy="350" r="22"/><circle cx="231" cy="350" r="22"/><circle cx="294" cy="350" r="22"/><circle cx="357" cy="350" r="22"/><circle cx="420" cy="350" r="22"/>
+    </g>
+    <g fill="#FFFFFF" stroke="#0F766E">
+      <circle cx="168" cy="224" r="22"/><circle cx="231" cy="224" r="22"/><circle cx="294" cy="224" r="22"/><circle cx="357" cy="224" r="22"/>
+      <circle cx="168" cy="287" r="22"/><circle cx="231" cy="287" r="22"/><circle cx="294" cy="287" r="22"/><circle cx="357" cy="287" r="22"/>
+    </g>
+  </g>
+  <text x="260" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">外周 !</text>
+
+  <path d="M488 204 H544" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M544 204 L528 194 V214 Z" fill="#F59E0B"/>
+
+  <rect x="560" y="86" width="198" height="208" rx="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <text x="659" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#F59E0B">外周ウェル !</text>
+  <path d="M606 176 C606 155 625 145 625 128 C625 145 644 155 644 176 C644 193 636 205 625 205 C614 205 606 193 606 176 Z" fill="#F59E0B"/>
+  <path d="M625 210 V239" fill="none" stroke="#334155" stroke-width="3"/>
+  <path d="M625 239 L616 225 H634 Z" fill="#334155"/>
+  <text x="690" y="174" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">蒸発↑</text>
+  <text x="659" y="253" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">培地量↓</text>
+  <text x="659" y="279" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">溶質濃度↑</text>
+
+  <rect x="560" y="318" width="198" height="88" rx="20" fill="#0F766E"/>
+  <text x="659" y="352" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">内側ウェル</text>
+  <text x="659" y="381" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">比較的安定 ✓</text>
+</svg>

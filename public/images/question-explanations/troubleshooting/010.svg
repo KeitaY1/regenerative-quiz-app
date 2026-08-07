@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-010 desc-troubleshooting-010" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-010">培養容器と細胞接着</title>
+  <desc id="desc-troubleshooting-010">推奨された接着表面と、推奨されない低接着表面での付着、増殖、生存を比較する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">低接着容器では足場依存性細胞が不安定</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">推奨表面</text><circle cx="190" cy="225" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="237" cy="208" r="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="240" cy="248" r="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">付着・伸展</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">増殖が安定</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">低接着表面</text><path d="M585 177 L627 254 H543Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="585" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">付着低下</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">増殖・生存が不安定</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

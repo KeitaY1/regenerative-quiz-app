@@ -12,11 +12,16 @@ type RevisionForAnswer = {
   id: string
   questionId: number
   categoryCode: string
+  questionType: string
   questionText: string
   choices: Prisma.JsonValue
   correctAnswerIndex: number
   explanation: string
+  keyTerms: Prisma.JsonValue
   wrongChoiceExplanations: Prisma.JsonValue
+  question: {
+    sourceId: number
+  }
 }
 
 // DBから読むJsonValueと保存用InputJsonValueではnullの扱いが異なるため、
@@ -54,6 +59,13 @@ const getRevisionsByQuestionId = async (
     where: {
       id: {
         in: revisionIds,
+      },
+    },
+    include: {
+      question: {
+        select: {
+          sourceId: true,
+        },
       },
     },
   })
@@ -137,12 +149,15 @@ export const saveQuizHistory = async (userId: string, input: SaveHistoryInput) =
     const isCorrect = answer.selectedAnswerIndex === revision.correctAnswerIndex
     const snapshot: Prisma.InputJsonObject = {
       id: revision.questionId,
+      sourceId: revision.question.sourceId,
       revisionId: revision.id,
       category: revision.categoryCode,
+      questionType: revision.questionType,
       question: revision.questionText,
       choices: toInputJsonValue(revision.choices),
       answerIndex: revision.correctAnswerIndex,
       explanation: revision.explanation,
+      keyTerms: toInputJsonValue(revision.keyTerms),
       wrongChoiceExplanation: toInputJsonValue(revision.wrongChoiceExplanations),
     }
 

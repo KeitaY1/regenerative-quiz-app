@@ -4,12 +4,18 @@
  */
 import { CHOICE_LABELS, QUESTION_CATEGORIES } from '@/constants/quiz'
 import { STORAGE_KEYS } from '@/constants/storageKeys'
+import { parseQuestionKeyTerms } from '@/services/quiz/questionKeyTermService'
 import {
   IN_PROGRESS_QUIZ_VERSION,
   type InProgressQuizSnapshot,
   type QuizSessionScreen,
 } from '@/types/inProgressQuiz'
-import type { Question, QuestionCategory, WrongChoiceExplanation } from '@/types/question'
+import type {
+  Question,
+  QuestionCategory,
+  QuestionType,
+  WrongChoiceExplanation,
+} from '@/types/question'
 import type { QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -30,6 +36,16 @@ const isValidDateText = (value: unknown): value is string => {
 
 const isQuestionCategory = (value: unknown): value is QuestionCategory => {
   return typeof value === 'string' && QUESTION_CATEGORIES.some((category) => category === value)
+}
+
+const isQuestionType = (value: unknown): value is QuestionType => {
+  return (
+    value === 'term_identification' ||
+    value === 'definition_selection' ||
+    value === 'reason_understanding' ||
+    value === 'condition_judgment' ||
+    value === 'result_prediction'
+  )
 }
 
 const isQuizMode = (value: unknown): value is QuizMode => {
@@ -75,24 +91,32 @@ const parseQuestion = (value: unknown): Question | null => {
 
   const {
     id,
+    sourceId,
     revisionId,
     category,
+    questionType,
     question,
     choices,
     answerIndex,
     explanation,
+    keyTerms,
     wrongChoiceExplanation,
   } = value
 
   const parsedWrongChoiceExplanation = parseWrongChoiceExplanation(wrongChoiceExplanation)
+  const parsedKeyTerms = parseQuestionKeyTerms(keyTerms)
 
   if (
     typeof id !== 'number' ||
     !Number.isSafeInteger(id) ||
     id <= 0 ||
+    typeof sourceId !== 'number' ||
+    !Number.isSafeInteger(sourceId) ||
+    sourceId <= 0 ||
     !isNonEmptyString(revisionId) ||
     !UUID_PATTERN.test(revisionId) ||
     !isQuestionCategory(category) ||
+    !isQuestionType(questionType) ||
     Object.prototype.hasOwnProperty.call(value, 'theme') ||
     Object.prototype.hasOwnProperty.call(value, 'difficulty') ||
     !isNonEmptyString(question) ||
@@ -104,6 +128,7 @@ const parseQuestion = (value: unknown): Question | null => {
     answerIndex < 0 ||
     answerIndex >= choices.length ||
     typeof explanation !== 'string' ||
+    parsedKeyTerms === null ||
     parsedWrongChoiceExplanation === null
   ) {
     return null
@@ -111,12 +136,15 @@ const parseQuestion = (value: unknown): Question | null => {
 
   return {
     id,
+    sourceId,
     revisionId,
     category,
+    questionType,
     question,
     choices,
     answerIndex,
     explanation,
+    keyTerms: parsedKeyTerms,
     ...(parsedWrongChoiceExplanation === undefined
       ? {}
       : { wrongChoiceExplanation: parsedWrongChoiceExplanation }),

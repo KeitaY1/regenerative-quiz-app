@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-020 desc-basic_operations-020" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-020">播種後のプレート混和</title>
+  <desc id="desc-basic_operations-020">強い円運動で細胞が中央へ偏る状態と、前後左右へ穏やかに動かして均一にする状態を比較する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">強い円運動は細胞を中央へ集める</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">強い円運動</text><path d="M215 177 L257 254 H173Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="215" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">中央へ偏る</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">分布が不均一</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">前後・左右</text><path d="M530 205 Q585 235 640 205 L631 248 Q585 270 539 248Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M547 230 Q585 247 623 230" fill="none" stroke="#0F766E" stroke-width="3"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">穏やかに動かす</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">均一に分布</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

@@ -8,7 +8,7 @@ const DATABASE_NAME = 'cell-culture-quiz-question-cache'
 const LEGACY_DATABASE_NAME = 'regenerative-quiz-question-cache'
 
 // IndexedDB自体のschema version。問題カタログのversionとは別の値として管理する。
-const DATABASE_VERSION = 1
+const DATABASE_VERSION = 3
 
 const QUESTION_STORE = 'questions'
 
@@ -43,7 +43,7 @@ const openDatabase = async (): Promise<IDBDatabase> => {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION)
 
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = (event) => {
       const database = request.result
 
       if (!database.objectStoreNames.contains(QUESTION_STORE)) {
@@ -54,6 +54,13 @@ const openDatabase = async (): Promise<IDBDatabase> => {
 
       if (!database.objectStoreNames.contains(META_STORE)) {
         database.createObjectStore(META_STORE)
+      }
+
+      if (event.oldVersion < 3) {
+        // sourceIdまたはkeyTermsを持たない旧キャッシュとversionを同時に破棄し、
+        // カタログversionが同じ場合でも必ず新しい問題形式を取得し直す。
+        request.transaction?.objectStore(QUESTION_STORE).clear()
+        request.transaction?.objectStore(META_STORE).clear()
       }
     }
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-021 desc-culture_environment-021" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-021">目立たないマイコプラズマ汚染</title>
+  <desc id="desc-culture_environment-021">一般細菌の目立つ濁りと、見た目では分かりにくいマイコプラズマ汚染を比較し、専用検査の必要性を示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">マイコプラズマは濁りが乏しく見逃しやすい</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">一般細菌など</text><path d="M215 177 L257 254 H173Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="215" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">濁りが</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">目立つ場合</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#F59E0B">マイコプラズマ</text><path d="M565 172 L595 202 L581 216 L551 186Z M597 206 Q623 230 599 255 M555 257 H630" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">濁りが乏しい</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">専用検査</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

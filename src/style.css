@@ -80,11 +80,11 @@
   }
 
   .app-section-heading {
-    @apply text-base font-black text-slate-900;
+    @apply text-base font-black text-slate-700;
   }
 
   .app-body-text {
-    @apply leading-8 font-medium text-app-body;
+    @apply leading-7 font-medium text-app-body;
   }
 
   .app-caption {
@@ -114,5 +114,31 @@
 
   .app-spinner {
     @apply mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-primary;
+  }
+
+  .quiz-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .quiz-section-heading::before {
+    content: '■';
+    flex-shrink: 0;
+    font-size: 0.75em;
+    line-height: 1;
+  }
+
+  .word-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .word-section-heading::before {
+    content: '●';
+    flex-shrink: 0;
+    font-size: 0.55em;
+    line-height: 1;
   }
 }

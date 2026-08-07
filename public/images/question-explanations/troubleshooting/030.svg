@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-030 desc-troubleshooting-030" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-030">反復凍結融解の防止</title>
+  <desc id="desc-troubleshooting-030">一つのバイアルを繰り返し凍結融解する方法と、必要量ごとに分注して一度ずつ使用する方法を比較する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">必要量ごとに分注して再凍結を避ける</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">反復凍結融解</text><path d="M215 177 L257 254 H173Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="215" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">障害が蓄積</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">生存・増殖 ↓</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">必要量で分注</text><circle cx="585" cy="220" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M568 220 L581 234 L606 203" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">一度ずつ使用</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">再凍結を回避</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>
