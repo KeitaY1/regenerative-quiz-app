@@ -6,7 +6,7 @@ const model = defineModel<number>({ required: true })
 
 <template>
   <section>
-    <label for="question-count" class="block text-lg font-black text-slate-900"> 出題数 </label>
+    <legend for="question-count" class="block text-lg font-black text-slate-900 quiz-section-heading">出題数</legend>
 
     <div class="relative mt-4">
       <select

@@ -55,5 +55,5 @@ export function assertValidQuestionKeyTerms(
 
 /** 括弧をデータへ持たせず、全画面で半角括弧の表記を統一する。 */
 export const formatKeyTermLabel = (keyTerm: KeyTerm): string => {
-  return keyTerm.reading ? `${keyTerm.term} (${keyTerm.reading})` : keyTerm.term
+  return keyTerm.reading ? `${keyTerm.term}(${keyTerm.reading})` : keyTerm.term
 }

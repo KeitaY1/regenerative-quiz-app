@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="state-evaluation-041-title state-evaluation-041-desc" font-family="system-ui, sans-serif">
+  <title id="state-evaluation-041-title">複数時点で増殖を捉える</title>
+  <desc id="state-evaluation-041-desc">播種直後から高密度になるまで複数時点で測定すると、増殖曲線の各段階を捉えられることを示すグラフ。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">複数時点で増殖を捉える</text>
+  <path d="M100 365 V90 M100 365 H730" stroke="#334155" stroke-width="4" fill="none"/>
+  <text x="45" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#334155" transform="rotate(-90 45 235)">生細胞数</text>
+  <text x="715" y="405" text-anchor="end" font-size="18" font-weight="700" fill="#334155">時間</text>
+  <path d="M120 340 C210 338 230 305 280 245 C350 160 445 115 700 115" stroke="#0F766E" stroke-width="6" fill="none"/>
+  <g fill="#FFFFFF" stroke="#F59E0B" stroke-width="4">
+    <circle cx="125" cy="340" r="10"/><circle cx="235" cy="297" r="10"/><circle cx="350" cy="180" r="10"/><circle cx="475" cy="125" r="10"/><circle cx="625" cy="115" r="10"/>
+  </g>
+  <text x="125" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">播種直後</text>
+  <rect x="255" y="285" width="335" height="58" rx="18" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <text x="422" y="321" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">複数時点で変化を追う</text>
+</svg>

@@ -24,6 +24,7 @@ import { useHistoryStore } from '@/stores/historyStore'
 import type { Question } from '@/types/question'
 import PageHeader from '@/components/common/PageHeader.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
+import { formatKeyTermLabel } from '@/services/quiz/questionKeyTermService'
 
 type QuestionFilter = 'all' | 'incorrect'
 
@@ -371,7 +372,7 @@ const returnToList = async (): Promise<void> => {
       <AppModal :open="true" title-id="history-question-dialog-title" @close="closeQuestionDetail">
         <template #header>
           <div>
-            <p class="app-caption">
+            <p class="quiz-section-heading">
               問題
               {{ selectedItem.answer.order }}
             </p>
@@ -388,7 +389,7 @@ const returnToList = async (): Promise<void> => {
         <div class="space-y-6">
           <div class="grid gap-5" :class="selectedItem.isCorrect ? '' : 'md:grid-cols-2'">
             <section>
-              <h3 class="font-black text-slate-900">あなたの回答</h3>
+              <h3 class="quiz-section-heading">あなたの回答</h3>
 
               <div
                 class="mt-3 flex items-start gap-3 rounded-xl border p-4 font-bold leading-7"
@@ -412,7 +413,7 @@ const returnToList = async (): Promise<void> => {
             </section>
 
             <section v-if="!selectedItem.isCorrect">
-              <h3 class="font-black text-slate-900">正解の選択肢</h3>
+              <h3 class="quiz-section-heading">正解の選択肢</h3>
 
               <div
                 class="mt-3 flex items-start gap-3 rounded-xl border border-green-200 bg-success-light p-4 font-bold leading-7 text-green-900"
@@ -431,32 +432,29 @@ const returnToList = async (): Promise<void> => {
           </div>
 
           <section class="border-t border-slate-200 pt-5">
-            <h3 class="app-section-title">解説</h3>
+            <h3 class="quiz-section-heading">解説</h3>
 
             <AppMarkdown class="mt-3" :content="selectedItem.question.explanation" />
           </section>
 
-          <section
-            v-if="selectedWrongChoiceItems.length > 0"
-            class="border-t border-slate-200 pt-5"
-          >
-            <h3 class="app-section-title">他の選択肢について</h3>
+          <section class="py-3">
+            <h3 class="quiz-section-heading">この問題のキーワード</h3>
 
-            <div class="mt-3 divide-y divide-slate-100">
+            <dl class="mt-3 divide-y divide-app-border rounded-xl border border-app-border px-4">
               <div
-                v-for="item in selectedWrongChoiceItems"
-                :key="item.label"
-                class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+                v-for="keyTerm in selectedItem.question.keyTerms"
+                :key="keyTerm.term"
+                class="py-4 first:pt-3 last:pb-3"
               >
-                <span
-                  class="inline-flex min-w-9 items-center justify-center rounded-lg bg-slate-100 px-2 py-0.5 font-black text-slate-700"
-                >
-                  {{ item.label }}
-                </span>
+                <dt class="app-section-heading word-section-heading">
+                  {{ formatKeyTermLabel(keyTerm) }}
+                </dt>
 
-                <AppMarkdown class="flex-1" :content="item.text" />
+                <dd class="app-body-text">
+                  {{ keyTerm.description }}
+                </dd>
               </div>
-            </div>
+            </dl>
           </section>
         </div>
 

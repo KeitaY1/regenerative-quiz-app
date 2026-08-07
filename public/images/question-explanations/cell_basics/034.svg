@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cell-basics-034-title cell-basics-034-desc" font-family="system-ui, sans-serif">
+  <title id="cell-basics-034-title">輸送体を通るグルコース</title>
+  <desc id="cell-basics-034-desc">水になじみやすいグルコースが、細胞膜にある輸送体を通って細胞内へ移動することを示す模式図。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">輸送体を通るグルコース</text>
+  <text x="105" y="105" font-size="20" font-weight="700" fill="#334155">細胞外</text>
+  <circle cx="300" cy="130" r="22" fill="#F59E0B"/>
+  <text x="300" y="137" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">G</text>
+  <text x="300" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">グルコース</text>
+  <rect x="70" y="195" width="660" height="32" rx="16" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+  <rect x="70" y="263" width="660" height="32" rx="16" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+  <text x="105" y="252" font-size="18" font-weight="700" fill="#334155">細胞膜</text>
+  <path d="M345 182 Q400 205 455 182 V308 Q400 285 345 308 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="500" y="250" font-size="19" font-weight="700" fill="#0F766E">輸送体</text>
+  <path d="M300 158 C330 178 375 210 400 242 C420 267 430 305 430 338" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <circle cx="430" cy="360" r="22" fill="#0F766E"/>
+  <text x="430" y="367" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">G</text>
+  <text x="105" y="375" font-size="20" font-weight="700" fill="#0F766E">細胞内</text>
+</svg>

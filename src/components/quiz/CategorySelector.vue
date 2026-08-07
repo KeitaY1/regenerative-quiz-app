@@ -23,7 +23,7 @@ const getQuestionCount = (category: QuestionCategory | 'all') => {
 
 <template>
   <fieldset>
-    <legend class="text-lg font-black text-slate-900">学習カテゴリ</legend>
+    <legend class="text-lg font-black text-slate-900 quiz-section-heading">学習カテゴリ</legend>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <button
         v-for="option in CATEGORY_OPTIONS"
