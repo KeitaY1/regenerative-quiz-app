@@ -16,8 +16,8 @@
   </g>
   <text x="210" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">培養面に付着して増殖</text>
   <text x="590" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">培養液中で増殖</text>
-  <text x="210" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">回収：剥離操作</text>
-  <text x="590" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">回収：培養液ごと</text>
+  <text x="210" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">回収：剥離操作</text>
+  <text x="590" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">回収：培養液ごと</text>
   <rect x="220" y="385" width="360" height="43" rx="17" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
   <text x="400" y="413" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">どちらも正常な増殖形式</text>
 </svg>

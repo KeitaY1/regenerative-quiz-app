@@ -10,9 +10,9 @@
   <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="182" cy="210" r="20"/><circle cx="228" cy="195" r="23"/><circle cx="235" cy="235" r="18"/></g>
   <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="562" cy="210" r="20"/><circle cx="608" cy="195" r="23"/><circle cx="615" cy="235" r="18"/></g>
   <text x="210" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">膜排除能を保つことあり</text>
-  <text x="210" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">色素を排除</text>
+  <text x="210" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">色素を排除</text>
   <text x="590" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">膜完全性が低下</text>
-  <text x="590" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">色素が入る</text>
+  <text x="590" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">色素が入る</text>
   <rect x="165" y="387" width="470" height="43" rx="17" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
   <text x="400" y="415" text-anchor="middle" font-size="18" font-weight="800" fill="#92400E">膜完全性だけでは初期段階を捉えにくい</text>
 </svg>

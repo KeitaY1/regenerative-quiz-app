@@ -11,7 +11,7 @@
   <path d="M520 105 V355 M650 105 V355" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 7"/>
   <circle cx="520" cy="105" r="11" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
   <circle cx="650" cy="105" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
-  <text x="520" y="390" text-anchor="middle" font-size="18" font-weight="800" fill="#F59E0B">試料A</text>
+  <text x="520" y="390" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">試料A</text>
   <text x="650" y="390" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">試料B</text>
   <path d="M505 145 H665" stroke="#DC2626" stroke-width="3"/>
   <text x="585" y="180" text-anchor="middle" font-size="20" font-weight="800" fill="#DC2626">同じ上限値</text>

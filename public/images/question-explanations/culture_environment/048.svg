@@ -17,5 +17,5 @@
   <path d="M602 210 H708" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6"/>
   <text x="655" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">異種動物由来</text>
   <text x="655" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">成分を含まない</text>
-  <text x="400" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#F59E0B">3つは同じ意味ではない</text>
+  <text x="400" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#B45309">3つは同じ意味ではない</text>
 </svg>

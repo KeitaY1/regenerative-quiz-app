@@ -5,6 +5,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { filterQuestions, loadAllQuestions, pickQuestions } from '@/services/quiz/questionService'
+import { createDisplayChoices } from '@/services/quiz/choiceOrderService'
 import { inProgressQuizRepository } from '@/services/quiz/inProgressQuizRepository'
 import { createQuizSummary } from '@/services/quiz/quizResultService'
 import { useAuthStore } from '@/stores/authStore'
@@ -14,13 +15,15 @@ import {
   type QuizSessionScreen,
 } from '@/types/inProgressQuiz'
 import type { Question } from '@/types/question'
-import type {
-  QuizAnswer,
-  QuizMode,
-  QuizSession,
-  QuizSessionOwner,
-  QuizStartConfig,
-  QuizSummary,
+import {
+  CHOICE_ORDER_VERSION,
+  type DisplayChoice,
+  type QuizAnswer,
+  type QuizMode,
+  type QuizSession,
+  type QuizSessionOwner,
+  type QuizStartConfig,
+  type QuizSummary,
 } from '@/types/quiz'
 import { createId } from '@/utils/id'
 import { measureSync } from '@/utils/performance'
@@ -105,6 +108,9 @@ export const useQuizStore = defineStore('quiz', () => {
       session: {
         id: currentSession.id,
         mode: currentSession.mode,
+        ...(currentSession.choiceOrderVersion === undefined
+          ? {}
+          : { choiceOrderVersion: currentSession.choiceOrderVersion }),
         startedAt: currentSession.startedAt,
         config: { ...currentSession.config },
         questions: currentSession.questions.map((question) => ({
@@ -280,6 +286,7 @@ export const useQuizStore = defineStore('quiz', () => {
       id: createId('session'),
       owner,
       mode: 'normal',
+      choiceOrderVersion: CHOICE_ORDER_VERSION,
       startedAt: new Date().toISOString(),
       config,
       questions: selection.questions,
@@ -327,6 +334,7 @@ export const useQuizStore = defineStore('quiz', () => {
       id: createId('session'),
       owner,
       mode,
+      choiceOrderVersion: CHOICE_ORDER_VERSION,
       startedAt: new Date().toISOString(),
       config: {
         ...DEFAULT_CONFIG,
@@ -391,6 +399,23 @@ export const useQuizStore = defineStore('quiz', () => {
     () => session.value?.questions[session.value.currentIndex] ?? null,
   )
 
+  const currentDisplayChoices = computed<DisplayChoice[]>(() => {
+    const currentSession = session.value
+    const question = currentQuestion.value
+
+    if (!currentSession || !question) {
+      return []
+    }
+
+    return createDisplayChoices({
+      attemptId: currentSession.id,
+      // DB内部Question.idとrevisionを使い、カテゴリ内sourceIdとは混同しない。
+      questionIdentity: `${question.id}:${question.revisionId}`,
+      choices: question.choices,
+      choiceOrderVersion: currentSession.choiceOrderVersion,
+    })
+  })
+
   const currentAnswer = computed(() => {
     const question = currentQuestion.value
 
@@ -430,19 +455,20 @@ export const useQuizStore = defineStore('quiz', () => {
     return createQuizSummary(session.value)
   })
 
-  const selectAnswer = (index: number): void => {
+  const selectAnswer = (originalIndex: number): void => {
     // 復元データやイベント引数が不正でも、現在問題の選択状態を壊さない。
     if (
       !session.value ||
       !currentQuestion.value ||
-      !Number.isInteger(index) ||
-      index < 0 ||
-      index >= currentQuestion.value.choices.length
+      !Number.isInteger(originalIndex) ||
+      originalIndex < 0 ||
+      originalIndex >= currentQuestion.value.choices.length
     ) {
       return
     }
 
-    session.value.selectedAnswerIndex = index
+    // 表示位置ではなく元choicesのindexを保存し、既存API・履歴形式との互換性を保つ。
+    session.value.selectedAnswerIndex = originalIndex
     persistInProgressQuiz()
   }
 
@@ -660,6 +686,7 @@ export const useQuizStore = defineStore('quiz', () => {
     isLoading,
     errorMessage,
     currentQuestion,
+    currentDisplayChoices,
     currentAnswer,
     totalQuestionCount,
     currentNumber,

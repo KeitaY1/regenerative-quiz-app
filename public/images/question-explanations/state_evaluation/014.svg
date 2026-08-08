@@ -20,7 +20,7 @@
   <path d="M338 268 V352 M464 167 V352" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 7"/>
   <path d="M348 361 H454" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
   <path d="M348 361 L362 352 V370 Z M454 361 L440 352 V370 Z" fill="#F59E0B"/>
-  <text x="401" y="384" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">倍加時間</text>
+  <text x="401" y="384" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">倍加時間</text>
 
   <path d="M138 268 H338 M138 167 H464" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>
   <text x="126" y="274" text-anchor="end" font-size="18" font-weight="700" fill="#334155">N</text>

@@ -14,6 +14,6 @@
 <text x="680" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">安定</text><line x1="586" y1="115" x2="550" y2="155" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
 <rect x="30" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="120" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">CO₂濃度</text>
 <text x="120" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">安定</text><line x1="214" y1="350" x2="250" y2="300" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="590" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="680" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">細胞別の</text>
-<text x="680" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">推奨条件</text><line x1="586" y1="350" x2="550" y2="300" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="680" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">細胞別の</text>
+<text x="680" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">推奨条件</text><line x1="586" y1="350" x2="550" y2="300" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
 </svg>

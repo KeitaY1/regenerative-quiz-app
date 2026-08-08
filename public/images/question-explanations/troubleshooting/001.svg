@@ -8,7 +8,7 @@
   </defs>
   <rect width="800" height="450" fill="#FFFFFF"/>
   <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">急な黄変・濁り・粒子は微生物汚染を疑う</text>
-  <rect x="60" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="95" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#F59E0B">!</text><text x="183" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">急速な黄変</text>
+  <rect x="60" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="95" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#B45309">!</text><text x="183" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">急速な黄変</text>
 <rect x="295" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="330" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#DC2626">!</text><text x="418" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">濁り</text>
 <rect x="530" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="565" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#DC2626">!</text><text x="653" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">小さな粒子</text><line x1="400" y1="200" x2="400" y2="240" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="240" width="260" height="72" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="400" y="269" text-anchor="middle" font-size="20" font-weight="800" fill="#DC2626">隔離して汚染確認</text>
 </svg>

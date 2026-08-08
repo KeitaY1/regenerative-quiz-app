@@ -11,20 +11,20 @@
   <rect x="116" y="175" width="20" height="117" rx="10" fill="#0F766E"/>
   <path d="M193 164 V280" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
   <path d="M193 280 L182 263 H204 Z" fill="#F59E0B"/>
-  <text x="228" y="212" font-size="20" font-weight="700" fill="#F59E0B">温度↓</text>
+  <text x="228" y="212" font-size="20" font-weight="700" fill="#B45309">温度↓</text>
   <text x="228" y="244" font-size="19" fill="#334155">水の移動時間</text>
   <text x="228" y="274" font-size="19" fill="#334155">を確保</text>
   <rect x="81" y="325" width="254" height="38" rx="19" fill="#0F766E"/>
   <text x="208" y="351" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">細胞内氷晶を抑える</text>
 
   <rect x="422" y="82" width="340" height="300" rx="24" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
-  <text x="592" y="119" text-anchor="middle" font-size="23" font-weight="700" fill="#F59E0B">融解：速やかに解凍 ✓</text>
+  <text x="592" y="119" text-anchor="middle" font-size="23" font-weight="700" fill="#B45309">融解：速やかに解凍 ✓</text>
   <rect x="472" y="155" width="76" height="151" rx="24" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
   <circle cx="510" cy="288" r="25" fill="#F59E0B"/>
   <rect x="500" y="175" width="20" height="117" rx="10" fill="#F59E0B"/>
   <path d="M577 280 V164" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
   <path d="M577 164 L566 181 H588 Z" fill="#F59E0B"/>
-  <text x="612" y="205" font-size="20" font-weight="700" fill="#F59E0B">温度↑</text>
+  <text x="612" y="205" font-size="20" font-weight="700" fill="#B45309">温度↑</text>
   <text x="612" y="239" font-size="19" fill="#334155">短時間で</text>
   <text x="612" y="269" font-size="19" fill="#334155">通過</text>
   <rect x="465" y="325" width="254" height="38" rx="19" fill="#0F766E"/>

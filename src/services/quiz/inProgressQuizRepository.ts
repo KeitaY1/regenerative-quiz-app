@@ -16,7 +16,13 @@ import type {
   QuestionType,
   WrongChoiceExplanation,
 } from '@/types/question'
-import type { QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
+import {
+  CHOICE_ORDER_VERSION,
+  type ChoiceOrderVersion,
+  type QuizAnswer,
+  type QuizMode,
+  type QuizStartConfig,
+} from '@/types/quiz'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_SESSION_ID_LENGTH = 100
@@ -54,6 +60,10 @@ const isQuizMode = (value: unknown): value is QuizMode => {
 
 const isQuizSessionScreen = (value: unknown): value is QuizSessionScreen => {
   return value === 'question' || value === 'explanation'
+}
+
+const isChoiceOrderVersion = (value: unknown): value is ChoiceOrderVersion | undefined => {
+  return value === undefined || value === CHOICE_ORDER_VERSION
 }
 
 const parseWrongChoiceExplanation = (value: unknown): WrongChoiceExplanation | undefined | null => {
@@ -240,6 +250,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
   const {
     id,
     mode,
+    choiceOrderVersion,
     startedAt,
     config: configValue,
     questions: questionValues,
@@ -254,6 +265,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
     !isNonEmptyString(id) ||
     id.length > MAX_SESSION_ID_LENGTH ||
     !isQuizMode(mode) ||
+    !isChoiceOrderVersion(choiceOrderVersion) ||
     !isValidDateText(startedAt) ||
     !config ||
     !Array.isArray(questionValues) ||
@@ -330,6 +342,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
     session: {
       id,
       mode,
+      ...(choiceOrderVersion === undefined ? {} : { choiceOrderVersion }),
       startedAt,
       config,
       questions: parsedQuestions,

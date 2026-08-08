@@ -19,7 +19,7 @@
   <text x="210" y="367" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">青く染まらない</text>
 
   <rect x="422" y="82" width="336" height="310" rx="24" fill="#F1F5F9" stroke="#DC2626" stroke-width="3"/>
-  <text x="590" y="120" text-anchor="middle" font-size="23" font-weight="700" fill="#DC2626">死細胞 ×</text>
+  <text x="590" y="120" text-anchor="middle" font-size="23" font-weight="700" fill="#B91C1C">死細胞 ×</text>
   <circle cx="590" cy="228" r="74" fill="#FFFFFF" stroke="#DC2626" stroke-width="6" stroke-dasharray="62 12"/>
   <circle cx="590" cy="228" r="25" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
   <g fill="#2563EB">
@@ -30,7 +30,7 @@
   <path d="M500 209 H536" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
   <path d="M536 209 L522 200 V218 Z" fill="#2563EB"/>
   <text x="590" y="337" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">膜の完全性を失う</text>
-  <text x="590" y="367" text-anchor="middle" font-size="20" font-weight="700" fill="#DC2626">青く染まる</text>
+  <text x="590" y="367" text-anchor="middle" font-size="20" font-weight="700" fill="#B91C1C">青く染まる</text>
 
   <rect x="195" y="408" width="410" height="34" rx="17" fill="#DC2626"/>
   <text x="400" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">青い細胞の割合↑ ＝ 生存率↓</text>

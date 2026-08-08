@@ -12,6 +12,6 @@
 <text x="150" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">低減</text>
 <line x1="560" y1="125" x2="470" y2="185" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="560" y="80" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="650" y="121" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">溶質濃縮の</text>
 <text x="650" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">影響を低減</text>
-<line x1="240" y1="340" x2="330" y2="265" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="60" y="295" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="150" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">濃度は</text>
-<text x="150" y="359" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">手順に従う</text>
+<line x1="240" y1="340" x2="330" y2="265" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="60" y="295" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="150" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">濃度は</text>
+<text x="150" y="359" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">手順に従う</text>
 </svg>

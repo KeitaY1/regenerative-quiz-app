@@ -18,19 +18,19 @@
       <circle cx="168" cy="287" r="22"/><circle cx="231" cy="287" r="22"/><circle cx="294" cy="287" r="22"/><circle cx="357" cy="287" r="22"/>
     </g>
   </g>
-  <text x="260" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#F59E0B">外周 !</text>
+  <text x="260" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">外周 !</text>
 
   <path d="M488 204 H544" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
   <path d="M544 204 L528 194 V214 Z" fill="#F59E0B"/>
 
   <rect x="560" y="86" width="198" height="208" rx="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
-  <text x="659" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#F59E0B">外周ウェル !</text>
+  <text x="659" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">外周ウェル !</text>
   <path d="M606 176 C606 155 625 145 625 128 C625 145 644 155 644 176 C644 193 636 205 625 205 C614 205 606 193 606 176 Z" fill="#F59E0B"/>
   <path d="M625 210 V239" fill="none" stroke="#334155" stroke-width="3"/>
   <path d="M625 239 L616 225 H634 Z" fill="#334155"/>
   <text x="690" y="174" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">蒸発↑</text>
-  <text x="659" y="253" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">培地量↓</text>
-  <text x="659" y="279" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">溶質濃度↑</text>
+  <text x="659" y="253" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">培地量↓</text>
+  <text x="659" y="279" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">溶質濃度↑</text>
 
   <rect x="560" y="318" width="198" height="88" rx="20" fill="#0F766E"/>
   <text x="659" y="352" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">内側ウェル</text>

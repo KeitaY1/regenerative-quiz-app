@@ -1,5 +1,5 @@
 import type { Question } from '@/types/question'
-import type { QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
+import type { ChoiceOrderVersion, QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
 
 // 保存形式を変更した際に、旧形式を誤って現在のStoreへ復元しないための識別子。
 export const IN_PROGRESS_QUIZ_VERSION = 4 as const
@@ -16,6 +16,7 @@ export type InProgressQuizSnapshot = {
   session: {
     id: string
     mode: QuizMode
+    choiceOrderVersion?: ChoiceOrderVersion
     startedAt: string
     config: QuizStartConfig
     questions: Question[]

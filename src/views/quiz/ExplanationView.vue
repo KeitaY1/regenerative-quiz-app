@@ -44,6 +44,7 @@ const handleNext = async (): Promise<void> => {
         <QuizExplanation
           :question="quizStore.currentQuestion"
           :answer="quizStore.currentAnswer"
+          :display-choices="quizStore.currentDisplayChoices"
           :current-number="quizStore.currentNumber"
           :total="quizStore.totalQuestionCount"
           :is-last="quizStore.isLastQuestion"

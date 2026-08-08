@@ -10,6 +10,6 @@
   <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">表面処理で足場依存性細胞を接着しやすくする</text>
   <rect x="120" y="90" width="560" height="65" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="129" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">足場依存性細胞</text>
 <rect x="160" y="175" width="480" height="65" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="214" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">接着しやすい表面</text>
-<rect x="200" y="260" width="400" height="65" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="299" text-anchor="middle" font-size="19" font-weight="800" fill="#F59E0B">親水化などの処理</text>
-<rect x="240" y="345" width="320" height="65" rx="14" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="400" y="384" text-anchor="middle" font-size="19" font-weight="800" fill="#F1F5F9">ポリスチレン容器</text>
+<rect x="200" y="260" width="400" height="65" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="299" text-anchor="middle" font-size="19" font-weight="800" fill="#B45309">親水化などの処理</text>
+<rect x="240" y="345" width="320" height="65" rx="14" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="400" y="384" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">ポリスチレン容器</text>
 </svg>

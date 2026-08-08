@@ -12,14 +12,19 @@ import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
 import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getCategoryLabel } from '@/constants/quiz'
 import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
+import {
+  createDisplayWrongChoiceExplanations,
+  resolveDisplayChoice,
+} from '@/services/quiz/choiceOrderService'
 import { formatKeyTermLabel } from '@/services/quiz/questionKeyTermService'
 import { useAuthStore } from '@/stores/authStore'
 import type { Question } from '@/types/question'
-import type { QuizAnswer } from '@/types/quiz'
+import type { DisplayChoice, QuizAnswer } from '@/types/quiz'
 
 const props = defineProps<{
   question: Question
   answer: QuizAnswer
+  displayChoices: DisplayChoice[]
   currentNumber: number
   total: number
   isLast: boolean
@@ -50,20 +55,33 @@ watch(diagramKey, () => {
   failedDiagramPath.value = null
 })
 
-// 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
+const selectedDisplayChoice = computed(() => {
+  return resolveDisplayChoice(props.displayChoices, props.answer.selectedAnswerIndex)
+})
+
+const correctDisplayChoice = computed(() => {
+  return resolveDisplayChoice(props.displayChoices, props.question.answerIndex)
+})
+
+const selectedChoiceLabel = computed(() => {
+  const displayIndex = selectedDisplayChoice.value?.displayIndex
+
+  return displayIndex === undefined ? '' : CHOICE_LABELS[displayIndex]
+})
+
+const correctChoiceLabel = computed(() => {
+  const displayIndex = correctDisplayChoice.value?.displayIndex
+
+  return displayIndex === undefined ? '' : CHOICE_LABELS[displayIndex]
+})
+
+// 説明の検索は元ラベル、利用者に見せるラベルはシャッフル後の表示位置を使う。
 const wrongChoiceItems = computed(() => {
-  return CHOICE_LABELS.flatMap((label, index) => {
-    const text = props.question.wrongChoiceExplanation?.[label]
-
-    if (index === props.question.answerIndex || typeof text !== 'string' || !text.trim()) {
-      return []
-    }
-
-    return {
-      label,
-      text,
-    }
-  })
+  return createDisplayWrongChoiceExplanations(
+    props.displayChoices,
+    props.question.answerIndex,
+    props.question.wrongChoiceExplanation,
+  )
 })
 
 const diagramPanelId = computed(() => {
@@ -155,11 +173,11 @@ const handleDiagramError = (): void => {
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1"
               :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
             >
-              {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
+              {{ selectedChoiceLabel }}
             </span>
 
             <span class="min-w-0 wrap-break-word">
-              {{ props.question.choices[props.answer.selectedAnswerIndex] }}
+              {{ selectedDisplayChoice?.choice.text }}
             </span>
           </p>
         </section>
@@ -173,11 +191,11 @@ const handleDiagramError = (): void => {
             <span
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-success"
             >
-              {{ CHOICE_LABELS[props.question.answerIndex] }}
+              {{ correctChoiceLabel }}
             </span>
 
             <span class="min-w-0 wrap-break-word">
-              {{ props.question.choices[props.question.answerIndex] }}
+              {{ correctDisplayChoice?.choice.text }}
             </span>
           </p>
         </section>
@@ -236,7 +254,7 @@ const handleDiagramError = (): void => {
             <div class="divide-y divide-slate-100">
               <div
                 v-for="item in wrongChoiceItems"
-                :key="item.label"
+                :key="item.originalIndex"
                 class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <span

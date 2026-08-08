@@ -13,5 +13,5 @@
   <text x="245" y="310" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">直線範囲</text>
   <text x="590" y="90" text-anchor="middle" font-size="20" font-weight="800" fill="#DC2626">飽和領域</text>
   <path d="M620 165 C555 220 470 260 360 285" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#orange-arrow)"/>
-  <text x="570" y="235" text-anchor="middle" font-size="19" font-weight="700" fill="#F59E0B">希釈して戻す</text>
+  <text x="570" y="235" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">希釈して戻す</text>
 </svg>
