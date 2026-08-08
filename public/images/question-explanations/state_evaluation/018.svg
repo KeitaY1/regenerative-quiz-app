@@ -1,54 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"
-  aria-labelledby="title-state_evaluation-018 desc-state_evaluation-018"
-  font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-018 desc-state_evaluation-018" font-family="system-ui, sans-serif">
   <title id="title-state_evaluation-018">対照が成立したマイコプラズマPCR結果の評価</title>
   <desc id="desc-state_evaluation-018">陽性対照が陽性、陰性対照が陰性で検査系が成立しているとき、培養試料が陽性なら外観が正常でもマイコプラズマ陽性として扱うことを示す。</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"></path>
     </marker>
   </defs>
 
-  <rect width="800" height="450" fill="#FFFFFF"/>
+  <rect width="800" height="450" fill="#FFFFFF"></rect>
 
   <text x="400" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">
     対照を確認してから試料結果を評価する
   </text>
 
   <!-- Positive control -->
-  <rect x="55" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
-  <text x="157.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">陽性対照</text>
-  <text x="157.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">陽性</text>
-  <text x="157.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">想定どおり</text>
+  <rect x="55" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"></rect>
+  <text x="157.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">
+    陽性対照
+  </text>
+  <text x="157.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">
+    陽性
+  </text>
+  <text x="157.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">
+    想定どおり
+  </text>
 
   <!-- Negative control -->
-  <rect x="297.5" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
-  <text x="400" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">陰性対照</text>
-  <text x="400" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">陰性</text>
-  <text x="400" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">想定どおり</text>
+  <rect x="297.5" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"></rect>
+  <text x="400" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">
+    陰性対照
+  </text>
+  <text x="400" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">
+    陰性
+  </text>
+  <text x="400" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">
+    想定どおり
+  </text>
 
   <!-- Sample -->
-  <rect x="540" y="82" width="205" height="112" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"/>
-  <text x="642.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">培養試料</text>
-  <text x="642.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#DC2626">陽性</text>
-  <text x="642.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">検出あり</text>
+  <rect x="540" y="82" width="205" height="112" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"></rect>
+  <text x="642.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">
+    培養試料
+  </text>
+  <text x="642.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#DC2626">
+    陽性
+  </text>
+  <text x="642.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#B91C1C">
+    検出あり
+  </text>
 
   <!-- Controls establish validity -->
-  <path d="M158 201 L158 231 L330 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-  <path d="M400 201 L400 231 L470 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-  <rect x="285" y="216" width="230" height="62" rx="16" fill="#ECFDF5" stroke="#0F766E" stroke-width="3"/>
-  <text x="400" y="242" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">対照が想定どおり</text>
-  <text x="400" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">→ 検査結果を解釈できる</text>
+  <path d="M158 201 L158 231 L330 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"></path>
+  <path d="M400 201 L400 231 L470 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"></path>
+
+  <rect x="285" y="216" width="230" height="62" rx="16" fill="#ECFDF5" stroke="#0F766E" stroke-width="3"></rect>
+  <text x="400" y="242" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">
+    対照が想定どおり
+  </text>
+  <text x="400" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">
+    → 検査結果を解釈できる
+  </text>
 
   <!-- Controls and sample both lead to the final interpretation -->
-  <path d="M400 284 L400 307" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M642.5 201 L642.5 287 L560 287 L560 307" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M400 284 L400 307" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"></path>
 
-  <rect x="190" y="315" width="420" height="82" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+  <path d="M642.5 201 L642.5 287 L560 287 L560 307" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"></path>
+
+  <rect x="190" y="315" width="420" height="82" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"></rect>
+
   <text x="400" y="348" text-anchor="middle" font-size="21" font-weight="800" fill="#DC2626">
     試料はマイコプラズマ陽性として扱う
   </text>
+
   <text x="400" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">
     外観が正常でも、PCR陽性を外観だけで否定しない
   </text>
