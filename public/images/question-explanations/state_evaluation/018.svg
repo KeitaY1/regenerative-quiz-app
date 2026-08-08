@@ -1,15 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-018 desc-state_evaluation-018" font-family="system-ui, sans-serif">
-  <title id="title-state_evaluation-018">目視できないマイコプラズマ汚染</title>
-  <desc id="desc-state_evaluation-018">濁りや形態変化が目立たない培養物でも、専用検査でマイコプラズマを検出する必要性を示す。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"
+  aria-labelledby="title-state_evaluation-018 desc-state_evaluation-018"
+  font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-018">対照が成立したマイコプラズマPCR結果の評価</title>
+  <desc id="desc-state_evaluation-018">陽性対照が陽性、陰性対照が陰性で検査系が成立しているとき、培養試料が陽性なら外観が正常でもマイコプラズマ陽性として扱うことを示す。</desc>
+
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
     </marker>
   </defs>
+
   <rect width="800" height="450" fill="#FFFFFF"/>
-  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">見た目が正常でもマイコプラズマ検査が必要</text>
-  <rect x="55" y="90" width="320" height="300" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">日常観察</text><path d="M160 205 Q215 235 270 205 L261 248 Q215 270 169 248Z" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="4"/><path d="M177 230 Q215 247 253 230" fill="none" stroke="#F1F5F9" stroke-width="3"/><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">濁りなし</text>
-<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">外観も正常</text>
-<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#B45309">専用検査</text><path d="M565 172 L595 202 L581 216 L551 186Z M597 206 Q623 230 599 255 M555 257 H630" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">PCRなどで</text>
-<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">見えない汚染を検出</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+
+  <text x="400" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">
+    対照を確認してから試料結果を評価する
+  </text>
+
+  <!-- Positive control -->
+  <rect x="55" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="157.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">陽性対照</text>
+  <text x="157.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">陽性</text>
+  <text x="157.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">想定どおり</text>
+
+  <!-- Negative control -->
+  <rect x="297.5" y="82" width="205" height="112" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="400" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">陰性対照</text>
+  <text x="400" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#0F766E">陰性</text>
+  <text x="400" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">想定どおり</text>
+
+  <!-- Sample -->
+  <rect x="540" y="82" width="205" height="112" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"/>
+  <text x="642.5" y="115" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">培養試料</text>
+  <text x="642.5" y="153" text-anchor="middle" font-size="27" font-weight="800" fill="#DC2626">陽性</text>
+  <text x="642.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">検出あり</text>
+
+  <!-- Controls establish validity -->
+  <path d="M158 201 L158 231 L330 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M400 201 L400 231 L470 231" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <rect x="285" y="216" width="230" height="62" rx="16" fill="#ECFDF5" stroke="#0F766E" stroke-width="3"/>
+  <text x="400" y="242" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">対照が想定どおり</text>
+  <text x="400" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">→ 検査結果を解釈できる</text>
+
+  <!-- Controls and sample both lead to the final interpretation -->
+  <path d="M400 284 L400 307" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M642.5 201 L642.5 287 L560 287 L560 307" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <rect x="190" y="315" width="420" height="82" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+  <text x="400" y="348" text-anchor="middle" font-size="21" font-weight="800" fill="#DC2626">
+    試料はマイコプラズマ陽性として扱う
+  </text>
+  <text x="400" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">
+    外観が正常でも、PCR陽性を外観だけで否定しない
+  </text>
+
+  <text x="400" y="428" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">
+    対照の成立 → 試料結果の解釈、の順で評価する
+  </text>
 </svg>

@@ -1,15 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-029 desc-troubleshooting-029" font-family="system-ui, sans-serif">
-  <title id="title-troubleshooting-029">融解後生存率の共通異常</title>
-  <desc id="desc-troubleshooting-029">複数バイアルで生存率が同時に下がった場合、凍結液、冷却、保存温度、融解という共通工程を優先確認することを示す。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"
+  aria-labelledby="title-troubleshooting-029 desc-troubleshooting-029"
+  font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-029">異なる凍結バッチで同じ日に生存率が低下した場合の原因切り分け</title>
+  <desc id="desc-troubleshooting-029">異なる時期に作製した複数の凍結バッチが同じ融解日にそろって低い生存率を示し、過去の融解では良好だった場合、今回共通した融解工程を優先して確認することを示す。</desc>
+
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
     </marker>
   </defs>
+
   <rect width="800" height="450" fill="#FFFFFF"/>
-  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">複数バイアルの一斉低下は共通工程を確認</text>
-  <rect x="60" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="155" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">凍結液・冷却</text><line x1="155" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="305" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">保存温度履歴</text><line x1="400" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="550" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="645" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">融解手順</text><line x1="645" y1="195" x2="400" y2="285" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="255" y="292" width="290" height="105" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M315 301 L357 378 H273Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="315" y="364" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="445" y="335" text-anchor="middle" font-size="19" font-weight="800" fill="#DC2626">共通工程の異常を</text>
-<text x="445" y="358" text-anchor="middle" font-size="19" font-weight="800" fill="#DC2626">優先確認</text>
+
+  <text x="400" y="42" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">
+    異なるバッチが同じ融解日に低下 → 共通した融解工程を確認
+  </text>
+
+  <!-- Different batches -->
+  <rect x="45" y="80" width="205" height="110" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="147.5" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">凍結バッチA</text>
+  <text x="147.5" y="143" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">過去の融解：良好</text>
+  <text x="147.5" y="172" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">今回：生存率低下</text>
+
+  <rect x="297.5" y="80" width="205" height="110" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="400" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">凍結バッチB</text>
+  <text x="400" y="143" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">過去の融解：良好</text>
+  <text x="400" y="172" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">今回：生存率低下</text>
+
+  <rect x="550" y="80" width="205" height="110" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="652.5" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">凍結バッチC</text>
+  <text x="652.5" y="143" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">過去の融解：良好</text>
+  <text x="652.5" y="172" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">今回：生存率低下</text>
+
+  <!-- Shared event -->
+  <path d="M148 198 L148 225 L365 225" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M400 198 L400 225" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M653 198 L653 225 L435 225" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="280" y="211" width="240" height="58" rx="16" fill="#FFF7ED" stroke="#B45309" stroke-width="3"/>
+  <text x="400" y="236" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">今回だけの共通点</text>
+  <text x="400" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">同じ日に同じ手順で融解</text>
+
+  <path d="M400 275 L400 301" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Thawing factors -->
+  <rect x="55" y="315" width="155" height="72" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="132.5" y="344" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">恒温槽の温度</text>
+  <text x="132.5" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">温度設定・実測</text>
+
+  <rect x="233" y="315" width="155" height="72" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="310.5" y="344" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">融解時間</text>
+  <text x="310.5" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">処理の遅れ</text>
+
+  <rect x="411" y="315" width="155" height="72" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="488.5" y="344" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">保護剤の除去</text>
+  <text x="488.5" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">希釈・除去までの時間</text>
+
+  <rect x="589" y="315" width="155" height="72" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="666.5" y="344" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">播種までの操作</text>
+  <text x="666.5" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">培地移行・待機時間</text>
+
+  <text x="400" y="425" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">
+    「同じバッチ」ではなく「今回の融解日に共通した条件」を手掛かりにする
+  </text>
 </svg>
