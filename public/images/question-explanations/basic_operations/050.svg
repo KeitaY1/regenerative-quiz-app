@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="basic-operations-050-title basic-operations-050-desc" font-family="system-ui, sans-serif">
+  <title id="basic-operations-050-title">分泌因子を残したい場合の培地交換</title>
+  <desc id="basic-operations-050-desc">細胞が分泌する因子を一部残したい場合、全量交換では分泌因子も除かれる一方、部分交換では一部を保持しながら新鮮な培地を補えることを示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">培地交換の選び方</text>
+  <text x="400" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">分泌因子をある程度残したい場合</text>
+  <rect x="55" y="102" width="310" height="280" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="435" y="102" width="310" height="280" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">全量交換</text>
+  <text x="590" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">部分交換</text>
+  <g fill="#FDE68A" stroke="#F59E0B" stroke-width="3">
+    <circle cx="170" cy="215" r="14"/><circle cx="210" cy="195" r="14"/><circle cx="250" cy="225" r="14"/>
+  </g>
+  <path d="M150 258 H270" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <text x="210" y="307" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">分泌因子も除去</text>
+  <text x="210" y="348" text-anchor="middle" font-size="22" font-weight="800" fill="#B45309">! この目的には不向き</text>
+  <g fill="#D1FAE5" stroke="#0F766E" stroke-width="3">
+    <circle cx="550" cy="215" r="14"/><circle cx="590" cy="195" r="14"/><circle cx="630" cy="225" r="14"/>
+  </g>
+  <path d="M530 258 H650" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <text x="590" y="307" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">一部を保持＋栄養補給</text>
+  <text x="590" y="348" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">✓ 条件に応じて選択</text>
+  <text x="400" y="425" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">交換量と頻度は細胞特性・実験目的に合わせる</text>
+</svg>

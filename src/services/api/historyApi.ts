@@ -9,9 +9,7 @@ export const historyApi = {
 
   getById(historyId: string): Promise<HistoryResponse> {
     // 履歴IDはURLクエリへ入るため、区切り文字として解釈されないようエンコードする。
-    return apiRequest<HistoryResponse>(
-      `history-detail?historyId=${encodeURIComponent(historyId)}`,
-    )
+    return apiRequest<HistoryResponse>(`history-detail?historyId=${encodeURIComponent(historyId)}`)
   },
 
   save(request: SaveHistoryRequest): Promise<HistoryResponse> {

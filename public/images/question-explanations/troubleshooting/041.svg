@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="troubleshooting-041-title troubleshooting-041-desc" font-family="system-ui, sans-serif">
+  <title id="troubleshooting-041-title">培地を原因候補として切り分ける比較</title>
+  <desc id="troubleshooting-041-desc">増殖不良が起きたとき、細胞、播種密度、培養条件をそろえ、保存期間を超えた培地の群と新鮮な培地の群で増殖を比較して、培地を原因候補として切り分ける流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="40" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">培地以外の条件をそろえて比較する</text>
+  <rect x="305" y="58" width="190" height="52" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+  <text x="400" y="91" text-anchor="middle" font-size="20" font-weight="800" fill="#DC2626">増殖不良</text>
+  <line x1="400" y1="114" x2="400" y2="137" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="145" y="143" width="510" height="52" rx="18" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+  <text x="400" y="176" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">細胞・播種密度・培養条件を同じにする</text>
+  <path d="M400 200 L220 226" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M400 200 L580 226" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="65" y="232" width="310" height="84" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <text x="220" y="268" text-anchor="middle" font-size="19" font-weight="800" fill="#B45309">保存期間超過の培地群</text>
+  <text x="220" y="294" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">原因候補</text>
+  <rect x="425" y="232" width="310" height="84" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+  <text x="580" y="268" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">新鮮な培地群</text>
+  <text x="580" y="294" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">比較対照</text>
+  <path d="M220 321 L360 347" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M580 321 L440 347" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="270" y="352" width="260" height="52" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+  <text x="400" y="385" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">増殖結果を比較</text>
+  <text x="400" y="432" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">回復の再現性も確認し、培地を原因候補として絞る</text>
+</svg>

@@ -4,13 +4,25 @@
  */
 import { CHOICE_LABELS, QUESTION_CATEGORIES } from '@/constants/quiz'
 import { STORAGE_KEYS } from '@/constants/storageKeys'
+import { parseQuestionKeyTerms } from '@/services/quiz/questionKeyTermService'
 import {
   IN_PROGRESS_QUIZ_VERSION,
   type InProgressQuizSnapshot,
   type QuizSessionScreen,
 } from '@/types/inProgressQuiz'
-import type { Question, QuestionCategory, WrongChoiceExplanation } from '@/types/question'
-import type { QuizAnswer, QuizMode, QuizStartConfig } from '@/types/quiz'
+import type {
+  Question,
+  QuestionCategory,
+  QuestionType,
+  WrongChoiceExplanation,
+} from '@/types/question'
+import {
+  CHOICE_ORDER_VERSION,
+  type ChoiceOrderVersion,
+  type QuizAnswer,
+  type QuizMode,
+  type QuizStartConfig,
+} from '@/types/quiz'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_SESSION_ID_LENGTH = 100
@@ -29,9 +41,16 @@ const isValidDateText = (value: unknown): value is string => {
 }
 
 const isQuestionCategory = (value: unknown): value is QuestionCategory => {
+  return typeof value === 'string' && QUESTION_CATEGORIES.some((category) => category === value)
+}
+
+const isQuestionType = (value: unknown): value is QuestionType => {
   return (
-    typeof value === 'string'
-    && QUESTION_CATEGORIES.some((category) => category === value)
+    value === 'term_identification' ||
+    value === 'definition_selection' ||
+    value === 'reason_understanding' ||
+    value === 'condition_judgment' ||
+    value === 'result_prediction'
   )
 }
 
@@ -41,6 +60,10 @@ const isQuizMode = (value: unknown): value is QuizMode => {
 
 const isQuizSessionScreen = (value: unknown): value is QuizSessionScreen => {
   return value === 'question' || value === 'explanation'
+}
+
+const isChoiceOrderVersion = (value: unknown): value is ChoiceOrderVersion | undefined => {
+  return value === undefined || value === CHOICE_ORDER_VERSION
 }
 
 const parseWrongChoiceExplanation = (value: unknown): WrongChoiceExplanation | undefined | null => {
@@ -78,24 +101,32 @@ const parseQuestion = (value: unknown): Question | null => {
 
   const {
     id,
+    sourceId,
     revisionId,
     category,
+    questionType,
     question,
     choices,
     answerIndex,
     explanation,
+    keyTerms,
     wrongChoiceExplanation,
   } = value
 
   const parsedWrongChoiceExplanation = parseWrongChoiceExplanation(wrongChoiceExplanation)
+  const parsedKeyTerms = parseQuestionKeyTerms(keyTerms)
 
   if (
     typeof id !== 'number' ||
     !Number.isSafeInteger(id) ||
     id <= 0 ||
+    typeof sourceId !== 'number' ||
+    !Number.isSafeInteger(sourceId) ||
+    sourceId <= 0 ||
     !isNonEmptyString(revisionId) ||
     !UUID_PATTERN.test(revisionId) ||
     !isQuestionCategory(category) ||
+    !isQuestionType(questionType) ||
     Object.prototype.hasOwnProperty.call(value, 'theme') ||
     Object.prototype.hasOwnProperty.call(value, 'difficulty') ||
     !isNonEmptyString(question) ||
@@ -107,6 +138,7 @@ const parseQuestion = (value: unknown): Question | null => {
     answerIndex < 0 ||
     answerIndex >= choices.length ||
     typeof explanation !== 'string' ||
+    parsedKeyTerms === null ||
     parsedWrongChoiceExplanation === null
   ) {
     return null
@@ -114,12 +146,15 @@ const parseQuestion = (value: unknown): Question | null => {
 
   return {
     id,
+    sourceId,
     revisionId,
     category,
+    questionType,
     question,
     choices,
     answerIndex,
     explanation,
+    keyTerms: parsedKeyTerms,
     ...(parsedWrongChoiceExplanation === undefined
       ? {}
       : { wrongChoiceExplanation: parsedWrongChoiceExplanation }),
@@ -215,6 +250,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
   const {
     id,
     mode,
+    choiceOrderVersion,
     startedAt,
     config: configValue,
     questions: questionValues,
@@ -229,6 +265,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
     !isNonEmptyString(id) ||
     id.length > MAX_SESSION_ID_LENGTH ||
     !isQuizMode(mode) ||
+    !isChoiceOrderVersion(choiceOrderVersion) ||
     !isValidDateText(startedAt) ||
     !config ||
     !Array.isArray(questionValues) ||
@@ -305,6 +342,7 @@ export const parseInProgressQuizSnapshot = (value: unknown): InProgressQuizSnaps
     session: {
       id,
       mode,
+      ...(choiceOrderVersion === undefined ? {} : { choiceOrderVersion }),
       startedAt,
       config,
       questions: parsedQuestions,

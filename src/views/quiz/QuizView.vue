@@ -77,8 +77,8 @@ const finishQuiz = async (): Promise<void> => {
 
           <div class="mt-6">
             <QuizChoiceList
-              :choices="quizStore.currentQuestion.choices"
-              :selected-index="quizStore.selectedAnswerIndex"
+              :choices="quizStore.currentDisplayChoices"
+              :selected-original-index="quizStore.selectedAnswerIndex"
               @select="quizStore.selectAnswer"
             />
           </div>

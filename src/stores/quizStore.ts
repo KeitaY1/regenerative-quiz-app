@@ -4,11 +4,8 @@
  */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import {
-  filterQuestions,
-  loadAllQuestions,
-  pickQuestions,
-} from '@/services/quiz/questionService'
+import { filterQuestions, loadAllQuestions, pickQuestions } from '@/services/quiz/questionService'
+import { createDisplayChoices } from '@/services/quiz/choiceOrderService'
 import { inProgressQuizRepository } from '@/services/quiz/inProgressQuizRepository'
 import { createQuizSummary } from '@/services/quiz/quizResultService'
 import { useAuthStore } from '@/stores/authStore'
@@ -18,13 +15,15 @@ import {
   type QuizSessionScreen,
 } from '@/types/inProgressQuiz'
 import type { Question } from '@/types/question'
-import type {
-  QuizAnswer,
-  QuizMode,
-  QuizSession,
-  QuizSessionOwner,
-  QuizStartConfig,
-  QuizSummary,
+import {
+  CHOICE_ORDER_VERSION,
+  type DisplayChoice,
+  type QuizAnswer,
+  type QuizMode,
+  type QuizSession,
+  type QuizSessionOwner,
+  type QuizStartConfig,
+  type QuizSummary,
 } from '@/types/quiz'
 import { createId } from '@/utils/id'
 import { measureSync } from '@/utils/performance'
@@ -85,10 +84,7 @@ export const useQuizStore = defineStore('quiz', () => {
   const canPersistSession = computed(() => {
     const owner = session.value?.owner
 
-    return (
-      owner?.type === 'authenticated' &&
-      owner.userId === authStore.user?.id
-    )
+    return owner?.type === 'authenticated' && owner.userId === authStore.user?.id
   })
 
   // Store内部を丸ごと保存せず、同じ問題順とrevisionを再現する値だけを保存用型へ複製する。
@@ -112,11 +108,15 @@ export const useQuizStore = defineStore('quiz', () => {
       session: {
         id: currentSession.id,
         mode: currentSession.mode,
+        ...(currentSession.choiceOrderVersion === undefined
+          ? {}
+          : { choiceOrderVersion: currentSession.choiceOrderVersion }),
         startedAt: currentSession.startedAt,
         config: { ...currentSession.config },
         questions: currentSession.questions.map((question) => ({
           ...question,
           choices: [...question.choices],
+          keyTerms: question.keyTerms.map((keyTerm) => ({ ...keyTerm })),
           ...(question.wrongChoiceExplanation
             ? {
                 wrongChoiceExplanation: {
@@ -185,9 +185,7 @@ export const useQuizStore = defineStore('quiz', () => {
       return Promise.resolve()
     }
 
-    if (
-      questionLoadRequest?.isAuthenticated === isAuthenticated
-    ) {
+    if (questionLoadRequest?.isAuthenticated === isAuthenticated) {
       // 複数画面や事前取得と開始操作が重なっても、同じAPI・IndexedDB処理を1回に集約する。
       return questionLoadRequest.promise
     }
@@ -204,14 +202,16 @@ export const useQuizStore = defineStore('quiz', () => {
 
     questionLoadRequest = request
 
-    void request.promise.finally(() => {
-      if (questionLoadRequest === request) {
-        questionLoadRequest = null
-        isLoading.value = false
-      }
-    }).catch(() => {
-      // 呼び出し元のawaitへ失敗を返し、finallyから未処理Promiseだけを発生させない。
-    })
+    void request.promise
+      .finally(() => {
+        if (questionLoadRequest === request) {
+          questionLoadRequest = null
+          isLoading.value = false
+        }
+      })
+      .catch(() => {
+        // 呼び出し元のawaitへ失敗を返し、finallyから未処理Promiseだけを発生させない。
+      })
 
     return request.promise
   }
@@ -228,9 +228,7 @@ export const useQuizStore = defineStore('quiz', () => {
       console.error('[quizStore] 問題データの読み込みに失敗しました。', error)
 
       errorMessage.value =
-        error instanceof Error
-          ? error.message
-          : '問題データを読み込めませんでした。'
+        error instanceof Error ? error.message : '問題データを読み込めませんでした。'
 
       throw error
     }
@@ -263,10 +261,7 @@ export const useQuizStore = defineStore('quiz', () => {
     }
 
     const selection = measureSync('question-selection', () => {
-      const candidates = filterQuestions(
-        allQuestions.value,
-        config.category,
-      )
+      const candidates = filterQuestions(allQuestions.value, config.category)
 
       return {
         candidateCount: candidates.length,
@@ -279,9 +274,10 @@ export const useQuizStore = defineStore('quiz', () => {
 
     // 指定件数を満たせない条件では、不完全なセッションを作らない。
     if (selection.candidateCount < config.questionCount) {
-      errorMessage.value = selection.candidateCount === 0
-        ? '現在、このカテゴリの問題を準備中です。'
-        : `条件に一致する問題が ${selection.candidateCount} 問しかありません。出題数を変更してください。`
+      errorMessage.value =
+        selection.candidateCount === 0
+          ? '現在、このカテゴリの問題を準備中です。'
+          : `条件に一致する問題が ${selection.candidateCount} 問しかありません。出題数を変更してください。`
 
       return false
     }
@@ -290,6 +286,7 @@ export const useQuizStore = defineStore('quiz', () => {
       id: createId('session'),
       owner,
       mode: 'normal',
+      choiceOrderVersion: CHOICE_ORDER_VERSION,
       startedAt: new Date().toISOString(),
       config,
       questions: selection.questions,
@@ -324,9 +321,7 @@ export const useQuizStore = defineStore('quiz', () => {
     const questions = measureSync('question-selection', () => {
       const requestedQuestionIds = new Set(questionIds)
 
-      return allQuestions.value.filter((question) =>
-        requestedQuestionIds.has(question.id),
-      )
+      return allQuestions.value.filter((question) => requestedQuestionIds.has(question.id))
     })
 
     if (questions.length === 0) {
@@ -339,6 +334,7 @@ export const useQuizStore = defineStore('quiz', () => {
       id: createId('session'),
       owner,
       mode,
+      choiceOrderVersion: CHOICE_ORDER_VERSION,
       startedAt: new Date().toISOString(),
       config: {
         ...DEFAULT_CONFIG,
@@ -354,9 +350,7 @@ export const useQuizStore = defineStore('quiz', () => {
     return true
   }
 
-  const runStartOperation = async (
-    operation: () => Promise<boolean>,
-  ): Promise<boolean> => {
+  const runStartOperation = async (operation: () => Promise<boolean>): Promise<boolean> => {
     if (startOperationPromise) {
       // クリック・Enter・別コンポーネントの開始要求が重なっても、セッションを二重生成しない。
       return startOperationPromise
@@ -405,6 +399,23 @@ export const useQuizStore = defineStore('quiz', () => {
     () => session.value?.questions[session.value.currentIndex] ?? null,
   )
 
+  const currentDisplayChoices = computed<DisplayChoice[]>(() => {
+    const currentSession = session.value
+    const question = currentQuestion.value
+
+    if (!currentSession || !question) {
+      return []
+    }
+
+    return createDisplayChoices({
+      attemptId: currentSession.id,
+      // DB内部Question.idとrevisionを使い、カテゴリ内sourceIdとは混同しない。
+      questionIdentity: `${question.id}:${question.revisionId}`,
+      choices: question.choices,
+      choiceOrderVersion: currentSession.choiceOrderVersion,
+    })
+  })
+
   const currentAnswer = computed(() => {
     const question = currentQuestion.value
 
@@ -412,41 +423,26 @@ export const useQuizStore = defineStore('quiz', () => {
       return null
     }
 
-    return (
-      session.value.answers.find(
-        (answer) => answer.questionId === question.id,
-      ) ?? null
-    )
+    return session.value.answers.find((answer) => answer.questionId === question.id) ?? null
   })
 
-  const totalQuestionCount = computed(
-    () => session.value?.questions.length ?? 0,
-  )
+  const totalQuestionCount = computed(() => session.value?.questions.length ?? 0)
 
-  const currentNumber = computed(() =>
-    session.value ? session.value.currentIndex + 1 : 0,
-  )
+  const currentNumber = computed(() => (session.value ? session.value.currentIndex + 1 : 0))
 
   const isLastQuestion = computed(() => {
-    return session.value
-      ? session.value.currentIndex === session.value.questions.length - 1
-      : false
+    return session.value ? session.value.currentIndex === session.value.questions.length - 1 : false
   })
 
   const answeredCount = computed(() => session.value?.answers.length ?? 0)
 
   const correctCount = computed(
-    () =>
-      session.value?.answers.filter((answer) => answer.isCorrect).length ?? 0,
+    () => session.value?.answers.filter((answer) => answer.isCorrect).length ?? 0,
   )
 
-  const incorrectCount = computed(
-    () => answeredCount.value - correctCount.value,
-  )
+  const incorrectCount = computed(() => answeredCount.value - correctCount.value)
 
-  const selectedAnswerIndex = computed(
-    () => session.value?.selectedAnswerIndex ?? null,
-  )
+  const selectedAnswerIndex = computed(() => session.value?.selectedAnswerIndex ?? null)
 
   const hasRecoverableQuiz = computed(() => recoverableQuiz.value !== null)
 
@@ -459,19 +455,20 @@ export const useQuizStore = defineStore('quiz', () => {
     return createQuizSummary(session.value)
   })
 
-  const selectAnswer = (index: number): void => {
+  const selectAnswer = (originalIndex: number): void => {
     // 復元データやイベント引数が不正でも、現在問題の選択状態を壊さない。
     if (
       !session.value ||
       !currentQuestion.value ||
-      !Number.isInteger(index) ||
-      index < 0 ||
-      index >= currentQuestion.value.choices.length
+      !Number.isInteger(originalIndex) ||
+      originalIndex < 0 ||
+      originalIndex >= currentQuestion.value.choices.length
     ) {
       return
     }
 
-    session.value.selectedAnswerIndex = index
+    // 表示位置ではなく元choicesのindexを保存し、既存API・履歴形式との互換性を保つ。
+    session.value.selectedAnswerIndex = originalIndex
     persistInProgressQuiz()
   }
 
@@ -480,11 +477,7 @@ export const useQuizStore = defineStore('quiz', () => {
    * 認証済み開始セッションだけはsessionStorageにも保存し、復元時に回答処理を再実行しない。
    */
   const answerCurrentQuestion = (): QuizAnswer | null => {
-    if (
-      !session.value ||
-      !currentQuestion.value ||
-      session.value.selectedAnswerIndex === null
-    ) {
+    if (!session.value || !currentQuestion.value || session.value.selectedAnswerIndex === null) {
       return null
     }
 
@@ -500,9 +493,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     // 同じ問題へ戻って再回答した場合も、回答は1件だけ保持する。
     session.value.answers = [
-      ...session.value.answers.filter(
-        (item) => item.questionId !== question.id,
-      ),
+      ...session.value.answers.filter((item) => item.questionId !== question.id),
       answer,
     ]
 
@@ -526,8 +517,7 @@ export const useQuizStore = defineStore('quiz', () => {
       (answer) => answer.questionId === nextQuestion.id,
     )
 
-    session.value.selectedAnswerIndex =
-      previousAnswer?.selectedAnswerIndex ?? null
+    session.value.selectedAnswerIndex = previousAnswer?.selectedAnswerIndex ?? null
 
     currentScreen.value = 'question'
     persistInProgressQuiz()
@@ -614,6 +604,7 @@ export const useQuizStore = defineStore('quiz', () => {
       questions: snapshot.session.questions.map((question) => ({
         ...question,
         choices: [...question.choices],
+        keyTerms: question.keyTerms.map((keyTerm) => ({ ...keyTerm })),
         ...(question.wrongChoiceExplanation
           ? {
               wrongChoiceExplanation: {
@@ -695,6 +686,7 @@ export const useQuizStore = defineStore('quiz', () => {
     isLoading,
     errorMessage,
     currentQuestion,
+    currentDisplayChoices,
     currentAnswer,
     totalQuestionCount,
     currentNumber,

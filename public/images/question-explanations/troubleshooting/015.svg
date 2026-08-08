@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-015 desc-troubleshooting-015" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-015">低密度播種の時間影響</title>
+  <desc id="desc-troubleshooting-015">推奨密度では早く増殖が始まる一方、低すぎる播種密度では遅滞期が長く、細胞が減る場合もあることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">低すぎる密度では増殖開始が遅れる</text>
+  <line x1="115" y1="355" x2="690" y2="355" stroke="#334155" stroke-width="3" stroke-linecap="round"/><line x1="115" y1="355" x2="115" y2="85" stroke="#334155" stroke-width="3" stroke-linecap="round"/><text x="700" y="382" text-anchor="end" font-size="18" font-weight="600" fill="#334155">時間</text><text x="90" y="82" text-anchor="start" font-size="18" font-weight="600" fill="#334155">細胞数</text><path d="M150 185 L270 220 L390 260 L510 285 L640 300" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="185" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="150" y="161" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">低密度</text><circle cx="270" cy="220" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><circle cx="390" cy="260" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="390" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">増殖開始が遅い</text><circle cx="510" cy="285" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><circle cx="640" cy="300" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="640" y="276" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">減少も</text><text x="440" y="405" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">推奨播種密度を確認</text>
+</svg>

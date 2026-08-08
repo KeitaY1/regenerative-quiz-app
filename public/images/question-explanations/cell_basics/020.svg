@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-020 desc-cell_basics-020" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-020">紡錘体チェックポイント</title>
+  <desc id="desc-cell_basics-020">一部の染色体が紡錘体へ結合していないとき、染色体分離が遅らされることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">未結合の染色体があれば分離を待つ</text>
+  <path d="M372.5 189.8 L427.5 260.2 M427.5 189.8 L372.5 260.2" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/><text x="400" y="330" text-anchor="middle" font-size="20" font-weight="800" fill="#B45309">染色体分離</text><line x1="240" y1="125" x2="330" y2="185" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="60" y="80" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="150" y="121" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">結合済み</text>
+<text x="150" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">✓</text>
+<line x1="560" y1="125" x2="470" y2="185" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="560" y="80" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="650" y="121" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">未結合</text>
+<text x="650" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">!</text>
+<line x1="240" y1="340" x2="330" y2="265" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="60" y="295" width="180" height="90" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="150" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">後期移行を</text>
+<text x="150" y="359" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">待つ</text>
+</svg>

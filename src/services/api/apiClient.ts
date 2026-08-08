@@ -94,10 +94,7 @@ const requestFunction = async <T>(
  * 指定したNetlify Functionを認証付きで呼び出す。
  * 成功レスポンスは呼び出し元の型へ返し、失敗時はHTTPとネットワークで例外型を分ける。
  */
-export const apiRequest = async <T>(
-  functionName: string,
-  init: RequestInit = {},
-): Promise<T> => {
+export const apiRequest = async <T>(functionName: string, init: RequestInit = {}): Promise<T> => {
   return requestFunction(functionName, init, await getAccessToken())
 }
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-011 desc-troubleshooting-011" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-011">増殖曲線の遅滞期</title>
+  <desc id="desc-troubleshooting-011">播種後に細胞数がすぐ増えず、接着や代謝を整えた後に活発な増殖へ移る流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">播種直後は環境へ適応する遅滞期</text>
+  <line x1="115" y1="355" x2="690" y2="355" stroke="#334155" stroke-width="3" stroke-linecap="round"/><line x1="115" y1="355" x2="115" y2="85" stroke="#334155" stroke-width="3" stroke-linecap="round"/><text x="700" y="382" text-anchor="end" font-size="18" font-weight="600" fill="#334155">時間</text><text x="90" y="82" text-anchor="start" font-size="18" font-weight="600" fill="#334155">細胞数</text><path d="M145 320 L245 320 L350 300 L455 245 L555 165 L660 105" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="145" cy="320" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="145" y="296" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">播種</text><circle cx="245" cy="320" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="245" y="296" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">遅滞期</text><circle cx="350" cy="300" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="350" y="276" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">適応</text><circle cx="455" cy="245" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><circle cx="555" cy="165" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="555" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">増殖</text><circle cx="660" cy="105" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="440" y="405" text-anchor="middle" font-size="19" font-weight="800" fill="#B45309">長すぎる場合は条件確認</text>
+</svg>

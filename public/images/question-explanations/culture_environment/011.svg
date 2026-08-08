@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-011 desc-culture_environment-011" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-011">開放系培養の気相交換</title>
+  <desc id="desc-culture_environment-011">開放系の培養容器では容器内気相とインキュベーター内気相が自由に交換されることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">開放系では容器と庫内でガス交換</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">容器内気相</text><path d="M160 205 Q215 235 270 205 L261 248 Q215 270 169 248Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M177 230 Q215 247 253 230" fill="none" stroke="#0F766E" stroke-width="3"/><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">CO₂・水蒸気</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">庫内気相</text><circle cx="573" cy="220" r="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="597" cy="220" r="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="585" y="227" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">O₂</text><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">自由に交換</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">条件を共有</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

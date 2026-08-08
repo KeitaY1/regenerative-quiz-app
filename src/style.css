@@ -8,7 +8,7 @@
   --color-app-surface: #ffffff;
   --color-app-border: #cbd5e1;
   --color-app-heading: #0f172a;
-  --color-app-body: #334155;
+  --color-app-body: #0f172a;
   --color-app-muted: #64748b;
   --color-app-text: var(--color-app-heading);
   --color-success: #16a34a;
@@ -79,8 +79,12 @@
     @apply text-lg leading-7 font-semibold text-app-heading;
   }
 
+  .app-section-heading {
+    @apply text-base font-black text-slate-700;
+  }
+
   .app-body-text {
-    @apply leading-8 font-normal text-app-body;
+    @apply leading-7 font-medium text-app-body;
   }
 
   .app-caption {
@@ -110,5 +114,31 @@
 
   .app-spinner {
     @apply mx-auto size-9 animate-spin rounded-full border-4 border-slate-200 border-t-primary;
+  }
+
+  .quiz-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .quiz-section-heading::before {
+    content: '■';
+    flex-shrink: 0;
+    font-size: 0.75em;
+    line-height: 1;
+  }
+
+  .word-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .word-section-heading::before {
+    content: '●';
+    flex-shrink: 0;
+    font-size: 0.55em;
+    line-height: 1;
   }
 }

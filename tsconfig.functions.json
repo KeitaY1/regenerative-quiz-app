@@ -12,9 +12,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": [
-    "netlify/functions/**/*.ts",
-    "scripts/**/*.ts",
-    "generated/prisma/**/*.ts"
-  ]
+  "include": ["netlify/functions/**/*.ts", "scripts/**/*.ts", "generated/prisma/**/*.ts"]
 }

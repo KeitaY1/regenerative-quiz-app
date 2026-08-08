@@ -20,11 +20,7 @@ const createMarkNames = (measurementName: string) => {
   }
 }
 
-const finishMeasurement = (
-  measurementName: string,
-  startMark: string,
-  endMark: string,
-): void => {
+const finishMeasurement = (measurementName: string, startMark: string, endMark: string): void => {
   try {
     performance.mark(endMark)
     performance.clearMeasures(measurementName)
@@ -64,10 +60,7 @@ export const measureAsync = async <T>(
   }
 }
 
-export const measureSync = <T>(
-  measurementName: string,
-  operation: () => T,
-): T => {
+export const measureSync = <T>(measurementName: string, operation: () => T): T => {
   if (!canMeasurePerformance()) {
     return operation()
   }

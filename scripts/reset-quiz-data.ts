@@ -60,10 +60,7 @@ const createPrismaClient = (): PrismaClient => {
 const main = async (): Promise<void> => {
   const shouldExecute = process.argv.includes(EXECUTE_FLAG)
 
-  if (
-    shouldExecute
-    && process.env[CONFIRMATION_ENV_NAME] !== REQUIRED_CONFIRMATION
-  ) {
+  if (shouldExecute && process.env[CONFIRMATION_ENV_NAME] !== REQUIRED_CONFIRMATION) {
     throw new Error(
       `${EXECUTE_FLAG}を使う場合は、${CONFIRMATION_ENV_NAME}=${REQUIRED_CONFIRMATION} を設定してください。`,
     )

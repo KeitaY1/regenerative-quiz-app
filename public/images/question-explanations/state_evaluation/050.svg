@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="state-evaluation-050-title state-evaluation-050-desc" font-family="system-ui, sans-serif">
+  <title id="state-evaluation-050-title">測定の直線範囲と飽和</title>
+  <desc id="state-evaluation-050-desc">試料量と信号が対応する直線範囲を超えると測定が飽和するため、希釈して直線範囲へ戻すことを示すグラフ。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">測定の直線範囲と飽和</text>
+  <defs><marker id="orange-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F59E0B"/></marker></defs>
+  <path d="M100 365 V90 M100 365 H730" stroke="#334155" stroke-width="4" fill="none"/>
+  <text x="45" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#334155" transform="rotate(-90 45 235)">信号</text>
+  <text x="715" y="405" text-anchor="end" font-size="18" font-weight="700" fill="#334155">試料量</text>
+  <path d="M115 345 C215 325 300 260 390 175 C445 125 535 115 710 115" stroke="#0F766E" stroke-width="6" fill="none"/>
+  <path d="M410 350 V100" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 7"/>
+  <text x="245" y="310" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">直線範囲</text>
+  <text x="590" y="90" text-anchor="middle" font-size="20" font-weight="800" fill="#DC2626">飽和領域</text>
+  <path d="M620 165 C555 220 470 260 360 285" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#orange-arrow)"/>
+  <text x="570" y="235" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">希釈して戻す</text>
+</svg>

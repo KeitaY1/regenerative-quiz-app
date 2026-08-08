@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-026 desc-troubleshooting-026" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-026">融解後の回復期</title>
+  <desc id="desc-troubleshooting-026">融解直後に細胞片や増殖遅延が見られても、接着と代謝を整える回復期を経て正常像へ近づく流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">融解直後は回復期間を考慮する</text>
+  <line x1="95" y1="225" x2="705" y2="225" stroke="#334155" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/><circle cx="171.25" cy="225" r="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><rect x="113.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="171.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">融解直後</text><line x1="171.25" y1="190" x2="171.25" y2="213" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="323.75" cy="225" r="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><rect x="265.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="323.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">デブリ・</text>
+<text x="323.75" y="336" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">増殖遅延</text><line x1="323.75" y1="275" x2="323.75" y2="237" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="476.25" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="418.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="476.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">接着・代謝を</text>
+<text x="476.25" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">回復</text><line x1="476.25" y1="190" x2="476.25" y2="213" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="628.75" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="570.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="628.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">正常像と比較</text><line x1="628.75" y1="275" x2="628.75" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+</svg>

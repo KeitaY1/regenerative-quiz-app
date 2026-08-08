@@ -12,13 +12,19 @@ import BookmarkButton from '@/components/bookmark/BookmarkButton.vue'
 import QuestionDiagram from '@/components/quiz/QuestionDiagram.vue'
 import { CHOICE_LABELS, getCategoryLabel } from '@/constants/quiz'
 import { useQuestionDiagram } from '@/composables/useQuestionDiagram'
+import {
+  createDisplayWrongChoiceExplanations,
+  resolveDisplayChoice,
+} from '@/services/quiz/choiceOrderService'
+import { formatKeyTermLabel } from '@/services/quiz/questionKeyTermService'
 import { useAuthStore } from '@/stores/authStore'
 import type { Question } from '@/types/question'
-import type { QuizAnswer } from '@/types/quiz'
+import type { DisplayChoice, QuizAnswer } from '@/types/quiz'
 
 const props = defineProps<{
   question: Question
   answer: QuizAnswer
+  displayChoices: DisplayChoice[]
   currentNumber: number
   total: number
   isLast: boolean
@@ -30,37 +36,56 @@ const emit = defineEmits<{
 }>()
 
 const authStore = useAuthStore()
-const questionId = computed(() => props.question.id)
-const { questionDiagram } = useQuestionDiagram(questionId)
+const diagramIdentity = computed(() => ({
+  category: props.question.category,
+  sourceId: props.question.sourceId,
+}))
+const diagramKey = computed(() => {
+  return `${props.question.category}:${props.question.sourceId}`
+})
+const { questionDiagram } = useQuestionDiagram(diagramIdentity)
 const isDiagramOpen = ref(false)
 const areWrongChoicesOpen = ref(false)
 const failedDiagramPath = ref<string | null>(null)
 
 // 同じViewインスタンスで問題だけが変わっても、前問の開閉・画像失敗状態を引き継がない。
-watch(questionId, () => {
+watch(diagramKey, () => {
   isDiagramOpen.value = false
   areWrongChoicesOpen.value = false
   failedDiagramPath.value = null
 })
 
-// 正解選択肢を除き、説明文が保存されている誤答選択肢だけを表示用に整える。
+const selectedDisplayChoice = computed(() => {
+  return resolveDisplayChoice(props.displayChoices, props.answer.selectedAnswerIndex)
+})
+
+const correctDisplayChoice = computed(() => {
+  return resolveDisplayChoice(props.displayChoices, props.question.answerIndex)
+})
+
+const selectedChoiceLabel = computed(() => {
+  const displayIndex = selectedDisplayChoice.value?.displayIndex
+
+  return displayIndex === undefined ? '' : CHOICE_LABELS[displayIndex]
+})
+
+const correctChoiceLabel = computed(() => {
+  const displayIndex = correctDisplayChoice.value?.displayIndex
+
+  return displayIndex === undefined ? '' : CHOICE_LABELS[displayIndex]
+})
+
+// 説明の検索は元ラベル、利用者に見せるラベルはシャッフル後の表示位置を使う。
 const wrongChoiceItems = computed(() => {
-  return CHOICE_LABELS.flatMap((label, index) => {
-    const text = props.question.wrongChoiceExplanation?.[label]
-
-    if (index === props.question.answerIndex || typeof text !== 'string' || !text.trim()) {
-      return []
-    }
-
-    return {
-      label,
-      text,
-    }
-  })
+  return createDisplayWrongChoiceExplanations(
+    props.displayChoices,
+    props.question.answerIndex,
+    props.question.wrongChoiceExplanation,
+  )
 })
 
 const diagramPanelId = computed(() => {
-  return `question-diagram-${props.question.id}`
+  return `question-diagram-${props.question.category}-${props.question.sourceId}`
 })
 
 const displayedDiagram = computed(() => {
@@ -121,7 +146,7 @@ const handleDiagramError = (): void => {
           <AppBadge>{{ getCategoryLabel(props.question.category) }}</AppBadge>
         </div>
 
-        <h3 class="mt-5 text-sm font-black text-app-muted">問題文</h3>
+        <h3 class="mt-5 app-section-heading quiz-section-heading">問題文</h3>
 
         <p class="mt-2 text-lg font-black leading-8 tracking-normal text-slate-900 sm:text-xl">
           {{ props.question.question }}
@@ -134,7 +159,7 @@ const handleDiagramError = (): void => {
         :class="props.answer.isCorrect ? '' : 'md:grid-cols-2'"
       >
         <section>
-          <h3 class="text-base font-black text-slate-900">あなたの回答</h3>
+          <h3 class="app-section-heading quiz-section-heading">あなたの回答</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border p-3 font-bold leading-7"
@@ -148,17 +173,17 @@ const handleDiagramError = (): void => {
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1"
               :class="props.answer.isCorrect ? 'text-success' : 'text-error'"
             >
-              {{ CHOICE_LABELS[props.answer.selectedAnswerIndex] }}
+              {{ selectedChoiceLabel }}
             </span>
 
             <span class="min-w-0 wrap-break-word">
-              {{ props.question.choices[props.answer.selectedAnswerIndex] }}
+              {{ selectedDisplayChoice?.choice.text }}
             </span>
           </p>
         </section>
 
         <section v-if="!props.answer.isCorrect">
-          <h3 class="text-base font-black text-slate-900">正解の選択肢</h3>
+          <h3 class="app-section-heading quiz-section-heading">正解の選択肢</h3>
 
           <p
             class="mt-3 flex items-start gap-3 rounded-xl border border-green-200 bg-success-light p-3 font-bold leading-7 text-green-900"
@@ -166,11 +191,11 @@ const handleDiagramError = (): void => {
             <span
               class="inline-flex min-w-9 items-center justify-center rounded-lg bg-app-surface px-2 py-1 text-success"
             >
-              {{ CHOICE_LABELS[props.question.answerIndex] }}
+              {{ correctChoiceLabel }}
             </span>
 
             <span class="min-w-0 wrap-break-word">
-              {{ props.question.choices[props.question.answerIndex] }}
+              {{ correctDisplayChoice?.choice.text }}
             </span>
           </p>
         </section>
@@ -178,15 +203,33 @@ const handleDiagramError = (): void => {
 
       <!-- 解説 -->
       <section class="border-t border-app-border px-5 py-5 sm:px-6 sm:py-6">
-        <h3 class="app-section-title">解説</h3>
+        <h3 class="app-section-heading quiz-section-heading">解説</h3>
 
         <AppMarkdown class="mt-3" :content="props.question.explanation" />
       </section>
 
-      <section
-        v-if="displayedDiagram || wrongChoiceItems.length > 0"
-        class="px-5 py-5 sm:px-6 sm:py-6"
-      >
+      <!-- 初学者が解説と用語を続けて確認できるよう、補助教材は折りたたまず表示する。 -->
+      <section class="px-5 py-5">
+        <h3 class="app-section-heading quiz-section-heading">この問題のキーワード</h3>
+
+        <dl class="mt-3 divide-y divide-app-border rounded-xl border border-app-border px-4">
+          <div
+            v-for="keyTerm in props.question.keyTerms"
+            :key="keyTerm.term"
+            class="py-4 first:pt-3 last:pb-3"
+          >
+            <dt class="app-section-heading word-section-heading">
+              {{ formatKeyTermLabel(keyTerm) }}
+            </dt>
+
+            <dd class="app-body-text">
+              {{ keyTerm.description }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section v-if="displayedDiagram || wrongChoiceItems.length > 0" class="px-5 py-5">
         <div class="space-y-3">
           <AppAccordion
             v-if="displayedDiagram"
@@ -211,7 +254,7 @@ const handleDiagramError = (): void => {
             <div class="divide-y divide-slate-100">
               <div
                 v-for="item in wrongChoiceItems"
-                :key="item.label"
+                :key="item.originalIndex"
                 class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <span
@@ -251,14 +294,11 @@ const handleDiagramError = (): void => {
 
     <!-- 下部操作 -->
     <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
-      <BookmarkButton
-        v-if="authStore.isAuthenticated"
-        :question-id="props.question.id"
-        size="lg"
-        class="hidden lg:inline-flex"
-      />
+      <div v-if="authStore.isAuthenticated" class="hidden lg:block">
+        <BookmarkButton :question-id="props.question.id" size="lg" />
+      </div>
 
-      <AppButton size="lg" class="w-full sm:w-auto sm:min-w-52" @click="emit('next')">
+      <AppButton size="lg" class="h-14 w-full sm:w-auto sm:min-w-52" @click="emit('next')">
         {{ props.isLast ? '結果を見る' : '次の問題へ' }}
         <span aria-hidden="true">→</span>
       </AppButton>

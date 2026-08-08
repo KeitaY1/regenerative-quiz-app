@@ -88,15 +88,10 @@ export const useBookmarkStore = defineStore('bookmark', () => {
 
         isLoaded.value = true
       } catch (error) {
-        console.error(
-          '[bookmarkStore] ブックマークの取得に失敗しました。',
-          error,
-        )
+        console.error('[bookmarkStore] ブックマークの取得に失敗しました。', error)
 
         errorMessage.value =
-          error instanceof Error
-            ? error.message
-            : 'ブックマークを取得できませんでした。'
+          error instanceof Error ? error.message : 'ブックマークを取得できませんでした。'
 
         throw error
       } finally {
@@ -123,18 +118,13 @@ export const useBookmarkStore = defineStore('bookmark', () => {
       .add(questionId)
       .then((savedItem) => {
         // 仮の追加日時をサーバーが確定したBookmarkItemで置き換える。
-        setItems([
-          savedItem,
-          ...items.value.filter((item) => item.questionId !== questionId),
-        ])
+        setItems([savedItem, ...items.value.filter((item) => item.questionId !== questionId)])
       })
       .catch((error) => {
         setItems(previous)
 
         errorMessage.value =
-          error instanceof Error
-            ? error.message
-            : 'ブックマークを追加できませんでした。'
+          error instanceof Error ? error.message : 'ブックマークを追加できませんでした。'
       })
   }
 
@@ -152,9 +142,7 @@ export const useBookmarkStore = defineStore('bookmark', () => {
       setItems(previous)
 
       errorMessage.value =
-        error instanceof Error
-          ? error.message
-          : 'ブックマークを解除できませんでした。'
+        error instanceof Error ? error.message : 'ブックマークを解除できませんでした。'
     })
   }
 

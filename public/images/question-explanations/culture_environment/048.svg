@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="culture-environment-048-title culture-environment-048-desc" font-family="system-ui, sans-serif">
+  <title id="culture-environment-048-title">培地用語が示す条件の違い</title>
+  <desc id="culture-environment-048-desc">化学的組成既知培地は成分と濃度が明確な培地であり、無血清やxeno-freeとは別の条件を表すことを示す比較図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">培地用語が示す条件の違い</text>
+  <rect x="35" y="105" width="220" height="235" rx="20" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3"/>
+  <text x="145" y="155" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">無血清</text>
+  <path d="M92 210 H198" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="145" y="260" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">血清を含まない</text>
+  <rect x="290" y="85" width="220" height="275" rx="20" fill="#FFFFFF" stroke="#0F766E" stroke-width="5"/>
+  <text x="400" y="140" text-anchor="middle" font-size="21" font-weight="800" fill="#0F766E">化学的組成既知</text>
+  <text x="400" y="195" text-anchor="middle" font-size="28" font-weight="800" fill="#0F766E">✓</text>
+  <text x="400" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">成分と濃度が明確</text>
+  <text x="400" y="315" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">この問題の正解</text>
+  <rect x="545" y="105" width="220" height="235" rx="20" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3"/>
+  <text x="655" y="155" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">xeno-free</text>
+  <path d="M602 210 H708" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="655" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">異種動物由来</text>
+  <text x="655" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">成分を含まない</text>
+  <text x="400" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#B45309">3つは同じ意味ではない</text>
+</svg>

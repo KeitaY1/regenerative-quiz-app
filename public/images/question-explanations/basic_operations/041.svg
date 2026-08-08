@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="267" height="150" viewBox="0 0 267 150"
+  role="img" aria-labelledby="title desc">
+  <title id="title">細胞塊が多い計数試料の対応</title>
+  <desc id="desc">細胞塊がある場合は穏やかに分散し、その後も同じ計数規則で再測定する流れを示す図。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="267" height="150" fill="#FFFFFF"/>
+
+  <text x="133.5" y="16" text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="10.5" font-weight="700" fill="#334155">
+    細胞塊が多い計数試料
+  </text>
+
+  <rect x="87" y="27" width="93" height="27" rx="8" fill="#FFF7ED" stroke="#C25A00" stroke-width="1.4"/>
+  <text x="133.5" y="44"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="9.5" font-weight="700" fill="#8A3E00">
+    細胞塊あり
+  </text>
+
+  <path d="M133.5 55 L133.5 67" stroke="#64748B" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="18" y="73" width="99" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <circle cx="33" cy="95" r="8" fill="#CCFBF1"/>
+  <path d="M29.5 95 L32.5 98 L37 92.5" fill="none" stroke="#0F766E" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="71" y="91"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="9.2" font-weight="700" fill="#115E59">
+    穏やかに分散
+  </text>
+  <text x="71" y="105"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.2" fill="#475569">
+    細胞塊をほぐす
+  </text>
+
+  <path d="M119 95 L147 95" stroke="#64748B" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="73" width="99" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <circle cx="165" cy="95" r="8" fill="#CCFBF1"/>
+  <path d="M161.5 95 L164.5 98 L169 92.5" fill="none" stroke="#0F766E" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="203" y="90"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.9" font-weight="700" fill="#115E59">
+    同じ計数規則で
+  </text>
+  <text x="203" y="104"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.9" font-weight="700" fill="#115E59">
+    再測定
+  </text>
+
+  <text x="133.5" y="136"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.3" fill="#475569">
+    条件をそろえて数え直す
+  </text>
+</svg>

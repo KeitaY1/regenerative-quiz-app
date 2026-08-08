@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-005 desc-cell_basics-005" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-005">分裂と細胞死の収支</title>
+  <desc id="desc-cell_basics-005">細胞分裂による増加と細胞死による減少が同程度なら、生細胞数がほぼ変わらないことを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">増加と減少が同じなら数は不変</text>
+  <rect x="65" y="120" width="250" height="210" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="168.75" cy="209.25" r="20.4" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="208.7" cy="194.8" r="18.7" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="211.25" cy="228.8" r="15.299999999999999" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="190" y="292" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">分裂で増加</text><text x="365" y="235" text-anchor="middle" font-size="38" font-weight="800" fill="#334155">−</text><rect x="425" y="120" width="250" height="210" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><circle cx="550" cy="205" r="32.3" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><circle cx="554.25" cy="203.3" r="11.049999999999999" fill="#F1F5F9" stroke="#DC2626" stroke-width="3"/><text x="550" y="292" text-anchor="middle" font-size="19" font-weight="800" fill="#DC2626">細胞死で減少</text><line x1="330" y1="365" x2="470" y2="365" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="345" width="260" height="70" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="400" y="385" text-anchor="middle" font-size="20" font-weight="800" fill="#B45309">生細胞数はほぼ不変</text>
+</svg>

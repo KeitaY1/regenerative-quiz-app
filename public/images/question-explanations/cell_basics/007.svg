@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-007 desc-cell_basics-007" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-007">ミトコンドリアの主な働き</title>
+  <desc id="desc-cell_basics-007">栄養分のエネルギーを利用してミトコンドリアがATPを産生する流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">ミトコンドリアでATPを産生</text>
+  <rect x="45" y="105" width="190" height="260" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><path d="M140 153 C128 177,110 198,110 214 A30 30 0 0 0 170 214 C170 198,152 177,140 153Z" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="4"/><text x="140" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">栄養分</text><line x1="243" y1="225" x2="297" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="305" y="105" width="190" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><ellipse cx="400" cy="195" rx="48" ry="28" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M370 195 C382 177,396 213,408 195 S430 177,434 195" fill="none" stroke="#0F766E" stroke-width="3"/><text x="400" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">ミトコンドリア</text><line x1="503" y1="225" x2="557" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="565" y="105" width="190" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="615" y="165" width="90" height="60" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="660" y="203" text-anchor="middle" font-size="24" font-weight="800" fill="#0F766E">ATP</text><text x="660" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">ATP産生</text>
+</svg>

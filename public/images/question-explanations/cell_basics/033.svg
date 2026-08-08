@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cell-basics-033-title cell-basics-033-desc" font-family="system-ui, sans-serif">
+  <title id="cell-basics-033-title">接着細胞と浮遊細胞</title>
+  <desc id="cell-basics-033-desc">接着細胞は培養面へ付着して増殖し、浮遊細胞は培養液中で増殖する、どちらも正常な増殖形式であることと回収方法の違いを示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">接着細胞と浮遊細胞</text>
+  <rect x="55" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">接着細胞</text>
+  <text x="590" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">浮遊細胞</text>
+  <path d="M105 275 H315" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3">
+    <ellipse cx="155" cy="245" rx="34" ry="16"/><ellipse cx="220" cy="240" rx="34" ry="16"/><ellipse cx="275" cy="250" rx="30" ry="15"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3">
+    <circle cx="535" cy="210" r="20"/><circle cx="610" cy="195" r="20"/><circle cx="650" cy="250" r="20"/><circle cx="560" cy="275" r="20"/>
+  </g>
+  <text x="210" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">培養面に付着して増殖</text>
+  <text x="590" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">培養液中で増殖</text>
+  <text x="210" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">回収：剥離操作</text>
+  <text x="590" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">回収：培養液ごと</text>
+  <rect x="220" y="385" width="360" height="43" rx="17" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="413" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">どちらも正常な増殖形式</text>
+</svg>

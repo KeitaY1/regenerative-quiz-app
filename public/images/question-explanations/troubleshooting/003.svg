@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-003 desc-troubleshooting-003" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-003">汚染培養物を隔離する理由</title>
+  <desc id="desc-troubleshooting-003">汚染が疑われる培養物を速やかに隔離し、器具、試薬、環境を介した他培養への拡大を防ぐ流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">疑わしい培養物を隔離して拡大を防ぐ</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M118 152 L160 229 H76Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="118" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">汚染の疑い</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><polygon points="279,157 333,157 346,170 346,220 333,233 279,233 266,220 266,170" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="306" y="202" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">停止</text><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">速やかに隔離</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><circle cx="494" cy="195" r="35" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><path d="M477 195 L490 209 L515 178" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">器具・試薬を</text>
+<text x="494" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">確認</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M627 180 Q682 210 737 180 L728 223 Q682 245 636 223Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M644 205 Q682 222 720 205" fill="none" stroke="#0F766E" stroke-width="3"/><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">拡大を防止</text>
+</svg>

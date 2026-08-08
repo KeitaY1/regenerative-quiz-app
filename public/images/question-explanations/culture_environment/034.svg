@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="culture-environment-034-title culture-environment-034-desc" font-family="system-ui, sans-serif">
+  <title id="culture-environment-034-title">培地の反復加温を減らす</title>
+  <desc id="culture-environment-034-desc">ボトル全量の冷蔵と加温を繰り返すより、培地を無菌的に分注し、使用量だけを適温にする方法が適切であることを示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">培地の反復加温を減らす</text>
+  <rect x="55" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">ボトル全量</text>
+  <text x="590" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">使用量を分注</text>
+  <g fill="#FFFFFF" stroke="#F59E0B" stroke-width="3">
+    <rect x="160" y="170" width="100" height="105" rx="14"/>
+    <rect x="180" y="150" width="60" height="24" rx="6"/>
+  </g>
+  <path d="M135 205 C105 235 120 285 165 296" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M285 205 C315 235 300 285 255 296" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <text x="210" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">冷蔵 ↔ 加温を反復</text>
+  <text x="210" y="354" text-anchor="middle" font-size="22" font-weight="800" fill="#B45309">! 成分へ負担</text>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3">
+    <rect x="500" y="182" width="62" height="88" rx="12"/>
+    <rect x="513" y="165" width="36" height="20" rx="5"/>
+    <rect x="584" y="182" width="62" height="88" rx="12"/>
+    <rect x="597" y="165" width="36" height="20" rx="5"/>
+  </g>
+  <path d="M550 292 H630" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <text x="590" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">使う分を適温に</text>
+  <text x="590" y="354" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">✓ 温度変化を低減</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cb010-title cb010-desc" font-family="system-ui, sans-serif">
+  <title id="cb010-title">高張環境で細胞が縮む仕組み</title>
+  <desc id="cb010-desc">細胞外の非透過性溶質が多い高張環境では、水が細胞外へ移動し、動物細胞が縮むことを三段階で示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">高張環境で起こる水の移動</text>
+
+  <rect x="38" y="78" width="212" height="300" rx="20" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="144" y="112" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">移動前</text>
+  <circle cx="144" cy="225" r="66" fill="#FFFFFF" stroke="#0F766E" stroke-width="5"/>
+  <circle cx="122" cy="208" r="5" fill="#0F766E"/>
+  <circle cx="163" cy="236" r="5" fill="#0F766E"/>
+  <circle cx="132" cy="258" r="5" fill="#0F766E"/>
+  <circle cx="89" cy="151" r="5" fill="#0F766E"/>
+  <circle cx="201" cy="171" r="5" fill="#0F766E"/>
+  <circle cx="205" cy="292" r="5" fill="#0F766E"/>
+  <text x="144" y="337" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">通常の大きさ</text>
+
+  <path d="M266 226 H327" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M327 226 L311 216 V236 Z" fill="#334155"/>
+
+  <rect x="342" y="78" width="212" height="300" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <text x="448" y="112" text-anchor="middle" font-size="21" font-weight="700" fill="#B45309">高張環境 !</text>
+  <circle cx="448" cy="225" r="61" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
+  <g fill="#F59E0B">
+    <circle cx="380" cy="147" r="6"/><circle cx="410" cy="132" r="6"/><circle cx="458" cy="142" r="6"/>
+    <circle cx="505" cy="148" r="6"/><circle cx="522" cy="190" r="6"/><circle cx="378" cy="194" r="6"/>
+    <circle cx="373" cy="268" r="6"/><circle cx="403" cy="309" r="6"/><circle cx="455" cy="315" r="6"/>
+    <circle cx="510" cy="287" r="6"/>
+  </g>
+  <path d="M405 210 H368" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M368 210 L382 201 V219 Z" fill="#F59E0B"/>
+  <path d="M491 238 H528" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M528 238 L514 229 V247 Z" fill="#F59E0B"/>
+  <text x="448" y="344" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">水が細胞外へ</text>
+
+  <path d="M570 226 H631" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M631 226 L615 216 V236 Z" fill="#334155"/>
+
+  <rect x="646" y="78" width="116" height="300" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <text x="704" y="112" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">結果</text>
+  <circle cx="704" cy="225" r="39" fill="#FFFFFF" stroke="#F59E0B" stroke-width="5"/>
+  <path d="M685 202 L675 189 M723 202 L733 189 M685 248 L675 261 M723 248 L733 261" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <text x="704" y="316" text-anchor="middle" font-size="20" font-weight="700" fill="#B45309">細胞が</text>
+  <text x="704" y="343" text-anchor="middle" font-size="20" font-weight="700" fill="#B45309">縮む</text>
+  <text x="400" y="419" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">外側の溶質↑ → 浸透による水移動 → 細胞体積↓</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="267" height="150" viewBox="0 0 267 150"
+  role="img" aria-labelledby="title desc">
+  <title id="title">増殖低下や汚染が疑われる場合の原因切り分け</title>
+  <desc id="desc">増殖低下や汚染が疑われる場合、培養を隔離し、マイコプラズマなどを検査し、結果から原因候補を切り分ける流れを示す図。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="267" height="150" fill="#FFFFFF"/>
+
+  <text x="133.5" y="16" text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="10.2" font-weight="700" fill="#334155">
+    増殖低下・汚染を疑うとき
+  </text>
+
+  <rect x="75" y="25" width="117" height="24" rx="8" fill="#FFF7ED" stroke="#C25A00" stroke-width="1.2"/>
+  <text x="133.5" y="40"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="9.1" font-weight="700" fill="#8A3E00">
+    まず原因を切り分ける
+  </text>
+
+  <path d="M133.5 50 L133.5 60" stroke="#64748B" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="10" y="66" width="71" height="42" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <circle cx="45.5" cy="78" r="7" fill="#CCFBF1"/>
+  <text x="45.5" y="81"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.2" font-weight="700" fill="#115E59">1</text>
+  <text x="45.5" y="95"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.7" font-weight="700" fill="#115E59">
+    培養を隔離
+  </text>
+
+  <path d="M83 87 L96 87" stroke="#64748B" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="98" y="66" width="71" height="42" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <circle cx="133.5" cy="78" r="7" fill="#CCFBF1"/>
+  <text x="133.5" y="81"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.2" font-weight="700" fill="#115E59">2</text>
+  <text x="133.5" y="92"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="7.9" font-weight="700" fill="#115E59">
+    マイコプラズマ等を
+  </text>
+  <text x="133.5" y="103"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.4" font-weight="700" fill="#115E59">
+    検査
+  </text>
+
+  <path d="M171 87 L184 87" stroke="#64748B" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="186" y="66" width="71" height="42" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <circle cx="221.5" cy="78" r="7" fill="#CCFBF1"/>
+  <text x="221.5" y="81"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.2" font-weight="700" fill="#115E59">3</text>
+  <text x="221.5" y="92"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.4" font-weight="700" fill="#115E59">
+    結果から原因を
+  </text>
+  <text x="221.5" y="103"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.7" font-weight="700" fill="#115E59">
+    切り分ける
+  </text>
+
+  <rect x="45" y="119" width="177" height="21" rx="6" fill="#FEF2F2" stroke="#B42318" stroke-width="1"/>
+  <text x="133.5" y="133"
+    text-anchor="middle"
+    font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif"
+    font-size="8.3" font-weight="700" fill="#8A1C13">
+    抗菌薬だけで様子見せず、検査で確認
+  </text>
+</svg>

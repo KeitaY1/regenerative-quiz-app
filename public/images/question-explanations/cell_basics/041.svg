@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cell-basics-041-title cell-basics-041-desc" font-family="system-ui, sans-serif">
+  <title id="cell-basics-041-title">G₀期と細胞老化</title>
+  <desc id="cell-basics-041-desc">G0期は細胞周期から外れた非分裂状態で条件により周期へ戻れる場合があり、細胞老化は安定した長期的な増殖停止であるという違いを中立的に比較する図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">G₀期と細胞老化</text>
+  <rect x="55" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">G₀期</text>
+  <text x="590" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">細胞老化</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="182" cy="210" r="20"/><circle cx="228" cy="195" r="23"/><circle cx="235" cy="235" r="18"/></g>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="562" cy="210" r="20"/><circle cx="608" cy="195" r="23"/><circle cx="615" cy="235" r="18"/></g>
+  <text x="210" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">細胞周期外の非分裂状態</text>
+  <text x="210" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">周期へ戻れる場合あり</text>
+  <text x="590" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">安定した増殖停止</text>
+  <text x="590" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">一般に周期へ戻りにくい</text>
+  <rect x="225" y="387" width="350" height="43" rx="17" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="415" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">異なる増殖停止状態</text>
+</svg>

@@ -36,7 +36,7 @@ export const CATEGORY_OPTIONS: SelectOption<QuestionCategory | 'all'>[] = [
   })),
 ]
 
-export const QUESTION_COUNT_OPTIONS = [5, 10, 15] as const
+export const QUESTION_COUNT_OPTIONS = [5, 10, 20, 30] as const
 
 export const getCategoryLabel = (category: QuestionCategory | 'all'): string => {
   if (category === 'all') return '全カテゴリ'

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-011 desc-basic_operations-011" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-011">血球計算盤の原理</title>
+  <desc id="desc-basic_operations-011">血球計算盤の既知の面積と深さを持つ区画で細胞を数え、懸濁液の濃度を計算することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">既知体積の区画で細胞濃度を求める</text>
+  <rect x="250" y="105" width="300" height="240" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="362" y="164" width="76" height="92" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="375" y="176" width="50" height="20" rx="4" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><circle cx="383" cy="212" r="5" fill="#0F766E"/><circle cx="383" cy="230" r="5" fill="#0F766E"/><circle cx="400" cy="212" r="5" fill="#0F766E"/><circle cx="400" cy="230" r="5" fill="#0F766E"/><circle cx="417" cy="212" r="5" fill="#0F766E"/><circle cx="417" cy="230" r="5" fill="#0F766E"/><text x="400" y="310" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">血球計算盤</text><rect x="30" y="75" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="120" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">既知の面積</text><line x1="214" y1="115" x2="250" y2="155" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="75" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="680" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">既知の深さ</text><line x1="586" y1="115" x2="550" y2="155" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="30" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="120" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">細胞を計数</text><line x1="214" y1="350" x2="250" y2="300" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="590" y="310" width="180" height="80" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="680" y="349" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">濃度を計算</text><line x1="586" y1="350" x2="550" y2="300" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

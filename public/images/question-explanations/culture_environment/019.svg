@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-019 desc-culture_environment-019" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-019">薬剤・添加物による培地変化</title>
+  <desc id="desc-culture_environment-019">薬剤や高濃度添加物を加えた後にpH、浸透圧、対照条件を確認することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">添加後の培養条件を確認する</text>
+  <rect x="60" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="95" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#B45309">✓</text><text x="183" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">pHを確認</text>
+<rect x="295" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="330" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#B45309">✓</text><text x="418" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">浸透圧を確認</text>
+<rect x="530" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="565" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="653" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">対照群を用意</text><line x1="400" y1="200" x2="400" y2="240" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="240" width="260" height="72" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="269" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">培養環境への影響を評価</text>
+</svg>

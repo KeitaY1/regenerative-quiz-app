@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-014 desc-basic_operations-014" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-014">信頼できる血球計算盤測定</title>
+  <desc id="desc-basic_operations-014">適切な混和と希釈、複数区画、一定の境界ルールを組み合わせて計数の偏りを減らすことを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">同じ規則で複数区画を数える</text>
+  <rect x="60" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="95" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="183" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">混和・希釈</text>
+<rect x="295" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="330" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="418" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">複数区画</text>
+<rect x="530" y="95" width="210" height="95" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="565" y="152" text-anchor="middle" font-size="25" font-weight="800" fill="#0F766E">✓</text><text x="653" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">同じ境界規則</text><line x1="400" y1="200" x2="400" y2="240" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="240" width="260" height="72" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="269" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">偶然の偏りを低減</text>
+</svg>

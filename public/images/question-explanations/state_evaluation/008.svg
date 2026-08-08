@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-state_evaluation-008 desc-state_evaluation-008" font-family="system-ui, sans-serif">
+  <title id="title-state_evaluation-008">トリパンブルー生存率計算</title>
+  <desc id="desc-state_evaluation-008">非染色の生細胞と染色された非生細胞を数えて総細胞数を求め、生存率を計算することを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">生細胞と染色細胞の両方を数える</text>
+  <rect x="135" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="230" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">非染色</text>
+<text x="230" y="159" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">生細胞</text><line x1="230" y1="195" x2="400" y2="285" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="475" y="90" width="190" height="100" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="570" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">染色細胞</text>
+<text x="570" y="159" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">非生細胞</text><line x1="570" y1="195" x2="400" y2="285" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="255" y="292" width="290" height="105" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="277" y="298" width="76" height="92" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="290" y="310" width="50" height="20" rx="4" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><circle cx="298" cy="346" r="5" fill="#0F766E"/><circle cx="298" cy="364" r="5" fill="#0F766E"/><circle cx="315" cy="346" r="5" fill="#0F766E"/><circle cx="315" cy="364" r="5" fill="#0F766E"/><circle cx="332" cy="346" r="5" fill="#0F766E"/><circle cx="332" cy="364" r="5" fill="#0F766E"/><text x="445" y="335" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">生細胞 ÷ 総細胞</text>
+<text x="445" y="358" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">＝ 生存率</text>
+</svg>

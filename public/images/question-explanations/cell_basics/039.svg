@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cell-basics-039-title cell-basics-039-desc" font-family="system-ui, sans-serif">
+  <title id="cell-basics-039-title">酸素条件と細胞応答</title>
+  <desc id="cell-basics-039-desc">通常の酸素条件を必要とする細胞を急に低酸素へ移すと代謝や増殖が変化し得る一方、酸素条件の影響は細胞種や培養目的によって異なることを示す図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">酸素条件と細胞応答</text>
+  <text x="400" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">通常の酸素条件を必要とする細胞の場合</text>
+  <rect x="55" y="102" width="310" height="250" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="102" width="310" height="250" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/>
+  <text x="210" y="142" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">通常の酸素条件</text>
+  <text x="590" y="142" text-anchor="middle" font-size="22" font-weight="800" fill="#B45309">急な低酸素移行</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="182" cy="215" r="20"/><circle cx="228" cy="200" r="23"/><circle cx="235" cy="240" r="18"/></g>
+  <g fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"><circle cx="562" cy="215" r="20"/><circle cx="608" cy="200" r="23"/><circle cx="615" cy="240" r="18"/></g>
+  <text x="210" y="310" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">基準となる培養状態</text>
+  <text x="590" y="297" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">代謝・ATP供給・増殖が</text>
+  <text x="590" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">変化する可能性</text>
+  <rect x="170" y="378" width="460" height="50" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="410" text-anchor="middle" font-size="18" font-weight="800" fill="#92400E">影響は細胞種・培養目的・酸素条件で異なる</text>
+</svg>

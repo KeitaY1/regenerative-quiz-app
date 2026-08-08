@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-025 desc-troubleshooting-025" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-025">低湿度と小容量培養</title>
+  <desc id="desc-troubleshooting-025">インキュベーターの加湿水不足から湿度低下、培地蒸発、溶質濃度と浸透圧の上昇へ至る流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">加湿水不足で培地が蒸発・濃縮する</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M118 153 C106 177,88 198,88 214 A30 30 0 0 0 148 214 C148 198,130 177,118 153Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">加湿水不足</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M306 152 L348 229 H264Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/><text x="306" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#B45309">!</text><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">庫内湿度 ↓</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M439 180 Q494 210 549 180 L540 223 Q494 245 448 223Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><path d="M456 205 Q494 222 532 205" fill="none" stroke="#F59E0B" stroke-width="3"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">培地量 ↓</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M682 152 L724 229 H640Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="682" y="215" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">濃度・浸透圧 ↑</text>
+</svg>

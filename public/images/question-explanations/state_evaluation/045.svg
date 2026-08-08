@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="state-evaluation-045-title state-evaluation-045-desc" font-family="system-ui, sans-serif">
+  <title id="state-evaluation-045-title">アポトーシス段階と膜完全性</title>
+  <desc id="state-evaluation-045-desc">初期アポトーシスでは膜の色素排除能が保たれることがあり、後期アポトーシスや膜損傷では色素が入り得るという状態の違いを中立的に比較する図。</desc>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">アポトーシス段階と膜完全性</text>
+  <rect x="55" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">初期アポトーシス</text>
+  <text x="590" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">後期・膜損傷</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="182" cy="210" r="20"/><circle cx="228" cy="195" r="23"/><circle cx="235" cy="235" r="18"/></g>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="562" cy="210" r="20"/><circle cx="608" cy="195" r="23"/><circle cx="615" cy="235" r="18"/></g>
+  <text x="210" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">膜排除能を保つことあり</text>
+  <text x="210" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">色素を排除</text>
+  <text x="590" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">膜完全性が低下</text>
+  <text x="590" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">色素が入る</text>
+  <rect x="165" y="387" width="470" height="43" rx="17" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="415" text-anchor="middle" font-size="18" font-weight="800" fill="#92400E">膜完全性だけでは初期段階を捉えにくい</text>
+</svg>

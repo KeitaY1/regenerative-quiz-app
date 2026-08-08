@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-025 desc-cell_basics-025" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-025">細胞膜の完全性喪失</title>
+  <desc id="desc-cell_basics-025">損傷した細胞膜から細胞内成分が漏れ、通常通りにくい色素が細胞内へ入ることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">膜破綻で漏出と流入が起こる</text>
+  <text x="180" y="100" text-anchor="middle" font-size="21" font-weight="800" fill="#DC2626">細胞内</text><text x="620" y="100" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">細胞外</text><line x1="394" y1="170" x2="394" y2="280" stroke="#DC2626" stroke-width="5"/><line x1="406" y1="170" x2="406" y2="280" stroke="#DC2626" stroke-width="5"/><path d="M185 133 C173 157,155 178,155 194 A30 30 0 0 0 215 194 C215 178,197 157,185 133Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/><text x="185" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">内容物が漏出</text><line x1="235" y1="175" x2="345" y2="175" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><line x1="455" y1="175" x2="565" y2="175" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M185 253 C173 277,155 298,155 314 A30 30 0 0 0 215 314 C215 298,197 277,185 253Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="185" y="350" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">色素が流入</text><line x1="235" y1="295" x2="345" y2="295" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><line x1="455" y1="295" x2="565" y2="295" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><text x="620" y="210" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">膜の完全性を</text>
+<text x="620" y="238" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">失った状態</text>
+</svg>

@@ -2,10 +2,7 @@
  * Supabase Auth SDKの呼び出しをStoreから分離するService。
  * 画面状態は持たず、セッション取得・認証操作・状態変更購読だけを提供する。
  */
-import type {
-  AuthChangeEvent,
-  Session,
-} from '@supabase/supabase-js'
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import type {
   PasswordResetInput,
@@ -34,11 +31,10 @@ export const authService = {
   },
 
   async signIn(input: SignInInput) {
-    const { data, error } =
-      await supabase.auth.signInWithPassword({
-        email: input.email.trim(),
-        password: input.password,
-      })
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: input.email.trim(),
+      password: input.password,
+    })
 
     if (error) throw error
 
@@ -72,24 +68,16 @@ export const authService = {
     if (error) throw error
   },
 
-  async sendPasswordResetEmail(
-    input: PasswordResetInput,
-  ): Promise<void> {
-    const { error } =
-      await supabase.auth.resetPasswordForEmail(
-        input.email.trim(),
-        {
-          // メールリンクで回復セッションを確立した後、パスワード更新画面へ戻す。
-          redirectTo: getAppUrl('/reset-password'),
-        },
-      )
+  async sendPasswordResetEmail(input: PasswordResetInput): Promise<void> {
+    const { error } = await supabase.auth.resetPasswordForEmail(input.email.trim(), {
+      // メールリンクで回復セッションを確立した後、パスワード更新画面へ戻す。
+      redirectTo: getAppUrl('/reset-password'),
+    })
 
     if (error) throw error
   },
 
-  async updatePassword(
-    input: UpdatePasswordInput,
-  ): Promise<void> {
+  async updatePassword(input: UpdatePasswordInput): Promise<void> {
     const { error } = await supabase.auth.updateUser({
       password: input.password,
     })
@@ -98,14 +86,10 @@ export const authService = {
   },
 
   subscribeAuthStateChange(
-    callback: (
-      event: AuthChangeEvent,
-      session: Session | null,
-    ) => void,
+    callback: (event: AuthChangeEvent, session: Session | null) => void,
   ): AuthSubscription {
     // トークン更新やメールリンクからの復帰も、Storeへ同じ経路で通知する。
-    const { data } =
-      supabase.auth.onAuthStateChange(callback)
+    const { data } = supabase.auth.onAuthStateChange(callback)
 
     return data.subscription
   },

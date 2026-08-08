@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"
+  aria-labelledby="title-troubleshooting-002 desc-troubleshooting-002"
+  font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-002">マイコプラズマPCR陰性後も増殖低下の原因を切り分ける</title>
+  <desc id="desc-troubleshooting-002">対照が成立したマイコプラズマPCRで培養試料が陰性でも増殖低下が続く場合、検査条件を確認して必要なら再検査しつつ、培地、播種密度、装置条件、継代操作など他の原因も順に確認することを示す。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <text x="400" y="42" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">
+    PCR陰性でも、増殖低下の原因探索は終わらない
+  </text>
+
+  <!-- Test result -->
+  <rect x="245" y="76" width="310" height="82" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="400" y="105" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">マイコプラズマPCR</text>
+  <text x="400" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">対照成立・培養試料は陰性</text>
+
+  <path d="M400 165 L400 197" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <rect x="260" y="207" width="280" height="60" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="400" y="232" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">この検査では未検出</text>
+  <text x="400" y="254" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">≠ 増殖低下の原因が解決</text>
+
+  <!-- Branches -->
+  <path d="M400 274 L400 289 L220 289 L220 308" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M400 274 L400 289 L580 289 L580 308" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Recheck test conditions -->
+  <rect x="55" y="318" width="330" height="92" rx="18" fill="#FFF7ED" stroke="#B45309" stroke-width="3"/>
+  <text x="220" y="347" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">検査条件を確認</text>
+  <text x="220" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">採取時点・試料の取り方</text>
+  <text x="220" y="395" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">必要なら手順に従って再検査</text>
+
+  <!-- Investigate other causes -->
+  <rect x="415" y="318" width="330" height="92" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <text x="580" y="347" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">ほかの原因も切り分ける</text>
+  <text x="580" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">培地・播種密度・温度 / CO₂</text>
+  <text x="580" y="395" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">継代操作などを順に確認</text>
+
+  <text x="400" y="438" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">
+    一つの陰性結果だけで「原因なし」と決めつけない
+  </text>
+</svg>

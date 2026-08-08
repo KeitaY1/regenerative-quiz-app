@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-cell_basics-016 desc-cell_basics-016" font-family="system-ui, sans-serif">
+  <title id="title-cell_basics-016">細胞周期とS期</title>
+  <desc id="desc-cell_basics-016">G1期、S期、G2期、M期の周期のうちS期でDNAが複製されることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">DNA複製はS期</text>
+  <rect x="180" y="70" width="170" height="96" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="265" y="114" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">G₁期</text>
+<text x="265" y="137" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">準備</text><line x1="350" y1="118" x2="450" y2="118" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="450" y="70" width="170" height="96" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="535" y="114" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">S期</text>
+<text x="535" y="137" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">複製</text><line x1="535" y1="170" x2="535" y2="260" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="450" y="267" width="170" height="96" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="535" y="311" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">G₂期</text>
+<text x="535" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">準備</text><line x1="450" y1="315" x2="350" y2="315" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="180" y="267" width="170" height="96" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><text x="265" y="311" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">M期</text>
+<text x="265" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">分裂</text><line x1="265" y1="260" x2="265" y2="170" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M376 190 C424 202,376 234,424 246 M424 190 C376 202,424 234,376 246" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/><line x1="385.6" y1="198.8" x2="414.4" y2="198.8" stroke="#0F766E" stroke-width="3"/><line x1="385.6" y1="211.6" x2="414.4" y2="211.6" stroke="#0F766E" stroke-width="3"/><line x1="385.6" y1="224.4" x2="414.4" y2="224.4" stroke="#0F766E" stroke-width="3"/><line x1="385.6" y1="237.2" x2="414.4" y2="237.2" stroke="#0F766E" stroke-width="3"/><text x="400" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">DNA複製</text>
+</svg>

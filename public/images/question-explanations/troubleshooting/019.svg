@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-019 desc-troubleshooting-019" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-019">後半ウェルの細胞数増加への対策</title>
+  <desc id="desc-troubleshooting-019">細胞懸濁液を分注する途中で穏やかに再混和し、後半ウェルほど濃くなる偏りを抑える流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">分注の合間に再混和して沈降を防ぐ</text>
+  <line x1="95" y1="225" x2="705" y2="225" stroke="#334155" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/><circle cx="171.25" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="113.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="171.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">最初に混和</text><line x1="171.25" y1="190" x2="171.25" y2="213" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="323.75" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="265.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="323.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">前半を分注</text><line x1="323.75" y1="275" x2="323.75" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="476.25" cy="225" r="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><rect x="418.3" y="105" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="476.25" y="143" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">穏やかに</text>
+<text x="476.25" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">再混和</text><line x1="476.25" y1="190" x2="476.25" y2="213" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="628.75" cy="225" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><rect x="570.8" y="275" width="115.9" height="85" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="628.75" y="313" text-anchor="middle" font-size="18" font-weight="800" fill="#0F766E">後半を分注</text><line x1="628.75" y1="275" x2="628.75" y2="237" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+</svg>

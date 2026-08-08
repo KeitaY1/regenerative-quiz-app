@@ -105,18 +105,14 @@ const startMistakeReview = async (): Promise<void> => {
 
   try {
     // 不正解問題は完了セッション内に揃っているため、履歴APIの完了を待たずに開始できる。
-    const started = await quizStore.startReviewQuiz(
-      missedQuestionIds.value,
-      'mistake_review',
-    )
+    const started = await quizStore.startReviewQuiz(missedQuestionIds.value, 'mistake_review')
 
     if (started) {
       await router.push(ROUTES.QUIZ)
       return
     }
 
-    navigationErrorMessage.value =
-      quizStore.errorMessage || '復習クイズを開始できませんでした。'
+    navigationErrorMessage.value = quizStore.errorMessage || '復習クイズを開始できませんでした。'
   } finally {
     isStartingReview.value = false
   }
@@ -129,11 +125,7 @@ const startMistakeReview = async (): Promise<void> => {
       <div class="mx-auto w-full max-w-5xl">
         <h1 class="mb-6 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">結果</h1>
 
-        <div
-          v-if="quizStore.canPersistSession"
-          class="mb-5 min-h-14"
-          aria-live="polite"
-        >
+        <div v-if="quizStore.canPersistSession" class="mb-5 min-h-14" aria-live="polite">
           <AppAlert v-if="currentHistorySaveStatus === 'loading'" tone="info">
             学習結果を保存しています...
           </AppAlert>
@@ -147,9 +139,7 @@ const startMistakeReview = async (): Promise<void> => {
               <span>
                 {{ historyStore.historySaveErrorMessage || '学習結果を保存できませんでした。' }}
               </span>
-              <AppButton variant="secondary" size="sm" @click="saveHistory">
-                再試行
-              </AppButton>
+              <AppButton variant="secondary" size="sm" @click="saveHistory"> 再試行 </AppButton>
             </div>
           </AppAlert>
         </div>

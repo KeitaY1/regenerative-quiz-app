@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-troubleshooting-018 desc-troubleshooting-018" font-family="system-ui, sans-serif">
+  <title id="title-troubleshooting-018">細胞塊をほぐす操作</title>
+  <desc id="desc-troubleshooting-018">強いせん断力で細胞膜を損傷する操作と、適切なチップ径と回数で穏やかに分散する操作を比較する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">強すぎるピペッティングは損傷を増やす</text>
+  <rect x="55" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><text x="215" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">強い操作</text><path d="M215 177 L257 254 H173Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="215" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="215" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">膜損傷・死細胞 ↑</text>
+<text x="215" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#DC2626">遊離DNA ↑</text>
+<rect x="425" y="90" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="585" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">穏やかな操作</text><circle cx="585" cy="220" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M568 220 L581 234 L606 203" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="585" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">適切な径・回数</text>
+<text x="585" y="343" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">必要な分散度</text><line x1="400" y1="105" x2="400" y2="380" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+</svg>

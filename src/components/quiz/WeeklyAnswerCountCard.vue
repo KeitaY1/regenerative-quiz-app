@@ -7,8 +7,8 @@ const historyStore = useHistoryStore()
 
 const isLoading = computed(() => {
   return (
-    historyStore.weeklyAnswerCountStatus === 'idle'
-    || historyStore.weeklyAnswerCountStatus === 'loading'
+    historyStore.weeklyAnswerCountStatus === 'idle' ||
+    historyStore.weeklyAnswerCountStatus === 'loading'
   )
 })
 
@@ -61,8 +61,8 @@ onMounted(() => {
       <div class="mt-0.5 flex min-h-6 items-center" aria-live="polite">
         <div
           v-if="
-            historyStore.weeklyAnswerCountStatus === 'success'
-            && historyStore.weeklyAnswerCount !== null
+            historyStore.weeklyAnswerCountStatus === 'success' &&
+            historyStore.weeklyAnswerCount !== null
           "
           class="flex items-baseline gap-1.5"
         >

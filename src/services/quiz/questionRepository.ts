@@ -14,9 +14,8 @@ export const questionRepository = {
     let cachedQuestions: PersistedQuestion[] = []
 
     try {
-      const cacheSnapshot = await measureAsync(
-        'question-cache.read',
-        () => questionCacheService.getSnapshot(),
+      const cacheSnapshot = await measureAsync('question-cache.read', () =>
+        questionCacheService.getSnapshot(),
       )
 
       cachedVersion = cacheSnapshot.catalogVersion
@@ -30,9 +29,8 @@ export const questionRepository = {
     }
 
     try {
-      const catalog = await measureAsync(
-        'question-catalog.fetch',
-        () => questionApi.getCatalog(isAuthenticated),
+      const catalog = await measureAsync('question-catalog.fetch', () =>
+        questionApi.getCatalog(isAuthenticated),
       )
 
       // 0件も有効なカタログ状態なので、version一致時は空配列を含めて再利用する。
@@ -40,16 +38,14 @@ export const questionRepository = {
         return cachedQuestions
       }
 
-      const questions = await measureAsync(
-        'questions.fetch',
-        () => questionApi.list(isAuthenticated),
+      const questions = await measureAsync('questions.fetch', () =>
+        questionApi.list(isAuthenticated),
       )
 
       try {
         // キャッシュ保存失敗は問題表示の失敗にせず、取得済みのサーバーデータを返す。
-        await measureAsync(
-          'question-cache.write',
-          () => questionCacheService.replaceQuestions(questions, catalog.version),
+        await measureAsync('question-cache.write', () =>
+          questionCacheService.replaceQuestions(questions, catalog.version),
         )
       } catch (error) {
         console.warn(

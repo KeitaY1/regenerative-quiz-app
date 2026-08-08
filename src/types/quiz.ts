@@ -1,5 +1,14 @@
 import type { Question, QuestionCategory } from './question'
 
+export const CHOICE_ORDER_VERSION = 1 as const
+
+export type ChoiceOrderVersion = typeof CHOICE_ORDER_VERSION
+
+export type DisplayChoice = {
+  text: string
+  originalIndex: number
+}
+
 export type QuizMode = 'normal' | 'review' | 'mistake_review'
 
 export type QuizSessionOwner =
@@ -28,6 +37,8 @@ export type QuizSession = {
   id: string
   owner: QuizSessionOwner
   mode: QuizMode
+  // 未指定は、シャッフル導入前に保存されたセッションの元順序を意味する。
+  choiceOrderVersion?: ChoiceOrderVersion
   startedAt: string
   completedAt?: string
   config: QuizStartConfig

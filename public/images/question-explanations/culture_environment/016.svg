@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-culture_environment-016 desc-culture_environment-016" font-family="system-ui, sans-serif">
+  <title id="title-culture_environment-016">L-グルタミンの二つの側面</title>
+  <desc id="desc-culture_environment-016">L-グルタミンが細胞の窒素源として使われる一方、保存中に分解してアンモニアを生じ得ることを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">L-グルタミンは栄養源だが分解もする</text>
+  <rect x="285" y="78" width="230" height="125" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M345 98 C333 122,315 143,315 159 A30 30 0 0 0 375 159 C375 143,357 122,345 98Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><text x="450" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">L-グルタミン</text><line x1="400" y1="205" x2="245" y2="270" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="145" y="278" width="200" height="125" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="197" cy="340" r="22.04" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="199.9" cy="338.84" r="7.539999999999999" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><text x="279" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">窒素源</text>
+<text x="279" y="351" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">細胞が利用</text>
+<line x1="400" y1="205" x2="555" y2="270" stroke="#DC2626" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="455" y="278" width="200" height="125" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/><path d="M507 297 L549 374 H465Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><text x="507" y="360" text-anchor="middle" font-size="34" font-weight="800" fill="#DC2626">!</text><text x="589" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">保存中に分解</text>
+<text x="589" y="351" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">アンモニア</text>
+</svg>

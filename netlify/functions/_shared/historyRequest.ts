@@ -63,8 +63,8 @@ const isQuizMode = (value: unknown): value is QuizModeValue => {
 
 const isQuizCategoryFilter = (value: unknown): value is QuizCategoryFilterValue => {
   return (
-    typeof value === 'string'
-    && Object.values(QuizCategoryFilter).some((category) => category === value)
+    typeof value === 'string' &&
+    Object.values(QuizCategoryFilter).some((category) => category === value)
   )
 }
 

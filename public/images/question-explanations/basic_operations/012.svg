@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-012 desc-basic_operations-012" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-012">細胞生存率の計算</title>
+  <desc id="desc-basic_operations-012">測定した全細胞数を分母、生細胞数を分子として生存率を求める関係を示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">生存率は全細胞に占める生細胞の割合</text>
+  <rect x="65" y="120" width="250" height="210" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="168.75" cy="209.25" r="20.4" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="208.7" cy="194.8" r="18.7" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="211.25" cy="228.8" r="15.299999999999999" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="190" y="292" text-anchor="middle" font-size="19" font-weight="800" fill="#0F766E">生細胞数</text><text x="365" y="235" text-anchor="middle" font-size="38" font-weight="800" fill="#334155">÷</text><rect x="425" y="120" width="250" height="210" rx="18" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3"/><circle cx="528.75" cy="209.25" r="20.4" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="568.7" cy="194.8" r="18.7" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><circle cx="571.25" cy="228.8" r="15.299999999999999" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="3"/><text x="550" y="292" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">全細胞数</text><line x1="330" y1="365" x2="470" y2="365" stroke="#0F766E" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="270" y="345" width="260" height="70" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="400" y="385" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">生存率（%）</text>
+</svg>

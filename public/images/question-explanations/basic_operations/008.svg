@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title-basic_operations-008 desc-basic_operations-008" font-family="system-ui, sans-serif">
+  <title id="title-basic_operations-008">トリプシン処理前の洗浄</title>
+  <desc id="desc-basic_operations-008">残存培地をPBSなどで洗い、血清によるトリプシン阻害を減らして細胞を剥離する流れを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">PBS洗浄で血清を除きトリプシンを働かせる</text>
+  <rect x="43" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><path d="M63 180 Q118 210 173 180 L164 223 Q118 245 72 223Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/><path d="M80 205 Q118 222 156 205" fill="none" stroke="#F59E0B" stroke-width="3"/><text x="118" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#B45309">血清入り培地</text><line x1="201" y1="225" x2="223" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="231" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><path d="M306 153 C294 177,276 198,276 214 A30 30 0 0 0 336 214 C336 198,318 177,306 153Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><text x="306" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">PBSで洗浄</text><line x1="389" y1="225" x2="411" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="419" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="494" cy="195" r="35" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M477 195 L490 209 L515 178" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="494" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">血清成分を除去</text><line x1="577" y1="225" x2="599" y2="225" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="607" y="105" width="150" height="260" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="657" cy="200" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="704" cy="183" r="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><circle cx="707" cy="223" r="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><text x="682" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">トリプシン作用</text>
+</svg>

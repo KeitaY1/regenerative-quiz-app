@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="state-evaluation-047-title state-evaluation-047-desc" font-family="system-ui, sans-serif">
+  <title id="state-evaluation-047-title">一次抗体なし対照の役割</title>
+  <desc id="state-evaluation-047-desc">一次抗体ありの試料では目的信号と背景が含まれ、一次抗体なし対照では二次抗体の非特異結合や自家蛍光による背景を確認できることを示す図。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">一次抗体なし対照の役割</text>
+  <rect x="55" y="92" width="310" height="245" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="245" rx="20" fill="#ECFDF5" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="135" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">一次抗体あり</text>
+  <text x="590" y="135" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">一次抗体なし対照</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="170" cy="215" r="22"/><circle cx="225" cy="195" r="22"/><circle cx="250" cy="250" r="22"/></g>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="550" cy="215" r="22"/><circle cx="605" cy="195" r="22"/><circle cx="630" cy="250" r="22"/></g>
+  <circle cx="225" cy="195" r="8" fill="#2563EB"/><circle cx="170" cy="215" r="6" fill="#F59E0B"/>
+  <circle cx="550" cy="215" r="6" fill="#F59E0B"/>
+  <text x="210" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">目的信号 ＋ 背景</text>
+  <text x="590" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">背景信号を確認</text>
+  <path d="M590 344 V370" fill="none" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="230" y="378" width="340" height="50" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="410" text-anchor="middle" font-size="19" font-weight="800" fill="#92400E">試料信号と背景を区別する</text>
+</svg>
