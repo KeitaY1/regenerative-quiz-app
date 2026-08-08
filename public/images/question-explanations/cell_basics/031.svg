@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="cell-basics-031-title cell-basics-031-desc" font-family="system-ui, sans-serif">
   <title id="cell-basics-031-title">初代細胞と不死化細胞株</title>
-  <desc id="cell-basics-031-desc">初代細胞と不死化細胞株について、初代細胞、増殖寿命あり、不死化細胞株、長期増殖しやすいの関係を示す学習用の概念図。</desc>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <desc id="cell-basics-031-desc">初代細胞は生体の性質を比較的保ちやすい一方で増殖回数に制約があり、不死化細胞株は長期増殖しやすい一方で性質の変化に注意が必要であることを中立的に比較する図。</desc>
   <rect width="800" height="450" fill="#FFFFFF"/>
   <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">初代細胞と不死化細胞株</text>
-  <rect x="55" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><rect x="435" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/><text x="210" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">初代細胞</text><text x="590" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#F59E0B">不死化細胞株</text><g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="182" cy="220" r="20"/><circle cx="228" cy="205" r="23"/><circle cx="235" cy="245" r="18"/></g><g fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"><circle cx="562" cy="220" r="20"/><circle cx="608" cy="205" r="23"/><circle cx="615" cy="245" r="18"/></g><text x="210" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">増殖寿命あり</text><text x="590" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">長期増殖しやすい</text><text x="210" y="357" text-anchor="middle" font-size="25" font-weight="700" fill="#0F766E">✓</text><text x="590" y="357" text-anchor="middle" font-size="25" font-weight="700" fill="#F59E0B">!</text>
+  <rect x="55" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="270" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">初代細胞</text>
+  <text x="590" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">不死化細胞株</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3"><circle cx="182" cy="210" r="20"/><circle cx="228" cy="195" r="23"/><circle cx="235" cy="235" r="18"/></g>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="562" cy="210" r="20"/><circle cx="608" cy="195" r="23"/><circle cx="615" cy="235" r="18"/></g>
+  <text x="210" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">生体の性質を保ちやすい</text>
+  <text x="210" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">増殖回数に制約</text>
+  <text x="590" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">長期増殖しやすい</text>
+  <text x="590" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">性質の変化に注意</text>
+  <rect x="225" y="387" width="350" height="43" rx="17" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="415" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">用途と特性に応じて選択</text>
 </svg>

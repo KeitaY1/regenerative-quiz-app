@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="troubleshooting-042-title troubleshooting-042-desc" font-family="system-ui, sans-serif">
   <title id="troubleshooting-042-title">濁りなしでも検査する</title>
-  <desc id="troubleshooting-042-desc">濁りなしでも検査するについて、増殖が低下、濁りなし、マイコプラズマ、隔離・検査の関係を示す学習用の概念図。</desc>
+  <desc id="troubleshooting-042-desc">目立った濁りがなくても一部の汚染は外観だけでは除外できず、増殖や代謝の低下があれば隔離して検査と履歴確認を行う流れを示す図。</desc>
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
   <rect width="800" height="450" fill="#FFFFFF"/>
   <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">濁りなしでも検査する</text>
-  <rect x="250" y="82" width="300" height="80" rx="20" fill="#F59E0B" stroke="#F59E0B" stroke-width="3"/><text x="400" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">増殖が低下</text><path d="M400 168 L225 235" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M400 168 L575 235" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="75" y="240" width="300" height="100" rx="20" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/><rect x="425" y="240" width="300" height="100" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/><text x="225" y="282" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">濁りなし</text><text x="575" y="282" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">マイコプラズマ</text><text x="225" y="316" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">✓</text><text x="575" y="316" text-anchor="middle" font-size="22" font-weight="700" fill="#F59E0B">!</text><text x="400" y="400" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">隔離・検査</text>
+  <rect x="220" y="82" width="360" height="70" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <text x="400" y="125" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">目立った濁りなし</text>
+  <path d="M400 160 L400 190" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="150" y="195" width="500" height="105" rx="20" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="235" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">外観だけでは汚染を除外できない</text>
+  <text x="400" y="270" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">マイコプラズマなどは機能へ影響することがある</text>
+  <path d="M400 308 L400 338" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="210" y="343" width="380" height="78" rx="20" fill="#ECFDF5" stroke="#0F766E" stroke-width="3"/>
+  <text x="400" y="375" text-anchor="middle" font-size="20" font-weight="800" fill="#0F766E">隔離して検査</text>
+  <text x="400" y="404" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">共通試薬・操作履歴も確認</text>
 </svg>

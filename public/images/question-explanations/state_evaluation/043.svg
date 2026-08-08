@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="state-evaluation-043-title state-evaluation-043-desc" font-family="system-ui, sans-serif">
   <title id="state-evaluation-043-title">継代数と集団倍加数</title>
-  <desc id="state-evaluation-043-desc">継代数と集団倍加数について、継代数、移し替え回数、集団倍加数、実際の増殖履歴の関係を示す学習用の概念図。</desc>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <desc id="state-evaluation-043-desc">継代数は細胞を移し替えた回数、集団倍加数は播種数と回収数から分かる実際の増殖量であり、同じ継代数でも集団倍加数は異なり得ることを示す図。</desc>
   <rect width="800" height="450" fill="#FFFFFF"/>
   <text x="400" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">継代数と集団倍加数</text>
-  <rect x="55" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/><rect x="435" y="92" width="310" height="285" rx="20" fill="#F1F5F9" stroke="#F59E0B" stroke-width="3"/><text x="210" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">継代数</text><text x="590" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#F59E0B">集団倍加数</text><g fill="#FFFFFF" stroke="#0F766E" stroke-width="3"><circle cx="182" cy="220" r="20"/><circle cx="228" cy="205" r="23"/><circle cx="235" cy="245" r="18"/></g><g fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"><circle cx="562" cy="220" r="20"/><circle cx="608" cy="205" r="23"/><circle cx="615" cy="245" r="18"/></g><text x="210" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">移し替え回数</text><text x="590" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">実際の増殖履歴</text><text x="210" y="357" text-anchor="middle" font-size="25" font-weight="700" fill="#0F766E">✓</text><text x="590" y="357" text-anchor="middle" font-size="25" font-weight="700" fill="#F59E0B">!</text>
+  <rect x="55" y="92" width="310" height="260" rx="20" fill="#F1F5F9" stroke="#2563EB" stroke-width="3"/>
+  <rect x="435" y="92" width="310" height="260" rx="20" fill="#F1F5F9" stroke="#0F766E" stroke-width="3"/>
+  <text x="210" y="135" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">継代数</text>
+  <text x="590" y="135" text-anchor="middle" font-size="22" font-weight="800" fill="#0F766E">集団倍加数</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="3">
+    <rect x="105" y="180" width="72" height="58" rx="12"/><rect x="174" y="215" width="72" height="58" rx="12"/><rect x="243" y="250" width="72" height="58" rx="12"/>
+  </g>
+  <text x="210" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">移し替えた回数</text>
+  <g fill="#FFFFFF" stroke="#0F766E" stroke-width="3">
+    <circle cx="505" cy="225" r="15"/><circle cx="555" cy="205" r="15"/><circle cx="605" cy="225" r="15"/><circle cx="655" cy="205" r="15"/>
+    <circle cx="530" cy="270" r="15"/><circle cx="580" cy="285" r="15"/><circle cx="630" cy="270" r="15"/>
+  </g>
+  <text x="590" y="328" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">播種数 → 回収数で算出</text>
+  <rect x="165" y="378" width="470" height="48" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="409" text-anchor="middle" font-size="19" font-weight="800" fill="#92400E">同じ継代数でも、増殖履歴は異なり得る</text>
 </svg>
