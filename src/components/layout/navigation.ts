@@ -1,6 +1,6 @@
 import { ROUTES } from '@/router/routes'
 
-export type NavigationIcon = 'quiz' | 'review' | 'bookmark' | 'history'
+export type NavigationIcon = 'quiz' | 'review' | 'bookmark' | 'history' | 'confirmation-test'
 
 export type NavigationItem = {
   label: string
@@ -33,6 +33,13 @@ export const navigationItems: NavigationItem[] = [
     requiresAuth: true,
   },
   {
+    label: '確認テスト',
+    mobileLabel: '確認テスト',
+    path: ROUTES.CONFIRMATION_TEST,
+    icon: 'confirmation-test',
+    requiresAuth: true,
+  },
+  {
     label: '学習履歴',
     mobileLabel: '履歴',
     path: ROUTES.LEARNING_HISTORY,
@@ -52,4 +59,12 @@ export const isNavigationItemActive = (path: string, currentPath: string): boole
   }
 
   return currentPath === path || currentPath.startsWith(`${path}/`)
+}
+
+export const isConfirmationTestSessionPath = (currentPath: string): boolean => {
+  return currentPath.startsWith(`${ROUTES.CONFIRMATION_TEST}/attempt/`)
+}
+
+export const shouldMountQuizResumeModal = (currentPath: string): boolean => {
+  return !isConfirmationTestSessionPath(currentPath)
 }

@@ -54,7 +54,7 @@ defineProps<{
   </svg>
 
   <svg
-    v-else
+    v-else-if="icon === 'history'"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -66,5 +66,22 @@ defineProps<{
     <path d="M3 12a9 9 0 1 0 3-6.7" />
     <path d="M3 3v6h6" />
     <path d="M12 7v5l3 2" />
+  </svg>
+
+  <svg
+    v-else
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 3h6" />
+    <path d="M10 2h4v3h-4z" />
+    <path d="M7 4H5v17h14V4h-2" />
+    <path d="m8 11 2 2 5-5" />
+    <path d="M8 17h8" />
   </svg>
 </template>

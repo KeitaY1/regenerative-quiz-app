@@ -1,15 +1,10 @@
 import type { SelectOption } from '@/types/common'
 import type { QuestionCategory } from '@/types/question'
+import { QUESTION_CATEGORY_CODES } from '../../shared/questionCategories'
 
 export const CHOICE_LABELS = ['A', 'B', 'C', 'D'] as const
 
-export const QUESTION_CATEGORIES: QuestionCategory[] = [
-  'cell_basics',
-  'culture_environment',
-  'basic_operations',
-  'state_evaluation',
-  'troubleshooting',
-]
+export const QUESTION_CATEGORIES: QuestionCategory[] = [...QUESTION_CATEGORY_CODES]
 
 export const CATEGORY_LABELS: Record<QuestionCategory, string> = {
   cell_basics: '細胞の基礎',

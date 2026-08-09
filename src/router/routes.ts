@@ -10,6 +10,10 @@ export const ROUTES = {
   RESULT: '/quiz/result',
   REVIEW_QUEUE: '/review',
 
+  CONFIRMATION_TEST: '/confirmation-test',
+  CONFIRMATION_TEST_ATTEMPT: '/confirmation-test/attempt/:attemptId',
+  CONFIRMATION_TEST_RESULT: '/confirmation-test/result/:attemptId',
+
   LEARNING_HISTORY: '/history',
   LEARNING_HISTORY_DETAIL: '/history/:historyId',
 
@@ -29,7 +33,16 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
 
 export const ROUTE_NAMES = {
   HISTORY_DETAIL: 'history-detail',
+  CONFIRMATION_TEST_RESULT: 'confirmation-test-result',
 } as const
+
+export const buildConfirmationTestAttemptPath = (attemptId: string): string => {
+  return `${ROUTES.CONFIRMATION_TEST}/attempt/${encodeURIComponent(attemptId)}`
+}
+
+export const buildConfirmationTestResultPath = (attemptId: string): string => {
+  return `${ROUTES.CONFIRMATION_TEST}/result/${encodeURIComponent(attemptId)}`
+}
 
 export const buildHistoryDetailPath = (historyId: string): string => {
   // セッションIDをpath segmentとして安全に埋め込む。

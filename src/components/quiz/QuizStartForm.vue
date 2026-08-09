@@ -1,15 +1,22 @@
 <script setup lang="ts">
 /* カテゴリと出題数を1つのQuizStartConfigへまとめ、開始画面へ通知するフォーム。 */
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 import AppButton from '@/components/common/AppButton.vue'
 import CategorySelector from './CategorySelector.vue'
 import QuestionCountSelector from './QuestionCountSelector.vue'
 import type { QuizStartConfig } from '@/types/quiz'
+import type { QuestionCategory } from '@/types/question'
 
-defineProps<{
-  isStarting: boolean
-  isDisabled: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    isStarting: boolean
+    isDisabled: boolean
+    initialCategory?: QuestionCategory | 'all'
+  }>(),
+  {
+    initialCategory: 'all',
+  },
+)
 
 const emit = defineEmits<{
   start: [config: QuizStartConfig]
@@ -17,9 +24,16 @@ const emit = defineEmits<{
 
 // 子Selectorのv-modelを同じreactiveオブジェクトへ集約する。
 const form = reactive<QuizStartConfig>({
-  category: 'all',
+  category: props.initialCategory,
   questionCount: 10,
 })
+
+watch(
+  () => props.initialCategory,
+  (category) => {
+    form.category = category
+  },
+)
 </script>
 
 <template>
