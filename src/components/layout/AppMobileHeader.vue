@@ -42,7 +42,9 @@ const authStore = useAuthStore()
           </svg>
         </span>
 
-        <span class="truncate text-base font-black text-app-text sm:text-lg"> 細胞培養スタディ </span>
+        <span class="truncate text-base font-black text-app-text sm:text-lg">
+          細胞培養スタディ
+        </span>
       </RouterLink>
 
       <div class="justify-self-end">

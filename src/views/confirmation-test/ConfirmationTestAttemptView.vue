@@ -67,25 +67,40 @@ const handleSubmit = async (): Promise<void> => {
   }
 }
 
+const nextUnansweredIndex = computed(() => {
+  const questions = attempt.value?.questions ?? []
+
+  return questions.findIndex(
+    (question, index) =>
+      index > currentIndex.value && store.persistedAnswers[question.id] === undefined,
+  )
+})
+
 onMounted(async () => {
   try {
     await store.loadAttempt(props.attemptId)
 
     const questions = store.currentAttempt?.questions ?? []
 
+    if (questions.length === 0) return
+
     const firstUnansweredIndex = questions.findIndex(
       (question) => store.persistedAnswers[question.id] === undefined,
     )
 
-    if (questions.length > 0) {
-      currentIndex.value = firstUnansweredIndex >= 0 ? firstUnansweredIndex : questions.length - 1
-    }
+    currentIndex.value = firstUnansweredIndex >= 0 ? firstUnansweredIndex : questions.length - 1
   } catch (error) {
     if (error instanceof ApiError && error.code === 'ALREADY_SUBMITTED') {
       await router.replace(buildConfirmationTestResultPath(props.attemptId))
     }
   }
 })
+
+const handleNext = (): void => {
+  if (nextUnansweredIndex.value < 0) return
+
+  moveTo(nextUnansweredIndex.value)
+}
 </script>
 
 <template>
@@ -182,18 +197,21 @@ onMounted(async () => {
                 中断する
               </AppButton>
               <AppButton
-                v-if="currentIndex < attempt.questions.length - 1"
+                v-if="nextUnansweredIndex >= 0"
                 :disabled="isInteractionLocked || store.selectedAnswers[currentQuestion.id] == null"
-                @click="moveTo(currentIndex + 1)"
-                >次の問題</AppButton
+                @click="handleNext"
               >
+                次の問題
+              </AppButton>
+
               <AppButton
                 v-else
                 :disabled="isInteractionLocked || store.selectedAnswers[currentQuestion.id] == null"
                 loading-label="提出しています..."
                 @click="handleSubmit"
-                >確認テストを終了する</AppButton
               >
+                確認テストを終了する
+              </AppButton>
             </footer>
           </section>
         </div>
