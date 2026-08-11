@@ -32,7 +32,3 @@ export const getJstWeek = (now: Date = new Date()): JstWeek => {
     endsAt: new Date(startsAt.getTime() + WEEK_MILLISECONDS),
   }
 }
-
-export const getPreviousWeekKey = (week: JstWeek): string => {
-  return getJstWeek(new Date(week.startsAt.getTime() - 1)).weekKey
-}

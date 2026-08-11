@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   CONFIRMATION_TEST_CATEGORIES,
   CONFIRMATION_TEST_QUESTION_COUNT,
+  CONFIRMATION_TEST_SAMPLING_VERSION,
   type ConfirmationTestCategory,
 } from '../netlify/functions/_shared/confirmationTestSampling'
 import type { ConfirmationTestQuestionSnapshot } from '../netlify/functions/_shared/confirmationTestSnapshot'
@@ -20,7 +21,7 @@ const createUuid = (index: number): string => {
 
 const createSnapshot = (
   index: number,
-  categories: readonly ConfirmationTestCategory[],
+  categories: readonly ConfirmationTestCategory[] = CONFIRMATION_TEST_CATEGORIES,
 ): ConfirmationTestQuestionSnapshot => ({
   id: index + 100,
   sourceId: index + 1,
@@ -36,16 +37,16 @@ const createSnapshot = (
   wrongChoiceExplanation: { B: '誤答解説です。' },
 })
 
-const createCompleteWeek = (
-  activeCategories?: readonly ConfirmationTestCategory[],
-): ConfirmationTestWeekValidationInput => {
-  const categories = activeCategories ?? CONFIRMATION_TEST_CATEGORIES
+const createCompleteWeek = (options?: {
+  samplingVersion?: number
+  snapshotCategories?: readonly ConfirmationTestCategory[]
+}): ConfirmationTestWeekValidationInput => {
+  const snapshotCategories = options?.snapshotCategories ?? CONFIRMATION_TEST_CATEGORIES
   return {
     questionCount: CONFIRMATION_TEST_QUESTION_COUNT,
-    samplingVersion: 1,
-    ...(activeCategories ? { activeCategories } : {}),
+    samplingVersion: options?.samplingVersion ?? CONFIRMATION_TEST_SAMPLING_VERSION,
     questions: Array.from({ length: CONFIRMATION_TEST_QUESTION_COUNT }, (_, index) => {
-      const snapshot = createSnapshot(index, categories)
+      const snapshot = createSnapshot(index, snapshotCategories)
       return {
         order: index + 1,
         questionRevisionId: snapshot.revisionId,
@@ -74,12 +75,13 @@ const replaceSnapshot = (
   replaceQuestion(week, index, { questionSnapshot: { ...snapshot, ...values } })
 }
 
-test('正常な50 snapshotを新規Week保存前・既存Week取得時の両方で完全とする', () => {
-  assert.equal(isCompleteConfirmationTestWeek(createCompleteWeek()), true)
-  assert.equal(
-    isCompleteConfirmationTestWeek(createCompleteWeek(CONFIRMATION_TEST_CATEGORIES)),
-    true,
-  )
+test('Sampling Version 1とVersion 2の正常な50 snapshotを完全とする', () => {
+  assert.equal(isCompleteConfirmationTestWeek(createCompleteWeek({ samplingVersion: 1 })), true)
+  assert.equal(isCompleteConfirmationTestWeek(createCompleteWeek({ samplingVersion: 2 })), true)
+})
+
+test('Sampling Version 3などの未知Versionを拒否する', () => {
+  assert.equal(isCompleteConfirmationTestWeek(createCompleteWeek({ samplingVersion: 3 })), false)
 })
 
 test('result用の完全性assertは正常な50問を許可し、不完全な正式結果を拒否する', () => {
@@ -151,6 +153,11 @@ test('Question重複・Revision重複・Revision ID不一致を拒否する', ()
   const mismatchedRevision = createCompleteWeek()
   replaceQuestion(mismatchedRevision, 49, { questionRevisionId: createUuid(999) })
   assert.equal(isCompleteConfirmationTestWeek(mismatchedRevision), false)
+
+  const invalidRevisionId = createCompleteWeek()
+  replaceQuestion(invalidRevisionId, 49, { questionRevisionId: 'invalid-revision-id' })
+  replaceSnapshot(invalidRevisionId, 49, { revisionId: 'invalid-revision-id' })
+  assert.equal(isCompleteConfirmationTestWeek(invalidRevisionId), false)
 })
 
 test('choices 3件/5件とanswerIndex -1/4を拒否する', () => {
@@ -188,7 +195,7 @@ test('invalid questionType・keyTerms・wrongChoiceExplanationを拒否する', 
   assert.equal(isCompleteConfirmationTestWeek(invalidWrongChoiceExplanation), false)
 })
 
-test('不正ID・空文字・不正category・questionCount不一致・未知versionを拒否する', () => {
+test('不正ID・空文字・不正category・questionCount不一致を拒否する', () => {
   const invalidId = createCompleteWeek()
   replaceSnapshot(invalidId, 0, { id: 0 })
   assert.equal(isCompleteConfirmationTestWeek(invalidId), false)
@@ -204,20 +211,13 @@ test('不正ID・空文字・不正category・questionCount不一致・未知ver
   const incorrectQuestionCount = createCompleteWeek()
   incorrectQuestionCount.questionCount = 49
   assert.equal(isCompleteConfirmationTestWeek(incorrectQuestionCount), false)
-
-  const unsupportedVersion = createCompleteWeek()
-  unsupportedVersion.samplingVersion = 2
-  assert.equal(isCompleteConfirmationTestWeek(unsupportedVersion), false)
 })
 
-test('新規Weekではactive集合外categoryを拒否し、既存Weekでは現在のactive状態を再評価しない', () => {
-  const activeCategories = CONFIRMATION_TEST_CATEGORIES.filter(
-    (category) => category !== 'troubleshooting',
-  )
-  const newWeek = createCompleteWeek(activeCategories)
-  replaceSnapshot(newWeek, 0, { category: 'troubleshooting' })
-  assert.equal(isCompleteConfirmationTestWeek(newWeek), false)
+test('activeカテゴリの網羅を要求せず、既知の1カテゴリだけのVersion 2 Weekを許可する', () => {
+  const week = createCompleteWeek({
+    samplingVersion: 2,
+    snapshotCategories: ['cell_basics'],
+  })
 
-  const existingWeek = createCompleteWeek()
-  assert.equal(isCompleteConfirmationTestWeek(existingWeek), true)
+  assert.equal(isCompleteConfirmationTestWeek(week), true)
 })

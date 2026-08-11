@@ -2,6 +2,10 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { ApiError } from '@/services/api/apiClient'
 import { confirmationTestApi } from '@/services/api/confirmationTestApi'
+import {
+  executeConfirmationTestSubmit,
+  synchronizeConfirmationTestAnswers,
+} from '@/stores/confirmationTestSubmitFlow'
 import type {
   ConfirmationTestAttempt,
   ConfirmationTestOperationStatus,
@@ -161,26 +165,49 @@ export const useConfirmationTestStore = defineStore('confirmation-test', () => {
       : Promise.resolve()
   }
 
+  const waitForPendingSaves = async (): Promise<void> => {
+    await Promise.allSettled([...pendingSaves.values()])
+  }
+
   const submit = (): Promise<ConfirmationTestResult> => {
     if (submitRequest) return submitRequest
 
-    const request = (async () => {
-      if (!currentAttempt.value) throw new Error('確認テストを読み込めませんでした。')
-      await Promise.allSettled([...pendingSaves.values()])
-      if (!canSubmit.value) throw new Error('保存が完了していない回答があります。')
+    const request = executeConfirmationTestSubmit({
+      onStart: () => {
+        submitStatus.value = 'loading'
+        errorMessage.value = ''
+      },
+      synchronizeAnswers: async () => {
+        const attempt = currentAttempt.value
+        if (!attempt) throw new Error('確認テストを読み込めませんでした。')
 
-      submitStatus.value = 'loading'
-      errorMessage.value = ''
-      try {
-        result.value = await confirmationTestApi.submit(currentAttempt.value.attemptId)
+        return synchronizeConfirmationTestAnswers({
+          getSnapshot: () => ({
+            questionCount: attempt.questionCount,
+            questions: attempt.questions,
+            selectedAnswers: selectedAnswers.value,
+            persistedAnswers: persistedAnswers.value,
+            saveStatuses: saveStatuses.value,
+            pendingQuestionIds: new Set(pendingSaves.keys()),
+          }),
+          waitForPendingSaves,
+          retryAnswer,
+        })
+      },
+      submitAttempt: async () => {
+        const attempt = currentAttempt.value
+        if (!attempt) throw new Error('確認テストを読み込めませんでした。')
+        return confirmationTestApi.submit(attempt.attemptId)
+      },
+      onSuccess: (submittedResult) => {
+        result.value = submittedResult
         submitStatus.value = 'success'
-        return result.value
-      } catch (error) {
+      },
+      onError: (error) => {
         submitStatus.value = 'error'
         errorMessage.value = classifyError(error)
-        throw error
-      }
-    })()
+      },
+    })
 
     submitRequest = request
     request.then(

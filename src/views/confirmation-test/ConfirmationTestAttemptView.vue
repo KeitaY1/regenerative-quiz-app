@@ -18,7 +18,6 @@ const props = defineProps<{ attemptId: string }>()
 const router = useRouter()
 const store = useConfirmationTestStore()
 const currentIndex = ref(0)
-const isSubmitModalOpen = ref(false)
 const isSubmitting = ref(false)
 
 const attempt = computed(() => store.currentAttempt)
@@ -57,10 +56,8 @@ const handleSubmit = async (): Promise<void> => {
   isSubmitting.value = true
   try {
     const result = await store.submit()
-    isSubmitModalOpen.value = false
     await router.replace(buildConfirmationTestResultPath(result.attemptId))
   } catch {
-    isSubmitModalOpen.value = false
     isSubmitting.value = false
   }
 }
@@ -68,11 +65,15 @@ const handleSubmit = async (): Promise<void> => {
 onMounted(async () => {
   try {
     await store.loadAttempt(props.attemptId)
-    const firstUnansweredIndex = store.currentAttempt?.questions.findIndex(
+
+    const questions = store.currentAttempt?.questions ?? []
+
+    const firstUnansweredIndex = questions.findIndex(
       (question) => store.persistedAnswers[question.id] === undefined,
     )
-    if (typeof firstUnansweredIndex === 'number' && firstUnansweredIndex >= 0) {
-      currentIndex.value = firstUnansweredIndex
+
+    if (questions.length > 0) {
+      currentIndex.value = firstUnansweredIndex >= 0 ? firstUnansweredIndex : questions.length - 1
     }
   } catch (error) {
     if (error instanceof ApiError && error.code === 'ALREADY_SUBMITTED') {
@@ -161,20 +162,24 @@ onMounted(async () => {
             </div>
 
             <footer
-              class="grid grid-flow-col justify-items-end border-t border-app-border px-5 py-4 sm:px-7"
+              class="flex flex-wrap items-center justify-between gap-3 border-t border-app-border px-5 py-4 sm:px-7"
             >
               <AppButton
+                variant="ghost"
+                :disabled="isInteractionLocked"
+                @click="router.push(ROUTES.CONFIRMATION_TEST)"
+              >
+                中断する
+              </AppButton>
+              <AppButton
                 v-if="currentIndex < attempt.questions.length - 1"
-                :disabled="
-                  isInteractionLocked ||
-                  store.selectedAnswers[currentQuestion.id] == null
-                "
+                :disabled="isInteractionLocked || store.selectedAnswers[currentQuestion.id] == null"
                 @click="moveTo(currentIndex + 1)"
                 >次の問題</AppButton
               >
               <AppButton
                 v-else
-                :disabled="isInteractionLocked"
+                :disabled="isInteractionLocked || store.selectedAnswers[currentQuestion.id] == null"
                 loading-label="提出しています..."
                 @click="handleSubmit"
                 >確認テストを終了する</AppButton

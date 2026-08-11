@@ -57,10 +57,9 @@ export const isCompleteConfirmationTestWeek = (
     revisionIds.add(question.questionRevisionId)
   }
 
-  return Array.from(
-    { length: CONFIRMATION_TEST_QUESTION_COUNT },
-    (_, index) => index + 1,
-  ).every((order) => orders.has(order))
+  return Array.from({ length: CONFIRMATION_TEST_QUESTION_COUNT }, (_, index) => index + 1).every(
+    (order) => orders.has(order),
+  )
 }
 
 export const assertCompleteConfirmationTestWeek = (
