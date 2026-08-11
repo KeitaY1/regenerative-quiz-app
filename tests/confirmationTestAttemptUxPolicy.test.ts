@@ -16,16 +16,19 @@ test('回答選択をAPI完了前に反映し、save状態では「次の問題�
     'selectedAnswers.value[questionId] = selectedAnswerIndex',
   )
   const saveApiIndex = storeSource.indexOf('confirmationTestApi.saveAnswer')
-  const nextButtonStart = attemptViewSource.indexOf(
-    'v-if="currentIndex < attempt.questions.length - 1"',
-  )
-  const nextButtonEnd = attemptViewSource.indexOf('>次の問題</AppButton', nextButtonStart)
-  const nextButtonSource = attemptViewSource.slice(nextButtonStart, nextButtonEnd)
+
+  const nextButtonStart = attemptViewSource.indexOf('v-if="nextUnansweredIndex >= 0"')
+  const nextButtonEnd = attemptViewSource.indexOf('</AppButton>', nextButtonStart)
 
   assert.ok(optimisticUpdateIndex >= 0)
   assert.ok(saveApiIndex > optimisticUpdateIndex)
-  assert.ok(nextButtonStart >= 0 && nextButtonEnd > nextButtonStart)
+  assert.ok(nextButtonStart >= 0)
+  assert.ok(nextButtonEnd > nextButtonStart)
+
+  const nextButtonSource = attemptViewSource.slice(nextButtonStart, nextButtonEnd)
+
   assert.match(nextButtonSource, /store\.selectedAnswers\[currentQuestion\.id\] == null/)
+  assert.match(nextButtonSource, /@click="handleNext"/)
   assert.doesNotMatch(nextButtonSource, /persistedAnswers|saveStatuses|currentSaveStatus|canSubmit/)
 })
 
@@ -35,6 +38,71 @@ test('回答一覧・戻る操作・提出Modalを復活させず、中断操作
   assert.match(attemptViewSource, /@click="handleSubmit"/)
   assert.match(attemptViewSource, /@click="router\.push\(ROUTES\.CONFIRMATION_TEST\)"/)
   assert.match(attemptViewSource, />\s*中断する\s*<\/AppButton>/)
+})
+
+test('途中に保存穴がある場合は保存済み問題を飛ばして次の未保存問題へ進む', () => {
+  const nextUnansweredStart = attemptViewSource.indexOf(
+    'const nextUnansweredIndex = computed(() => {',
+  )
+  const mountedStart = attemptViewSource.indexOf('onMounted(async () => {', nextUnansweredStart)
+
+  assert.ok(nextUnansweredStart >= 0)
+  assert.ok(mountedStart > nextUnansweredStart)
+
+  const nextUnansweredSource = attemptViewSource.slice(nextUnansweredStart, mountedStart)
+
+  // 現在位置より後ろだけを探索対象にする。
+  assert.match(nextUnansweredSource, /index > currentIndex\.value/)
+
+  // 保存済み回答ではなく、未保存の問題だけを次の遷移先にする。
+  assert.match(nextUnansweredSource, /store\.persistedAnswers\[question\.id\] === undefined/)
+
+  assert.match(nextUnansweredSource, /questions\.findIndex/)
+
+  const handleNextStart = attemptViewSource.indexOf('const handleNext =', mountedStart)
+  const scriptEnd = attemptViewSource.indexOf('</script>', handleNextStart)
+
+  assert.ok(handleNextStart > mountedStart)
+  assert.ok(scriptEnd > handleNextStart)
+
+  const handleNextSource = attemptViewSource.slice(handleNextStart, scriptEnd)
+
+  // 次の未保存問題がなければ遷移しない。
+  assert.match(handleNextSource, /if \(nextUnansweredIndex\.value < 0\) return/)
+
+  // 単純にcurrentIndex + 1へ進まず、
+  // 算出済みの「次の未保存問題」へ移動する。
+  assert.match(handleNextSource, /moveTo\(nextUnansweredIndex\.value\)/)
+  assert.doesNotMatch(
+    handleNextSource,
+    /moveTo\(currentIndex\.value \+ 1\)|moveTo\(currentIndex \+ 1\)/,
+  )
+
+  const mountedEnd = handleNextStart
+  const mountedSource = attemptViewSource.slice(mountedStart, mountedEnd)
+
+  // 再開時は現在位置より後ろという制限を付けず、
+  // 全問題から最初の未保存問題を探す。
+  assert.match(mountedSource, /const firstUnansweredIndex = questions\.findIndex/)
+  assert.match(mountedSource, /store\.persistedAnswers\[question\.id\] === undefined/)
+  assert.match(
+    mountedSource,
+    /currentIndex\.value = firstUnansweredIndex >= 0 \? firstUnansweredIndex : questions\.length - 1/,
+  )
+
+  const nextButtonStart = attemptViewSource.indexOf('v-if="nextUnansweredIndex >= 0"')
+  const nextButtonEnd = attemptViewSource.indexOf('</AppButton>', nextButtonStart)
+
+  assert.ok(nextButtonStart >= 0)
+  assert.ok(nextButtonEnd > nextButtonStart)
+
+  const nextButtonSource = attemptViewSource.slice(nextButtonStart, nextButtonEnd)
+
+  assert.match(nextButtonSource, /@click="handleNext"/)
+
+  // 旧実装のように配列上の単純な次問題へ進む処理へ
+  // 戻っていないことも固定する。
+  assert.doesNotMatch(attemptViewSource, /@click="moveTo\(currentIndex \+ 1\)"/)
 })
 
 test('期限切れ時は警告を表示して受験操作をロックし、中断操作だけは維持する', () => {
