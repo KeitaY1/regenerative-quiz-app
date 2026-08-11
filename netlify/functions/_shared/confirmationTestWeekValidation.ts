@@ -1,8 +1,6 @@
 import {
   CONFIRMATION_TEST_QUESTION_COUNT,
-  CONFIRMATION_TEST_SAMPLING_VERSION,
-  isConfirmationTestCategory,
-  type ConfirmationTestCategory,
+  isSupportedConfirmationTestSamplingVersion,
 } from './confirmationTestSampling'
 import { parseConfirmationTestQuestionSnapshot } from './confirmationTestSnapshot'
 import { FunctionError } from './functionError'
@@ -11,7 +9,6 @@ import { isUuid } from './validation'
 export type ConfirmationTestWeekValidationInput = {
   questionCount: number
   samplingVersion: number
-  activeCategories?: readonly ConfirmationTestCategory[]
   questions: ReadonlyArray<{
     order: number
     questionRevisionId: string
@@ -24,27 +21,15 @@ export const isCompleteConfirmationTestWeek = (
 ): boolean => {
   if (
     week.questionCount !== CONFIRMATION_TEST_QUESTION_COUNT ||
-    week.samplingVersion !== CONFIRMATION_TEST_SAMPLING_VERSION ||
+    !isSupportedConfirmationTestSamplingVersion(week.samplingVersion) ||
     week.questions.length !== CONFIRMATION_TEST_QUESTION_COUNT
   ) {
     return false
   }
 
-  const activeCategories = week.activeCategories
-  if (
-    activeCategories &&
-    (activeCategories.length === 0 ||
-      new Set(activeCategories).size !== activeCategories.length ||
-      activeCategories.some((category) => !isConfirmationTestCategory(category)))
-  ) {
-    return false
-  }
-  const activeCategorySet = activeCategories ? new Set(activeCategories) : null
-
   const orders = new Set<number>()
   const questionIds = new Set<number>()
   const revisionIds = new Set<string>()
-  const includedCategories = new Set<ConfirmationTestCategory>()
 
   for (const question of week.questions) {
     let snapshot: ReturnType<typeof parseConfirmationTestQuestionSnapshot>
@@ -60,7 +45,6 @@ export const isCompleteConfirmationTestWeek = (
       question.order > CONFIRMATION_TEST_QUESTION_COUNT ||
       !isUuid(question.questionRevisionId) ||
       question.questionRevisionId !== snapshot.revisionId ||
-      (activeCategorySet !== null && !activeCategorySet.has(snapshot.category)) ||
       orders.has(question.order) ||
       questionIds.has(snapshot.id) ||
       revisionIds.has(question.questionRevisionId)
@@ -71,16 +55,12 @@ export const isCompleteConfirmationTestWeek = (
     orders.add(question.order)
     questionIds.add(snapshot.id)
     revisionIds.add(question.questionRevisionId)
-    includedCategories.add(snapshot.category)
   }
 
-  return (
-    Array.from({ length: CONFIRMATION_TEST_QUESTION_COUNT }, (_, index) => index + 1).every(
-      (order) => orders.has(order),
-    ) &&
-    (activeCategories === undefined ||
-      activeCategories.every((category) => includedCategories.has(category)))
-  )
+  return Array.from(
+    { length: CONFIRMATION_TEST_QUESTION_COUNT },
+    (_, index) => index + 1,
+  ).every((order) => orders.has(order))
 }
 
 export const assertCompleteConfirmationTestWeek = (

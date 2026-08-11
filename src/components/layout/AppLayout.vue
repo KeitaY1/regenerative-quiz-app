@@ -24,9 +24,7 @@ const authStore = useAuthStore()
 const isQuizSessionRoute = computed(
   () => route.path === ROUTES.QUIZ || route.path === ROUTES.EXPLANATION,
 )
-const isConfirmationTestSessionRoute = computed(() =>
-  isConfirmationTestSessionPath(route.path),
-)
+const isConfirmationTestSessionRoute = computed(() => isConfirmationTestSessionPath(route.path))
 const isFocusedSessionRoute = computed(
   () => isQuizSessionRoute.value || isConfirmationTestSessionRoute.value,
 )

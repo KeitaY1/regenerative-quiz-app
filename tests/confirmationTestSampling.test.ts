@@ -184,9 +184,7 @@ test('現在の250問相当の分布ではcategory/type目標を維持して前�
     candidates,
     weekKey: '2026-08-03',
   })
-  const previousQuestionIds = new Set(
-    previous.questions.map((question) => question.questionId),
-  )
+  const previousQuestionIds = new Set(previous.questions.map((question) => question.questionId))
   const current = sampleConfirmationTestQuestions({
     activeCategories: CONFIRMATION_TEST_CATEGORIES,
     candidates,
@@ -301,7 +299,9 @@ test('非前週問題がcategory/type目標に5問不足する場合は前週か
         }
       }),
   )
-  const previousQuestionIds = new Set(candidates.slice(0, 7).map((candidate) => candidate.questionId))
+  const previousQuestionIds = new Set(
+    candidates.slice(0, 7).map((candidate) => candidate.questionId),
+  )
   const result = sampleConfirmationTestQuestions({
     activeCategories: CONFIRMATION_TEST_CATEGORIES,
     candidates,
@@ -353,13 +353,14 @@ test('各1カテゴリがinactiveでもactive4カテゴリだけを比例配分�
       candidates: [...candidates].reverse(),
       weekKey: '2026-08-10',
     })
-    const selectedCategoryCounts = countBy(
-      first.questions.map((question) => question.category),
-    )
+    const selectedCategoryCounts = countBy(first.questions.map((question) => question.category))
 
     assert.equal(first.questions.length, CONFIRMATION_TEST_QUESTION_COUNT)
     assert.equal(new Set(first.questions.map((question) => question.questionId)).size, 50)
-    assert.equal(first.questions.some((question) => question.category === inactiveCategory), false)
+    assert.equal(
+      first.questions.some((question) => question.category === inactiveCategory),
+      false,
+    )
     assert.equal(first.categoryTargets[inactiveCategory], 0)
     assert.deepEqual(
       first.categoryTargets,
@@ -440,9 +441,7 @@ test('activeカテゴリ構成が変わっても非前週問題だけで成立�
   const activeCategories = CONFIRMATION_TEST_CATEGORIES.filter(
     (category) => category !== 'troubleshooting',
   )
-  const previousQuestionIds = new Set(
-    previous.questions.map((question) => question.questionId),
-  )
+  const previousQuestionIds = new Set(previous.questions.map((question) => question.questionId))
   const current = sampleConfirmationTestQuestions({
     activeCategories,
     candidates,

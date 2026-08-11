@@ -125,7 +125,7 @@ onMounted(() => void store.loadOverview().catch(() => undefined))
 
             <div
               v-if="store.overview.currentResult"
-              class="grid grid-cols-2 rounded-xl border border-teal-200 bg-primary-light p-4 text-center"
+              class="grid grid-cols-2 rounded-xl border p-4 text-center"
             >
               <div class="border-r border-teal-200">
                 <span class="block text-sm font-bold text-app-muted">確認テスト正答率</span>

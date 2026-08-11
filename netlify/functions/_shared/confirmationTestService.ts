@@ -1,6 +1,6 @@
 import { Prisma } from '../../../generated/prisma/client'
 import { FunctionError } from './functionError'
-import { getJstWeek, getPreviousWeekKey } from './jstWeek'
+import { getJstWeek } from './jstWeek'
 import { prisma } from './prisma'
 import {
   CONFIRMATION_TEST_CATEGORIES,
@@ -122,18 +122,6 @@ const getOrCreateCurrentWeek = async (now: Date) => {
     },
   })
 
-  const previousWeek = await prisma.confirmationTestWeek.findUnique({
-    where: { weekKey: getPreviousWeekKey(jstWeek) },
-    include: {
-      questions: { select: { questionSnapshot: true } },
-    },
-  })
-  const previousQuestionIds = new Set(
-    previousWeek?.questions.map(
-      (question) => parseConfirmationTestQuestionSnapshot(question.questionSnapshot).id,
-    ) ?? [],
-  )
-
   const activeCategorySet = new Set(activeCategories)
   const eligibleRevisions = revisions.flatMap((revision) => {
     if (
@@ -162,7 +150,6 @@ const getOrCreateCurrentWeek = async (now: Date) => {
     const sampled = sampleConfirmationTestQuestions({
       activeCategories,
       weekKey: jstWeek.weekKey,
-      previousQuestionIds,
       candidates: eligibleRevisions,
     })
     preparedQuestions = sampled.questions.map((revision, index) => ({
@@ -175,7 +162,6 @@ const getOrCreateCurrentWeek = async (now: Date) => {
       !isCompleteConfirmationTestWeek({
         questionCount: CONFIRMATION_TEST_QUESTION_COUNT,
         samplingVersion: CONFIRMATION_TEST_SAMPLING_VERSION,
-        activeCategories,
         questions: preparedQuestions,
       })
     ) {

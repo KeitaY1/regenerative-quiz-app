@@ -15,11 +15,11 @@ const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient
 }
 
-// サーバーレス環境で同時接続を増やしすぎないよう、1インスタンスあたり1接続に制限する。
+// サーバーレス環境で同時接続を増やしすぎないよう、1インスタンスあたり2接続に制限する。
 const createPrismaClient = (): PrismaClient => {
   const adapter = new PrismaPg({
     connectionString,
-    max: 1,
+    max: 2,
     connectionTimeoutMillis: 10_000,
     idleTimeoutMillis: 10_000,
   })
