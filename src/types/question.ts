@@ -1,11 +1,7 @@
 import type { ChoiceLabel } from './common'
+import type { QuestionCategoryCode } from '../../shared/questionCategories'
 
-export type QuestionCategory =
-  | 'cell_basics'
-  | 'culture_environment'
-  | 'basic_operations'
-  | 'state_evaluation'
-  | 'troubleshooting'
+export type QuestionCategory = QuestionCategoryCode
 
 export type QuestionType =
   | 'term_identification'

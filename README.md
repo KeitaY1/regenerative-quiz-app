@@ -1,4 +1,4 @@
-# 細胞培養クイズアプリ
+# 細胞培養スタディアプリ
 
 Vue 3、TypeScript、Vite、Vue Router、Pinia、Tailwind CSS、Netlify Functions、Prismaを使用した、細胞培養を体系的に学べる4択クイズアプリです。
 

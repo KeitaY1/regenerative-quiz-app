@@ -3,6 +3,10 @@
  * DBのJSONスナップショットは実行時に検証し、不正な内容をQuestionとして公開しない。
  */
 import type { Prisma } from '../../../generated/prisma/client'
+import {
+  QUESTION_CATEGORY_CODES,
+  type QuestionCategoryCode,
+} from '../../../shared/questionCategories'
 import { isNonEmptyString, isPositiveInt32, isRecord } from './validation'
 
 // 履歴取得では回答順もAPI仕様の一部となるため、常にorder昇順で読み込んだ型を使う。
@@ -21,12 +25,7 @@ type QuestionSnapshot = {
   id: number
   sourceId: number
   revisionId: string
-  category:
-    | 'cell_basics'
-    | 'culture_environment'
-    | 'basic_operations'
-    | 'state_evaluation'
-    | 'troubleshooting'
+  category: QuestionCategoryCode
   questionType:
     | 'term_identification'
     | 'definition_selection'
@@ -44,14 +43,6 @@ type QuestionSnapshot = {
   }>
   wrongChoiceExplanation?: Record<string, string>
 }
-
-const QUESTION_CATEGORIES: QuestionSnapshot['category'][] = [
-  'cell_basics',
-  'culture_environment',
-  'basic_operations',
-  'state_evaluation',
-  'troubleshooting',
-]
 
 const QUESTION_TYPES: QuestionSnapshot['questionType'][] = [
   'term_identification',
@@ -108,7 +99,7 @@ const isQuestionSnapshot = (value: unknown): value is QuestionSnapshot => {
     isPositiveInt32(value.id) &&
     isPositiveInt32(value.sourceId) &&
     isNonEmptyString(value.revisionId) &&
-    QUESTION_CATEGORIES.some((category) => category === value.category) &&
+    QUESTION_CATEGORY_CODES.some((category) => category === value.category) &&
     QUESTION_TYPES.some((questionType) => questionType === value.questionType) &&
     isNonEmptyString(value.question) &&
     Array.isArray(choices) &&

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/* History Storeがサーバーから取得した、認証ユーザーの今週の回答数を表示する共通カード。 */
+/* History Storeがサーバーから取得した、認証ユーザーの今週の通常クイズ回答数を表示する共通カード。 */
 import { computed, onMounted } from 'vue'
 import { useHistoryStore } from '@/stores/historyStore'
 
@@ -31,7 +31,7 @@ onMounted(() => {
 <template>
   <section
     class="app-card flex min-w-67.5 items-center gap-4 self-start px-6 py-4"
-    aria-label="今週の回答数"
+    aria-label="今週の通常クイズ回答数"
     :aria-busy="isLoading || undefined"
   >
     <div
@@ -56,7 +56,7 @@ onMounted(() => {
     </div>
 
     <div class="min-w-0">
-      <p class="text-sm font-bold text-app-muted">今週の回答数</p>
+      <p class="text-sm font-bold text-app-muted">今週の通常クイズ回答数</p>
 
       <div class="mt-0.5 flex min-h-6 items-center" aria-live="polite">
         <div
@@ -90,7 +90,7 @@ onMounted(() => {
         </div>
 
         <div v-else role="status">
-          <span class="sr-only">今週の回答数を読み込んでいます</span>
+          <span class="sr-only">今週の通常クイズ回答数を読み込んでいます</span>
           <span
             class="block h-5 w-20 animate-pulse rounded-md bg-slate-200 motion-reduce:animate-none"
             aria-hidden="true"

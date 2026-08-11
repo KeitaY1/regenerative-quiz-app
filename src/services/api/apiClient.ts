@@ -11,6 +11,8 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly code?: string,
+    readonly details?: Record<string, unknown>,
   ) {
     super(message)
     this.name = 'ApiError'
@@ -84,7 +86,14 @@ const requestFunction = async <T>(
         ? responseBody.message
         : 'サーバーとの通信に失敗しました。'
 
-    throw new ApiError(message, response.status)
+    throw new ApiError(
+      message,
+      response.status,
+      typeof responseBody?.code === 'string' ? responseBody.code : undefined,
+      typeof responseBody?.details === 'object' && responseBody.details !== null
+        ? (responseBody.details as Record<string, unknown>)
+        : undefined,
+    )
   }
 
   return responseBody as T

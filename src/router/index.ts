@@ -7,7 +7,13 @@ import { ROUTES, ROUTE_NAMES } from '@/router/routes'
 import { useAuthStore } from '@/stores/authStore'
 import { useHistoryStore } from '@/stores/historyStore'
 
-export { ROUTES, ROUTE_NAMES, buildHistoryDetailPath } from '@/router/routes'
+export {
+  ROUTES,
+  ROUTE_NAMES,
+  buildConfirmationTestAttemptPath,
+  buildConfirmationTestResultPath,
+  buildHistoryDetailPath,
+} from '@/router/routes'
 export type { RoutePath } from '@/router/routes'
 
 import BookmarkView from '@/views/bookmark/BookmarkView.vue'
@@ -18,6 +24,9 @@ import HomeView from '@/views/quiz/HomeView.vue'
 import QuizView from '@/views/quiz/QuizView.vue'
 import ResultView from '@/views/quiz/ResultView.vue'
 import ReviewQueueView from '@/views/review/ReviewQueueView.vue'
+import ConfirmationTestAttemptView from '@/views/confirmation-test/ConfirmationTestAttemptView.vue'
+import ConfirmationTestResultView from '@/views/confirmation-test/ConfirmationTestResultView.vue'
+import ConfirmationTestTopView from '@/views/confirmation-test/ConfirmationTestTopView.vue'
 
 import ForgotPasswordView from '@/views/auth/ForgotPasswordView.vue'
 import LoginView from '@/views/auth/LoginView.vue'
@@ -62,6 +71,26 @@ const routes: RouteRecordRaw[] = [
     path: ROUTES.REVIEW_QUEUE,
     name: 'review-queue',
     component: ReviewQueueView,
+    meta: protectedMeta,
+  },
+  {
+    path: ROUTES.CONFIRMATION_TEST,
+    name: 'confirmation-test',
+    component: ConfirmationTestTopView,
+    meta: protectedMeta,
+  },
+  {
+    path: ROUTES.CONFIRMATION_TEST_ATTEMPT,
+    name: 'confirmation-test-attempt',
+    component: ConfirmationTestAttemptView,
+    props: true,
+    meta: protectedMeta,
+  },
+  {
+    path: ROUTES.CONFIRMATION_TEST_RESULT,
+    name: ROUTE_NAMES.CONFIRMATION_TEST_RESULT,
+    component: ConfirmationTestResultView,
+    props: true,
     meta: protectedMeta,
   },
   {

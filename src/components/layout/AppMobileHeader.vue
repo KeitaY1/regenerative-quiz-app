@@ -18,7 +18,7 @@ const authStore = useAuthStore()
       <RouterLink
         :to="ROUTES.QUIZ_START"
         class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-        aria-label="細胞培養クイズのクイズ開始画面へ移動"
+        aria-label="細胞培養スタディのクイズ開始画面へ移動"
       >
         <span
           class="hidden size-9 shrink-0 items-center justify-center rounded-full bg-primary text-white sm:flex"
@@ -42,7 +42,9 @@ const authStore = useAuthStore()
           </svg>
         </span>
 
-        <span class="truncate text-base font-black text-app-text sm:text-lg"> 細胞培養クイズ </span>
+        <span class="truncate text-base font-black text-app-text sm:text-lg">
+          細胞培養スタディ
+        </span>
       </RouterLink>
 
       <div class="justify-self-end">

@@ -1,5 +1,5 @@
 /*
- * 細胞培養クイズのアプリデータだけを初期化する管理用CLI。
+ * 細胞培養スタディのアプリデータだけを初期化する管理用CLI。
  * Supabase Authとpublic.profilesは利用者情報なので、削除対象へ含めない。
  */
 import { config } from 'dotenv'
@@ -74,6 +74,10 @@ const main = async (): Promise<void> => {
       prisma.quizSession.count(),
       prisma.quizAnswer.count(),
       prisma.bookmark.count(),
+      prisma.confirmationTestWeek.count(),
+      prisma.confirmationTestQuestion.count(),
+      prisma.confirmationTestAttempt.count(),
+      prisma.confirmationTestAnswer.count(),
       prisma.question.count(),
       prisma.questionRevision.count(),
       prisma.questionCategory.count(),
@@ -85,6 +89,10 @@ const main = async (): Promise<void> => {
       quizSessionCount,
       quizAnswerCount,
       bookmarkCount,
+      confirmationTestWeekCount,
+      confirmationTestQuestionCount,
+      confirmationTestAttemptCount,
+      confirmationTestAnswerCount,
       questionCount,
       questionRevisionCount,
       questionCategoryCount,
@@ -97,6 +105,10 @@ const main = async (): Promise<void> => {
     console.log(`  quiz_sessions: ${quizSessionCount}件`)
     console.log(`  quiz_answers: ${quizAnswerCount}件`)
     console.log(`  bookmarks: ${bookmarkCount}件`)
+    console.log(`  confirmation_test_weeks: ${confirmationTestWeekCount}件`)
+    console.log(`  confirmation_test_questions: ${confirmationTestQuestionCount}件`)
+    console.log(`  confirmation_test_attempts: ${confirmationTestAttemptCount}件`)
+    console.log(`  confirmation_test_answers: ${confirmationTestAnswerCount}件`)
     console.log(`  questions: ${questionCount}件`)
     console.log(`  question_revisions: ${questionRevisionCount}件`)
     console.log(`  question_categories: ${questionCategoryCount}件`)
@@ -114,6 +126,8 @@ const main = async (): Promise<void> => {
       await tx.quizAnswer.deleteMany()
       await tx.bookmark.deleteMany()
       await tx.quizSession.deleteMany()
+      // 週マスターのCASCADEでAttempt・途中回答・固定問題を先に削除し、revisionの外部キー制約を満たす。
+      await tx.confirmationTestWeek.deleteMany()
 
       // current revisionの循環参照を先に解除し、対象外テーブルへのCASCADEを避ける。
       await tx.question.updateMany({

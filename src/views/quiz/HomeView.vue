@@ -1,11 +1,13 @@
 <script setup lang="ts">
 /* クイズ条件を受け取り、Quiz Storeでセッションを作成して回答画面へ遷移する開始画面。 */
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import QuizStartForm from '@/components/quiz/QuizStartForm.vue'
 import WeeklyAnswerCountCard from '@/components/quiz/WeeklyAnswerCountCard.vue'
 import { ROUTES } from '@/router/routes'
+import { QUESTION_CATEGORIES } from '@/constants/quiz'
+import type { QuestionCategory } from '@/types/question'
 import { useAuthStore } from '@/stores/authStore'
 import { useQuizStore } from '@/stores/quizStore'
 import type { QuizStartConfig } from '@/types/quiz'
@@ -14,11 +16,18 @@ import AppAlert from '@/components/common/AppAlert.vue'
 import { measureAsync } from '@/utils/performance'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 const quizStore = useQuizStore()
 const isStartingQuiz = ref(false)
 const hasNoQuestions = computed(() => {
   return quizStore.areQuestionsLoaded && quizStore.allQuestions.length === 0
+})
+const initialCategory = computed<QuestionCategory | 'all'>(() => {
+  const category = route.query.category
+  return typeof category === 'string' && QUESTION_CATEGORIES.includes(category as QuestionCategory)
+    ? (category as QuestionCategory)
+    : 'all'
 })
 
 const handleStart = async (config: QuizStartConfig): Promise<void> => {
@@ -72,6 +81,7 @@ onMounted(() => {
       <QuizStartForm
         :is-starting="isStartingQuiz"
         :is-disabled="hasNoQuestions"
+        :initial-category="initialCategory"
         @start="handleStart"
       />
     </div>

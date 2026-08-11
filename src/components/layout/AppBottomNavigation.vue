@@ -14,7 +14,7 @@ const authStore = useAuthStore()
     class="fixed inset-x-0 bottom-0 z-40 border-t border-app-border bg-app-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
     aria-label="メインメニュー"
   >
-    <ul class="mx-auto grid h-16 max-w-lg grid-cols-4">
+    <ul class="mx-auto grid h-16 max-w-lg grid-cols-5">
       <li v-for="item in navigationItems" :key="item.path">
         <RouterLink
           v-if="!item.requiresAuth || authStore.isAuthenticated"

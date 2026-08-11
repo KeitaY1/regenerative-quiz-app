@@ -26,7 +26,29 @@ export const handleFunctionError = (error: unknown): HandlerResponse => {
         })
       case 'QUESTION_NOT_FOUND':
         return json(400, {
+          code: error.code,
           message: '対象の問題データが見つかりません。',
+        })
+      case 'ALREADY_SUBMITTED':
+        return json(409, {
+          code: error.code,
+          message: 'この確認テストは提出済みです。',
+        })
+      case 'WEEK_EXPIRED':
+        return json(409, {
+          code: error.code,
+          message: 'この確認テストの受験期間は終了しました。',
+        })
+      case 'INCOMPLETE':
+        return json(409, {
+          code: error.code,
+          message: '未回答の問題があります。すべて回答してから提出してください。',
+          details: error.details,
+        })
+      case 'CONFIRMATION_TEST_UNAVAILABLE':
+        return json(503, {
+          code: error.code,
+          message: '今週の確認テストを準備できませんでした。しばらくしてから再試行してください。',
         })
     }
   }
