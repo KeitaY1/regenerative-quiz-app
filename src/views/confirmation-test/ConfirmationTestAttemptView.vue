@@ -37,7 +37,12 @@ const currentSaveStatus = computed(() => {
   const question = currentQuestion.value
   return question ? (store.saveStatuses[question.id] ?? 'idle') : 'idle'
 })
-const isInteractionLocked = computed(() => isSubmitting.value || store.submitStatus === 'loading')
+
+const isInteractionLocked = computed(
+  () => isSubmitting.value || store.submitStatus === 'loading' || store.isExpired,
+)
+
+const isNavigationLocked = computed(() => isSubmitting.value || store.submitStatus === 'loading')
 
 const moveTo = (index: number): void => {
   if (!attempt.value || isInteractionLocked.value) return
@@ -166,7 +171,7 @@ onMounted(async () => {
             >
               <AppButton
                 variant="ghost"
-                :disabled="isInteractionLocked"
+                :disabled="isNavigationLocked"
                 @click="router.push(ROUTES.CONFIRMATION_TEST)"
               >
                 中断する
