@@ -6,9 +6,59 @@ import {
   synchronizeConfirmationTestAnswers,
   type ConfirmationTestAnswerSyncSnapshot,
 } from '../src/stores/confirmationTestSubmitFlow'
+import type { ApiError } from '../src/services/api/apiClient'
 import type { ConfirmationTestSaveStatus } from '../src/types/confirmationTest'
 
 const questions = [{ id: 'question-1' }, { id: 'question-2' }, { id: 'question-3' }]
+
+const createApiError = (code: 'WEEK_EXPIRED' | 'ALREADY_SUBMITTED', message: string): ApiError => {
+  return Object.assign(new Error(message), {
+    name: 'ApiError',
+    status: 409,
+    code,
+  })
+}
+
+const synchronizeWithRetryFailure = (retryError: unknown): Promise<boolean> => {
+  return synchronizeConfirmationTestAnswers({
+    getSnapshot: () => ({
+      questionCount: 1,
+      questions: questions.slice(0, 1),
+      selectedAnswers: { 'question-1': 2 },
+      persistedAnswers: {},
+      saveStatuses: { 'question-1': 'error' },
+      pendingQuestionIds: new Set(),
+    }),
+    waitForPendingSaves: async () => undefined,
+    retryAnswer: async () => {
+      throw retryError
+    },
+  })
+}
+
+test('retry中のWEEK_EXPIREDは元のApiErrorをそのまま伝播する', async () => {
+  const weekExpiredError = createApiError(
+    'WEEK_EXPIRED',
+    'この確認テストの受験期間は終了しました。',
+  )
+
+  await assert.rejects(
+    synchronizeWithRetryFailure(weekExpiredError),
+    (error: unknown) => error === weekExpiredError,
+  )
+})
+
+test('retry中のALREADY_SUBMITTEDは元のApiErrorをそのまま伝播する', async () => {
+  const alreadySubmittedError = createApiError(
+    'ALREADY_SUBMITTED',
+    'この確認テストは提出済みです。',
+  )
+
+  await assert.rejects(
+    synchronizeWithRetryFailure(alreadySubmittedError),
+    (error: unknown) => error === alreadySubmittedError,
+  )
+})
 
 test('pending saveを待ってfailed/unsynced回答をretryし、同期後だけ正式submitする', async () => {
   const selectedAnswers: Record<string, number> = {
@@ -80,6 +130,7 @@ test('retry失敗時はsubmitせずerrorを表示し、再操作時にもう一�
   let shouldRetrySucceed = false
   let retryCount = 0
   let submitCount = 0
+  let synchronizationResult: boolean | null = null
   let submitStatus: 'idle' | 'loading' | 'success' | 'error' = 'idle'
   let errorMessage = ''
 
@@ -93,8 +144,8 @@ test('retry失敗時はsubmitせずerrorを表示し、再操作時にもう一�
   })
   const performSubmit = () =>
     executeConfirmationTestSubmit({
-      synchronizeAnswers: () =>
-        synchronizeConfirmationTestAnswers({
+      synchronizeAnswers: async () => {
+        synchronizationResult = await synchronizeConfirmationTestAnswers({
           getSnapshot,
           waitForPendingSaves: async () => undefined,
           retryAnswer: async (questionId) => {
@@ -103,7 +154,9 @@ test('retry失敗時はsubmitせずerrorを表示し、再操作時にもう一�
             persistedAnswers[questionId] = selectedAnswers[questionId]
             saveStatuses[questionId] = 'saved'
           },
-        }),
+        })
+        return synchronizationResult
+      },
       submitAttempt: async () => {
         submitCount += 1
         return { attemptId: 'attempt-1' }
@@ -124,6 +177,7 @@ test('retry失敗時はsubmitせずerrorを表示し、再操作時にもう一�
   await assert.rejects(performSubmit(), new Error(CONFIRMATION_TEST_ANSWER_SYNC_ERROR_MESSAGE))
   assert.equal(retryCount, 1)
   assert.equal(submitCount, 0)
+  assert.equal(synchronizationResult, false)
   assert.equal(submitStatus, 'error')
   assert.equal(errorMessage, CONFIRMATION_TEST_ANSWER_SYNC_ERROR_MESSAGE)
 

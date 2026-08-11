@@ -1,3 +1,4 @@
+import type { ApiError } from '@/services/api/apiClient'
 import type { ConfirmationTestSaveStatus } from '@/types/confirmationTest'
 
 export const CONFIRMATION_TEST_ANSWER_SYNC_ERROR_MESSAGE =
@@ -10,6 +11,17 @@ export type ConfirmationTestAnswerSyncSnapshot = {
   persistedAnswers: Readonly<Record<string, number | undefined>>
   saveStatuses: Readonly<Record<string, ConfirmationTestSaveStatus | undefined>>
   pendingQuestionIds: ReadonlySet<string>
+}
+
+const isTerminalConfirmationTestApiError = (error: unknown): error is ApiError => {
+  return (
+    error instanceof Error &&
+    error.name === 'ApiError' &&
+    'status' in error &&
+    typeof error.status === 'number' &&
+    'code' in error &&
+    (error.code === 'WEEK_EXPIRED' || error.code === 'ALREADY_SUBMITTED')
+  )
 }
 
 export const getUnsyncedConfirmationTestQuestionIds = (
@@ -51,8 +63,16 @@ export const synchronizeConfirmationTestAnswers = async (input: {
   await input.waitForPendingSaves()
 
   const questionIdsToRetry = getUnsyncedConfirmationTestQuestionIds(input.getSnapshot())
-  await Promise.allSettled(questionIdsToRetry.map((questionId) => input.retryAnswer(questionId)))
+  const retryResults = await Promise.allSettled(
+    questionIdsToRetry.map((questionId) => input.retryAnswer(questionId)),
+  )
   await input.waitForPendingSaves()
+
+  const terminalRetryFailure = retryResults.find(
+    (retryResult) =>
+      retryResult.status === 'rejected' && isTerminalConfirmationTestApiError(retryResult.reason),
+  )
+  if (terminalRetryFailure?.status === 'rejected') throw terminalRetryFailure.reason
 
   return areConfirmationTestAnswersReadyToSubmit(input.getSnapshot())
 }
