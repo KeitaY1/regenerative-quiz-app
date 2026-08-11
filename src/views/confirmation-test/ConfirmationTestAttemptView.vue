@@ -129,7 +129,12 @@ onMounted(async () => {
           />
         </header>
 
-        <AppAlert v-if="store.errorMessage && store.submitStatus === 'error'" class="mb-4">
+        <AppAlert v-if="store.isExpired" tone="warning" class="mb-4">
+          この確認テストの受験期間は終了しました。
+          「中断する」から確認テストトップへ戻ってください。
+        </AppAlert>
+
+        <AppAlert v-else-if="store.errorMessage && store.submitStatus === 'error'" class="mb-4">
           {{ store.errorMessage }}
         </AppAlert>
 

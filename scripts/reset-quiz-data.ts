@@ -1,5 +1,5 @@
 /*
- * 細胞培養クイズのアプリデータだけを初期化する管理用CLI。
+ * 細胞培養スタディのアプリデータだけを初期化する管理用CLI。
  * Supabase Authとpublic.profilesは利用者情報なので、削除対象へ含めない。
  */
 import { config } from 'dotenv'

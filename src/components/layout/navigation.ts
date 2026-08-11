@@ -19,6 +19,13 @@ export const navigationItems: NavigationItem[] = [
     requiresAuth: false,
   },
   {
+    label: '確認テスト',
+    mobileLabel: '確認テスト',
+    path: ROUTES.CONFIRMATION_TEST,
+    icon: 'confirmation-test',
+    requiresAuth: true,
+  },
+  {
     label: '復習',
     mobileLabel: '復習',
     path: ROUTES.REVIEW_QUEUE,
@@ -30,13 +37,6 @@ export const navigationItems: NavigationItem[] = [
     mobileLabel: 'ブックマーク',
     path: ROUTES.BOOKMARK,
     icon: 'bookmark',
-    requiresAuth: true,
-  },
-  {
-    label: '確認テスト',
-    mobileLabel: '確認テスト',
-    path: ROUTES.CONFIRMATION_TEST,
-    icon: 'confirmation-test',
     requiresAuth: true,
   },
   {
