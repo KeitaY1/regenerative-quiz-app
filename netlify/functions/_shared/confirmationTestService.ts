@@ -306,7 +306,7 @@ export const getConfirmationTestOverview = async (userId: string, now = new Date
         : null,
     startsAt: week.startsAt,
     endsAt: week.endsAt,
-    recentResults: await listRecentResults(userId),
+    recentResults: await listRecentResults(userId, 10),
   }
 }
 
@@ -591,7 +591,7 @@ export const getConfirmationTestResult = async (userId: string, attemptId: strin
     ),
     categoryStats,
     weakCategories,
-    recentResults: await listRecentResults(userId),
+    recentResults: await listRecentResults(userId, 10),
     questions: attempt.confirmationTestWeek.questions.map((question) => ({
       confirmationTestQuestionId: question.id,
       order: question.order,

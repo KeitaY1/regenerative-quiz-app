@@ -16,7 +16,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "questions:import": "tsx scripts/import-questions.ts public/data/questions",
-    "db:reset-quiz-data": "tsx scripts/reset-quiz-data.ts"
+    "db:reset-quiz-data": "tsx scripts/reset-quiz-data.ts",
+    "db:seed-demo-data": "tsx scripts/seed-demo-data.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

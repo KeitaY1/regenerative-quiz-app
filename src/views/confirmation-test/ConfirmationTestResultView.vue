@@ -13,6 +13,7 @@ import { CATEGORY_LABELS } from '@/constants/quiz'
 import { ROUTES } from '@/router/routes'
 import { useConfirmationTestStore } from '@/stores/confirmationTestStore'
 import type { QuestionCategory } from '@/types/question'
+import ConfirmationTestTrendChart from './ConfirmationTestTrendChart.vue'
 
 const props = defineProps<{ attemptId: string }>()
 const router = useRouter()
@@ -104,26 +105,7 @@ onMounted(() => void store.loadResult(props.attemptId).catch(() => undefined))
 
         <section class="app-card p-5 sm:p-6">
           <h2 class="app-section-title">最近の確認テスト正答率</h2>
-          <div
-            class="mt-5 flex h-44 items-end gap-3 overflow-x-auto pb-1"
-            role="img"
-            aria-label="最近の確認テスト正答率推移"
-          >
-            <div
-              v-for="recent in [...result.recentResults].reverse()"
-              :key="recent.attemptId"
-              class="flex h-full min-w-20 flex-1 flex-col justify-end text-center"
-            >
-              <strong class="mb-2 text-sm">{{ recent.correctRate }}%</strong>
-              <div
-                class="mx-auto w-10 rounded-t-lg bg-primary"
-                :style="{ height: `${Math.max(recent.correctRate, 4)}%` }"
-              />
-              <span class="mt-2 text-xs font-bold text-app-muted">{{
-                recent.weekKey.slice(5)
-              }}</span>
-            </div>
-          </div>
+          <ConfirmationTestTrendChart class="mt-5" :results="result.recentResults" />
         </section>
 
         <section class="space-y-3">
