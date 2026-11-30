@@ -1,6 +1,6 @@
 /*
- * ポートフォリオ用の学習データを、指定ユーザーに限って再生成する管理CLI。
- * 実行フラグと対象UUIDの再確認がない限り、DBへの書き込みは行わない。
+ * ポートフォリオ用の学習データを、指定ユーザーに限って再生成するスクリプト
+ * 実行フラグと対象UUIDの再確認がない限り、DBへの書き込みは行わない
  */
 import { randomInt, randomUUID } from 'node:crypto'
 import { parseArgs } from 'node:util'
